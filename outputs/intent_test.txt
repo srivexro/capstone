@@ -1,0 +1,94 @@
+__label__product_search samsung budget smartphone
+__label__price_filter oneplus mobile under 131690
+__label__product_search allen solly t-shirt
+__label__product_search the ordinary face wash
+__label__product_search levis formal shirt
+__label__brand_search skybags luggage
+__label__price_filter ponds skincare under 2145
+__label__product_search acer laptop
+__label__brand_search prestige kitchen
+__label__product_search philips electric kettle
+__label__product_search metro sandals
+__label__product_search reebok sneakers
+__label__price_filter samsung mobile under 119847
+__label__product_search nike shoes size 46
+__label__product_search skybags backpack
+__label__product_search allen solly jeans
+__label__product_search reebok sports shoes
+__label__price_filter pigeon kitchen under 4277
+__label__product_search noise neckband
+__label__product_search wildcraft sling bag
+__label__price_filter men under 2928
+__label__price_filter nike women under 1040
+__label__product_search h m top
+__label__product_search puma ballerinas
+__label__product_search boat bluetooth speaker
+__label__price_filter us polo men under 4108
+__label__product_search nike skipping rope
+__label__price_filter fitness under 1812
+__label__price_filter lenovo laptop under 103532
+__label__product_search nivia resistance band
+__label__brand_search boat audio
+__label__product_search nivia cricket bat
+__label__price_filter nike men under 7917
+__label__product_search adidas running shoes
+__label__product_search woodland sandals
+__label__price_filter mobile under 118968
+__label__product_search metro heels
+__label__price_filter samsung mobile under 153387
+__label__price_filter skincare under 564
+__label__brand_search wildcraft luggage
+__label__price_filter apple laptop under 92118
+__label__product_search metro running shoes
+__label__product_search puma backpack
+__label__product_search apple ultrabook
+__label__price_filter oneplus mobile under 151996
+__label__price_filter bata footwear women under 6500
+__label__price_filter home kitchen under 1020
+__label__brand_search bata men
+__label__brand_search samsung electronics mobile
+__label__price_filter samsung mobile under 81939
+__label__price_filter biba women under 1300
+__label__brand_search butterfly kitchen
+__label__price_filter biba apparel women under 2353
+__label__price_filter allen solly men under 2028
+__label__brand_search washing machine 9kg
+__label__price_filter skincare under 384
+__label__price_filter vivo mobile under 83538
+__label__product_search nike casual shoes
+__label__price_filter vero moda women under 4342
+__label__price_filter fitness under 3336
+__label__product_search h m leggings
+__label__non_product_service_query customer care number
+__label__price_filter realme mobile under 16640
+__label__price_filter pigeon kitchen under 7358
+__label__price_filter audio under 12828
+__label__price_filter mobile under 31236
+__label__product_search bata formal shoes
+__label__price_filter laptop under 79992
+__label__product_search vivo smartphone
+__label__price_filter bata men under 4121
+__label__product_search bajaj induction cooktop
+__label__price_filter men under 1224
+__label__product_search roadster jacket
+__label__product_search lenovo ultrabook
+__label__product_search mamaearth serum
+__label__price_filter beauty skincare under 324
+__label__brand_search decathlon sports fitness
+__label__price_filter puma women under 2886
+__label__price_filter zara men under 2561
+__label__product_search oneplus 5g smartphone
+__label__product_search xiaomi 5g smartphone
+__label__product_search lakme serum
+__label__product_search pigeon induction cooktop
+__label__brand_search american tourister luggage
+__label__product_search w top
+__label__product_search nike running shoes
+__label__price_filter laptop under 180252
+__label__brand_search only women
+__label__price_filter kitchen under 7740
+__label__brand_search boldfit fitness
+__label__price_filter puma men under 4108
+__label__price_filter ponds skincare under 1560
+__label__non_product_service_query return policy
+__label__price_filter audio under 11244

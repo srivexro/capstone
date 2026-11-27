@@ -1,0 +1,24 @@
+query,frequency,failure_cause
+delivery charges,38,non_product_service_query
+return policy,37,non_product_service_query
+washing machine 9kg,36,out_of_catalog_demand
+vr headset pro max,34,out_of_catalog_demand
+iphone 20,34,other_zero_result
+graphics card rtx 6090,29,likely_typo_or_vocab_gap
+drone with 8k camera,29,out_of_catalog_demand
+track my order,25,non_product_service_query
+ps7 console,24,out_of_catalog_demand
+smartwatch series 12,24,likely_typo_or_vocab_gap
+exchange offer,24,non_product_service_query
+macbook m5,24,out_of_catalog_demand
+emi options,23,non_product_service_query
+refund status,20,non_product_service_query
+pondsdskincare under 1560,13,likely_typo_or_vocab_gap
+h mjwomen,11,other_zero_result
+laptot under 207576,10,likely_typo_or_vocab_gap
+lgugage under 792,10,likely_typo_or_vocab_gap
+laptp under 224412,9,likely_typo_or_vocab_gap
+audiio under 13788,9,likely_typo_or_vocab_gap
+nikemen,8,out_of_catalog_demand
+metroosandals,8,out_of_catalog_demand
+lapmop under 79992,8,likely_typo_or_vocab_gap

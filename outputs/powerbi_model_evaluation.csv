@@ -1,0 +1,3 @@
+model,metric,value
+SymSpell Typo Correction,accuracy,91.46
+FastText Intent Classifier,accuracy,96.81

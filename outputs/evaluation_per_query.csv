@@ -1,0 +1,117 @@
+query,precision_at_k,recall_at_k,reciprocal_rank,ndcg_at_k,result_count,latency_ms,system
+acer laptop under 201214,1.0,1.0,1.0,1.0,10,4.39906120300293,"Baseline (keyword-only, raw query)"
+jbl audio under 30667,1.0,1.0,1.0,1.0,6,2.1791458129882812,"Baseline (keyword-only, raw query)"
+bose enckband,0.8,1.0,1.0,1.0,10,2.341747283935547,"Baseline (keyword-only, raw query)"
+butterfly induction cooktop,0.3,0.3,1.0,0.4690000933206748,10,2.685546875,"Baseline (keyword-only, raw query)"
+butterfly mixer grinder,0.2,0.2,1.0,0.3589542101716347,10,1.2793540954589844,"Baseline (keyword-only, raw query)"
+women under 2388,0.0,0.0,0.0,0.0,0,2.6984214782714844,"Baseline (keyword-only, raw query)"
+men under 2928,0.0,0.0,0.0,0.0,0,1.0242462158203125,"Baseline (keyword-only, raw query)"
+allen solly jeans,1.0,0.43478260869565216,1.0,1.0,10,0.0,"Baseline (keyword-only, raw query)"
+w women,1.0,0.09433962264150944,1.0,1.0,10,3.4797191619873047,"Baseline (keyword-only, raw query)"
+garnier skincare,1.0,1.0,1.0,1.0,5,1.4371871948242188,"Baseline (keyword-only, raw query)"
+xiaomi flagshiip phone,0.7,1.0,1.0,1.0,10,0.0,"Baseline (keyword-only, raw query)"
+laptop under 73140,0.3,0.15,1.0,0.3647442587311445,10,0.0,"Baseline (keyword-only, raw query)"
+puma flip flops,0.3,0.10714285714285714,1.0,0.3499667779514209,10,3.5238265991210938,"Baseline (keyword-only, raw query)"
+only jeans,1.0,1.0,1.0,1.0,10,2.271890640258789,"Baseline (keyword-only, raw query)"
+vivo flagship phone,0.3,0.375,1.0,0.5390031312763821,10,1.8115043640136719,"Baseline (keyword-only, raw query)"
+fitness under 552,0.0,0.0,0.0,0.0,0,0.0,"Baseline (keyword-only, raw query)"
+wooldand formal shoes,1.0,0.1724137931034483,1.0,1.0,10,3.5419464111328125,"Baseline (keyword-only, raw query)"
+bose electronics audio under 13806,0.5,1.0,1.0,0.9512312000626861,10,1.0218620300292969,"Baseline (keyword-only, raw query)"
+xiaomi electronics mobile under 41210,0.2857142857142857,1.0,0.5,0.6052602440527057,7,0.0,"Baseline (keyword-only, raw query)"
+vivo mobile under 75634,0.4444444444444444,1.0,0.5,0.6886007376100177,9,0.0,"Baseline (keyword-only, raw query)"
+reebok sneakers,0.9,1.0,1.0,1.0,10,0.0,"Baseline (keyword-only, raw query)"
+noise bluetooth speaker,0.3,0.375,1.0,0.5390031312763821,10,7.040262222290039,"Baseline (keyword-only, raw query)"
+reebok sandals,0.9,1.0,1.0,1.0,10,0.0,"Baseline (keyword-only, raw query)"
+realme sobile,1.0,1.0,1.0,1.0,7,0.0,"Baseline (keyword-only, raw query)"
+puma women under 3367,0.5,0.45454545454545453,0.5,0.43545584062957987,10,0.0,"Baseline (keyword-only, raw query)"
+puma backpack,0.4,0.14285714285714285,1.0,0.5637884576902256,10,4.167795181274414,"Baseline (keyword-only, raw query)"
+sony audio under 31746,1.0,1.0,1.0,1.0,8,0.0,"Baseline (keyword-only, raw query)"
+women under 1296,0.0,0.0,0.0,0.0,0,0.0,"Baseline (keyword-only, raw query)"
+skincare under 1836,0.0,0.0,0.0,0.0,0,4.091024398803711,"Baseline (keyword-only, raw query)"
+nike yoga mat,0.5,0.15151515151515152,1.0,0.5988751049740155,10,1.71661376953125,"Baseline (keyword-only, raw query)"
+boat audio,1.0,1.0,1.0,1.0,7,1.1031627655029297,"Baseline (keyword-only, raw query)"
+bata sneakers,1.0,0.5263157894736842,1.0,1.0,10,0.0,"Baseline (keyword-only, raw query)"
+dell ultabook,1.0,1.0,1.0,1.0,8,0.0,"Baseline (keyword-only, raw query)"
+bata mne,1.0,0.5263157894736842,1.0,1.0,10,0.0,"Baseline (keyword-only, raw query)"
+bajaj ricelcooker,1.0,1.0,1.0,1.0,9,0.0,"Baseline (keyword-only, raw query)"
+us polo jeans,1.0,0.37037037037037035,1.0,1.0,10,6.794929504394531,"Baseline (keyword-only, raw query)"
+wildcraft lugagge,1.0,0.9090909090909091,1.0,1.0,10,0.0,"Baseline (keyword-only, raw query)"
+asus laptop,0.5,1.0,1.0,0.9747429528567879,10,0.0,"Baseline (keyword-only, raw query)"
+home kitchen under 1020,0.0,0.0,0.0,0.0,0,0.0,"Baseline (keyword-only, raw query)"
+nike men under 6682,1.0,0.30303030303030304,1.0,1.0,10,4.215240478515625,"Baseline (keyword-only, raw query)"
+laptop under 224412,1.0,0.18181818181818182,1.0,1.0,10,0.0,"Baseline (keyword-only, raw query)"
+noise bluetooth earbuds,0.3,0.375,1.0,0.5390031312763821,10,0.0,"Baseline (keyword-only, raw query)"
+kitchen under 55532,0.0,0.0,0.0,0.0,0,0.0,"Baseline (keyword-only, raw query)"
+bose wireless headphones,0.2,0.25,1.0,0.41253177989255346,10,6.368160247802734,"Baseline (keyword-only, raw query)"
+zara dress,0.5,0.22727272727272727,1.0,0.5582604437617528,10,1.020193099975586,"Baseline (keyword-only, raw query)"
+men under 3528,0.0,0.0,0.0,0.0,0,1.0197162628173828,"Baseline (keyword-only, raw query)"
+us polo men under 4108,1.0,0.10638297872340426,1.0,1.0,10,0.0,"Baseline (keyword-only, raw query)"
+allen solly men under 2028,0.5714285714285714,0.13333333333333333,1.0,0.5271064966405455,7,3.1311511993408203,"Baseline (keyword-only, raw query)"
+jbl audio,1.0,1.0,1.0,1.0,6,0.5853176116943359,"Baseline (keyword-only, raw query)"
+vivo mobiile under 75634,0.4444444444444444,1.0,0.5,0.6886007376100177,9,1.333475112915039,"Baseline (keyword-only, raw query)"
+men under 2004,0.0,0.0,0.0,0.0,0,0.0,"Baseline (keyword-only, raw query)"
+vivo budget smartphone,0.5,0.625,1.0,0.7457912185292983,10,0.0,"Baseline (keyword-only, raw query)"
+skybags luggaeg under 8398,1.0,1.0,1.0,1.0,10,0.0,"Baseline (keyword-only, raw query)"
+vero moda women,1.0,0.05660377358490566,1.0,0.727329844310522,6,0.0,"Baseline (keyword-only, raw query)"
+nike women under 7670,1.0,0.30303030303030304,1.0,1.0,10,0.0,"Baseline (keyword-only, raw query)"
+adidas sports shoes,0.8,0.4444444444444444,1.0,0.8415908474314976,10,0.0,"Baseline (keyword-only, raw query)"
+reebok men under 7267,1.0,1.0,1.0,1.0,9,0.0,"Baseline (keyword-only, raw query)"
+puma ballerinas,0.4,0.14285714285714285,1.0,0.5637884576902256,10,11.019706726074219,"Baseline (keyword-only, raw query)"
+acer laptop under 201214,1.0,1.0,1.0,1.0,10,16.096115112304688,Treatment (hybrid + typo/intent/expansion)
+jbl audio under 30667,0.6,1.0,1.0,1.0,10,20.599365234375,Treatment (hybrid + typo/intent/expansion)
+bose enckband,0.8,1.0,1.0,1.0,10,18.142223358154297,Treatment (hybrid + typo/intent/expansion)
+butterfly induction cooktop,0.3,0.3,1.0,0.4690000933206748,10,17.77362823486328,Treatment (hybrid + typo/intent/expansion)
+butterfly mixer grinder,0.2,0.2,1.0,0.3589542101716347,10,18.89491081237793,Treatment (hybrid + typo/intent/expansion)
+women under 2388,0.3,0.075,0.14285714285714285,0.20641593223508903,10,20.25604248046875,Treatment (hybrid + typo/intent/expansion)
+men under 2928,0.6,0.0967741935483871,1.0,0.70844095012329,10,21.415233612060547,Treatment (hybrid + typo/intent/expansion)
+allen solly jeans,1.0,0.43478260869565216,1.0,1.0,10,18.169403076171875,Treatment (hybrid + typo/intent/expansion)
+w women,1.0,0.09433962264150944,1.0,1.0,10,24.289369583129883,Treatment (hybrid + typo/intent/expansion)
+garnier skincare,0.5,1.0,1.0,1.0,10,18.892526626586914,Treatment (hybrid + typo/intent/expansion)
+xiaomi flagshiip phone,0.7,1.0,1.0,1.0,10,18.207073211669922,Treatment (hybrid + typo/intent/expansion)
+laptop under 73140,0.2,0.1,0.3333333333333333,0.1736666713479918,10,18.645286560058594,Treatment (hybrid + typo/intent/expansion)
+puma flip flops,0.3,0.10714285714285714,1.0,0.3499667779514209,10,18.199682235717773,Treatment (hybrid + typo/intent/expansion)
+only jeans,0.9,0.9,1.0,0.9363792118010483,10,21.056175231933594,Treatment (hybrid + typo/intent/expansion)
+vivo flagship phone,0.3,0.375,1.0,0.5390031312763821,10,14.927864074707031,Treatment (hybrid + typo/intent/expansion)
+fitness under 552,0.0,0.0,0.0,0.0,10,23.884296417236328,Treatment (hybrid + typo/intent/expansion)
+wooldand formal shoes,1.0,0.1724137931034483,1.0,1.0,10,14.468669891357422,Treatment (hybrid + typo/intent/expansion)
+bose electronics audio under 13806,0.5,1.0,0.5,0.7486361493410437,10,21.6522216796875,Treatment (hybrid + typo/intent/expansion)
+xiaomi electronics mobile under 41210,0.2,1.0,0.5,0.6052602440527057,10,17.86637306213379,Treatment (hybrid + typo/intent/expansion)
+vivo mobile under 75634,0.4,1.0,1.0,0.777079017590005,10,17.48037338256836,Treatment (hybrid + typo/intent/expansion)
+reebok sneakers,0.9,1.0,1.0,1.0,10,13.401031494140625,Treatment (hybrid + typo/intent/expansion)
+noise bluetooth speaker,0.3,0.375,1.0,0.488675120609937,10,11.622428894042969,Treatment (hybrid + typo/intent/expansion)
+reebok sandals,0.7,0.7777777777777778,1.0,0.8550956239938448,10,12.113571166992188,Treatment (hybrid + typo/intent/expansion)
+realme sobile,0.7,1.0,1.0,1.0,10,24.471759796142578,Treatment (hybrid + typo/intent/expansion)
+puma women under 3367,0.7,0.6363636363636364,1.0,0.7670273914429264,10,12.047529220581055,Treatment (hybrid + typo/intent/expansion)
+puma backpack,0.7,0.25,1.0,0.7909506325094737,10,18.024444580078125,Treatment (hybrid + typo/intent/expansion)
+sony audio under 31746,0.8,1.0,1.0,1.0,10,24.40190315246582,Treatment (hybrid + typo/intent/expansion)
+women under 1296,0.1,0.045454545454545456,0.1,0.06362078819895171,10,16.101837158203125,Treatment (hybrid + typo/intent/expansion)
+skincare under 1836,1.0,0.3225806451612903,1.0,1.0,10,20.244359970092773,Treatment (hybrid + typo/intent/expansion)
+nike yoga mat,0.5,0.15151515151515152,1.0,0.5836175861945262,10,15.90728759765625,Treatment (hybrid + typo/intent/expansion)
+boat audio,0.7,1.0,1.0,1.0,10,14.296770095825195,Treatment (hybrid + typo/intent/expansion)
+bata sneakers,0.7,0.3684210526315789,1.0,0.772837825180752,10,18.138647079467773,Treatment (hybrid + typo/intent/expansion)
+dell ultabook,0.8,1.0,1.0,1.0,10,18.18251609802246,Treatment (hybrid + typo/intent/expansion)
+bata mne,1.0,0.5263157894736842,1.0,1.0,10,12.633562088012695,Treatment (hybrid + typo/intent/expansion)
+bajaj ricelcooker,0.9,1.0,1.0,1.0,10,23.09703826904297,Treatment (hybrid + typo/intent/expansion)
+us polo jeans,1.0,0.37037037037037035,1.0,1.0,10,21.000146865844727,Treatment (hybrid + typo/intent/expansion)
+wildcraft lugagge,1.0,0.9090909090909091,1.0,1.0,10,16.797304153442383,Treatment (hybrid + typo/intent/expansion)
+asus laptop,0.5,1.0,1.0,0.9896062251871525,10,25.81167221069336,Treatment (hybrid + typo/intent/expansion)
+home kitchen under 1020,0.0,0.0,0.0,0.0,10,20.273923873901367,Treatment (hybrid + typo/intent/expansion)
+nike men under 6682,1.0,0.30303030303030304,1.0,1.0,10,19.758939743041992,Treatment (hybrid + typo/intent/expansion)
+laptop under 224412,1.0,0.18181818181818182,1.0,1.0,10,21.073102951049805,Treatment (hybrid + typo/intent/expansion)
+noise bluetooth earbuds,0.3,0.375,1.0,0.5026317885449211,10,19.08564567565918,Treatment (hybrid + typo/intent/expansion)
+kitchen under 55532,1.0,0.2127659574468085,1.0,1.0,10,18.21112632751465,Treatment (hybrid + typo/intent/expansion)
+bose wireless headphones,0.3,0.375,1.0,0.4856486183364634,10,20.417213439941406,Treatment (hybrid + typo/intent/expansion)
+zara dress,0.7,0.3181818181818182,1.0,0.7353797772725617,10,18.670082092285156,Treatment (hybrid + typo/intent/expansion)
+men under 3528,0.6,0.07142857142857142,1.0,0.70844095012329,10,18.412351608276367,Treatment (hybrid + typo/intent/expansion)
+us polo men under 4108,1.0,0.10638297872340426,1.0,1.0,10,17.46678352355957,Treatment (hybrid + typo/intent/expansion)
+allen solly men under 2028,0.6,0.2,1.0,0.6804503724350792,10,18.22662353515625,Treatment (hybrid + typo/intent/expansion)
+jbl audio,0.6,1.0,1.0,1.0,10,18.201589584350586,Treatment (hybrid + typo/intent/expansion)
+vivo mobiile under 75634,0.4,1.0,1.0,0.777079017590005,10,22.56011962890625,Treatment (hybrid + typo/intent/expansion)
+men under 2004,0.2,0.06666666666666667,1.0,0.33013764944712026,10,16.297578811645508,Treatment (hybrid + typo/intent/expansion)
+vivo budget smartphone,0.4,0.5,1.0,0.611568281162677,10,20.588159561157227,Treatment (hybrid + typo/intent/expansion)
+skybags luggaeg under 8398,1.0,1.0,1.0,1.0,10,18.13507080078125,Treatment (hybrid + typo/intent/expansion)
+vero moda women,1.0,0.09433962264150944,1.0,1.0,10,19.350051879882812,Treatment (hybrid + typo/intent/expansion)
+nike women under 7670,1.0,0.30303030303030304,1.0,1.0,10,21.15917205810547,Treatment (hybrid + typo/intent/expansion)
+adidas sports shoes,0.3,0.16666666666666666,1.0,0.4690000933206748,10,21.198511123657227,Treatment (hybrid + typo/intent/expansion)
+reebok men under 7267,0.9,1.0,1.0,1.0,10,19.283771514892578,Treatment (hybrid + typo/intent/expansion)
+puma ballerinas,0.7,0.25,1.0,0.7849818707050383,10,19.725561141967773,Treatment (hybrid + typo/intent/expansion)

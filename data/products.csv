@@ -1,0 +1,744 @@
+product_id,title,description,category,brand,price,color,in_stock
+P00001,Nike Running Shoes - Blue,"Premium quality Running Shoes from Nike, available in Blue. Ideal for daily wear and long-lasting performance.",Footwear-Men,Nike,3000,Blue,1
+P00002,Nike Formal Shoes - Grey,"Formal Shoes by Nike, Grey edition. Built for performance, comfort, and everyday reliability.",Footwear-Men,Nike,1710,Grey,1
+P00003,Nike Running Shoes - White,"Running Shoes by Nike, White edition. Built for performance, comfort, and everyday reliability.",Footwear-Men,Nike,2900,White,1
+P00004,Woodland Sneakers - Grey,"Premium quality Sneakers from Woodland, available in Grey. Ideal for daily wear and long-lasting performance.",Footwear-Men,Woodland,4440,Grey,1
+P00005,Puma Running Shoes - White,"Shop the Puma Running Shoes in White - trusted quality, great value, and modern design.",Footwear-Men,Puma,6720,White,1
+P00006,Adidas Sneakers - Blue,Adidas Sneakers in Blue. Designed for everyday use with durable material and comfortable fit.,Footwear-Men,Adidas,1840,Blue,1
+P00007,Puma Sports Shoes - Grey,Puma Sports Shoes in Grey. Designed for everyday use with durable material and comfortable fit.,Footwear-Men,Puma,3160,Grey,1
+P00008,Woodland Running Shoes - Red,"Running Shoes by Woodland, Red edition. Built for performance, comfort, and everyday reliability.",Footwear-Men,Woodland,1640,Red,1
+P00009,Bata Sandals - Blue,"Premium quality Sandals from Bata, available in Blue. Ideal for daily wear and long-lasting performance.",Footwear-Men,Bata,5730,Blue,1
+P00010,Nike Formal Shoes - White,Nike Formal Shoes in White. Designed for everyday use with durable material and comfortable fit.,Footwear-Men,Nike,3370,White,1
+P00011,Nike Casual Shoes - Blue,"Nike presents this Casual Shoes (Blue) combining style, comfort and durability at an affordable price.",Footwear-Men,Nike,4710,Blue,1
+P00012,Puma Sneakers - Blue,Puma Sneakers in Blue. Designed for everyday use with durable material and comfortable fit.,Footwear-Men,Puma,6750,Blue,1
+P00013,Adidas Sandals - White,"Shop the Adidas Sandals in White - trusted quality, great value, and modern design.",Footwear-Men,Adidas,2340,White,1
+P00014,Bata Formal Shoes - Grey,"Bata presents this Formal Shoes (Grey) combining style, comfort and durability at an affordable price.",Footwear-Men,Bata,2800,Grey,1
+P00015,Nike Sneakers - Black,"Shop the Nike Sneakers in Black - trusted quality, great value, and modern design.",Footwear-Men,Nike,3580,Black,1
+P00016,Adidas Sandals - Blue,"Shop the Adidas Sandals in Blue - trusted quality, great value, and modern design.",Footwear-Men,Adidas,2740,Blue,1
+P00017,Bata Casual Shoes - White,"Premium quality Casual Shoes from Bata, available in White. Ideal for daily wear and long-lasting performance.",Footwear-Men,Bata,3170,White,1
+P00018,Woodland Sandals - Blue,"Shop the Woodland Sandals in Blue - trusted quality, great value, and modern design.",Footwear-Men,Woodland,5790,Blue,1
+P00019,Reebok Sports Shoes - White,"Sports Shoes by Reebok, White edition. Built for performance, comfort, and everyday reliability.",Footwear-Men,Reebok,2130,White,1
+P00020,Nike Running Shoes - White,"Premium quality Running Shoes from Nike, available in White. Ideal for daily wear and long-lasting performance.",Footwear-Men,Nike,6140,White,1
+P00021,Reebok Sandals - Black,"Shop the Reebok Sandals in Black - trusted quality, great value, and modern design.",Footwear-Men,Reebok,4150,Black,1
+P00022,Reebok Sandals - Blue,Reebok Sandals in Blue. Designed for everyday use with durable material and comfortable fit.,Footwear-Men,Reebok,5530,Blue,1
+P00023,Nike Formal Shoes - Grey,"Nike presents this Formal Shoes (Grey) combining style, comfort and durability at an affordable price.",Footwear-Men,Nike,3180,Grey,1
+P00024,Reebok Sneakers - Red,"Reebok presents this Sneakers (Red) combining style, comfort and durability at an affordable price.",Footwear-Men,Reebok,1020,Red,0
+P00025,Adidas Sandals - Black,"Adidas presents this Sandals (Black) combining style, comfort and durability at an affordable price.",Footwear-Men,Adidas,6120,Black,1
+P00026,Woodland Sandals - White,"Woodland presents this Sandals (White) combining style, comfort and durability at an affordable price.",Footwear-Men,Woodland,2250,White,1
+P00027,Woodland Sandals - Black,"Woodland presents this Sandals (Black) combining style, comfort and durability at an affordable price.",Footwear-Men,Woodland,5900,Black,1
+P00028,Nike Sports Shoes - Blue,Nike Sports Shoes in Blue. Designed for everyday use with durable material and comfortable fit.,Footwear-Men,Nike,2960,Blue,1
+P00029,Woodland Running Shoes - Black,"Shop the Woodland Running Shoes in Black - trusted quality, great value, and modern design.",footwear men,Woodland,6990,Black,1
+P00030,Woodland Sneakers - White,"Shop the Woodland Sneakers in White - trusted quality, great value, and modern design.",Footwear-Men,Woodland,6400,White,0
+P00031,Adidas Sports Shoes - Grey,"Shop the Adidas Sports Shoes in Grey - trusted quality, great value, and modern design.",Footwear-Men,Adidas,5970,Grey,0
+P00032,Woodland Formal Shoes - White,"Woodland presents this Formal Shoes (White) combining style, comfort and durability at an affordable price.",Footwear-Men,Woodland,6840,White,1
+P00033,Bata Formal Shoes - Blue,"Formal Shoes by Bata, Blue edition. Built for performance, comfort, and everyday reliability.",Footwear-Men,Bata,4590,Blue,1
+P00034,Adidas Sneakers - Black,Adidas Sneakers in Black. Designed for everyday use with durable material and comfortable fit.,Footwear-Men,Adidas,0,Black,1
+P00035,Adidas Sandals - White,Adidas Sandals in White. Designed for everyday use with durable material and comfortable fit.,Footwear-Men,Adidas,1060,White,1
+P00036,Nike Sneakers - Black,"Nike presents this Sneakers (Black) combining style, comfort and durability at an affordable price.",Footwear-Men,Nike,1260,Black,1
+P00037,Adidas Sports Shoes - Red,"Sports Shoes by Adidas, Red edition. Built for performance, comfort, and everyday reliability.",Footwear-Men,Adidas,2750,Red,1
+P00038,Woodland Sandals - Red,"Shop the Woodland Sandals in Red - trusted quality, great value, and modern design.",footwear men,Woodland,2990,Red,1
+P00039,Adidas Running Shoes - Black,"Shop the Adidas Running Shoes in Black - trusted quality, great value, and modern design.",Footwear-Men,Adidas,6400,Black,1
+P00040,Reebok Casual Shoes - Black,Reebok Casual Shoes in Black. Designed for everyday use with durable material and comfortable fit.,Footwear-Men,Reebok,6520,Black,1
+P00041,Bata Sports Shoes - Black,"Premium quality Sports Shoes from Bata, available in Black. Ideal for daily wear and long-lasting performance.",Footwear-Men,Bata,3040,Black,1
+P00042,Reebok Sneakers - Red,"Reebok presents this Sneakers (Red) combining style, comfort and durability at an affordable price.",Footwear-Men,Reebok,2500,Red,1
+P00043,Nike Casual Shoes - Grey,Nike Casual Shoes in Grey. Designed for everyday use with durable material and comfortable fit.,Footwear-Men,Nike,1800,Grey,1
+P00044,Woodland Running Shoes - Black,"Premium quality Running Shoes from Woodland, available in Black. Ideal for daily wear and long-lasting performance.",Footwear-Men,Woodland,2940,Black,1
+P00045,Reebok Sneakers - Red,"Premium quality Sneakers from Reebok, available in Red. Ideal for daily wear and long-lasting performance.",Footwear-Men,Reebok,1480,Red,1
+P00046,Reebok Sports Shoes - Red,"Shop the Reebok Sports Shoes in Red - trusted quality, great value, and modern design.",Footwear-Men,Reebok,3340,Red,1
+P00047,Bata Sandals - Red,"Premium quality Sandals from Bata, available in Red. Ideal for daily wear and long-lasting performance.",Footwear-Men,Bata,2270,Red,1
+P00048,Nike Sandals - Grey,"Nike presents this Sandals (Grey) combining style, comfort and durability at an affordable price.",Footwear-Men,Nike,1500,Grey,1
+P00049,Woodland Casual Shoes - Grey,"Premium quality Casual Shoes from Woodland, available in Grey. Ideal for daily wear and long-lasting performance.",Footwear-Men,Woodland,5350,Grey,1
+P00050,Woodland Running Shoes - White,"Running Shoes by Woodland, White edition. Built for performance, comfort, and everyday reliability.",Footwear-Men,Woodland,1560,White,1
+P00051,Adidas Casual Shoes - Black,"Premium quality Casual Shoes from Adidas, available in Black. Ideal for daily wear and long-lasting performance.",Footwear-Men,Adidas,5660,Black,1
+P00052,Nike Sandals - Black,"Sandals by Nike, Black edition. Built for performance, comfort, and everyday reliability.",Footwear-Men,Nike,4430,Black,1
+P00053,Puma Sports Shoes - White,"Puma presents this Sports Shoes (White) combining style, comfort and durability at an affordable price.",Footwear-Men,Puma,6480,White,1
+P00054,Reebok Sneakers - Blue,"Reebok presents this Sneakers (Blue) combining style, comfort and durability at an affordable price.",Footwear-Men,Reebok,4740,Blue,0
+P00055,Nike Running Shoes - Red,"Running Shoes by Nike, Red edition. Built for performance, comfort, and everyday reliability.",Footwear-Men,Nike,6090,Red,0
+P00056,Nike Sandals - White,"Nike presents this Sandals (White) combining style, comfort and durability at an affordable price.",Footwear-Men,Nike,5140,White,1
+P00057,Puma Running Shoes - White,"Puma presents this Running Shoes (White) combining style, comfort and durability at an affordable price.",Footwear-Men,Puma,4030,White,1
+P00058,Woodland Formal Shoes - Blue,"Formal Shoes by Woodland, Blue edition. Built for performance, comfort, and everyday reliability.",Footwear-Men,Woodland,6010,Blue,1
+P00059,Woodland Sports Shoes - Black,"Woodland presents this Sports Shoes (Black) combining style, comfort and durability at an affordable price.",Footwear-Men,Woodland,2100,Black,1
+P00060,Nike Formal Shoes - Grey,"Nike presents this Formal Shoes (Grey) combining style, comfort and durability at an affordable price.",Footwear-Men,Nike,2270,Grey,1
+P00061,Adidas Formal Shoes - Blue,"Adidas presents this Formal Shoes (Blue) combining style, comfort and durability at an affordable price.",Footwear-Men,Adidas,2670,Blue,1
+P00062,Puma Running Shoes - Black,"Shop the Puma Running Shoes in Black - trusted quality, great value, and modern design.",Footwear-Men,Puma,6200,Black,1
+P00063,Nike Running Shoes - Blue,"Nike presents this Running Shoes (Blue) combining style, comfort and durability at an affordable price.",Footwear-Men,,2070,Blue,1
+P00064,Reebok Sandals - Red,Reebok Sandals in Red. Designed for everyday use with durable material and comfortable fit.,Footwear-Men,Reebok,5590,Red,1
+P00065,Bata Sneakers - Grey,"Bata presents this Sneakers (Grey) combining style, comfort and durability at an affordable price.",Footwear-Men,Bata,1290,Grey,1
+P00066,Adidas Casual Shoes - White,,Footwear-Men,Adidas,1340,White,1
+P00067,Nike Sports Shoes - White,"Premium quality Sports Shoes from Nike, available in White. Ideal for daily wear and long-lasting performance.",Footwear-Men,Nike,6590,White,1
+P00068,Puma Sandals - Red,"Premium quality Sandals from Puma, available in Red. Ideal for daily wear and long-lasting performance.",Footwear-Men,Puma,6080,Red,0
+P00069,Adidas Sneakers - White,Adidas Sneakers in White. Designed for everyday use with durable material and comfortable fit.,Footwear-Men,,4380,White,1
+P00070,Puma Casual Shoes - White,"Premium quality Casual Shoes from Puma, available in White. Ideal for daily wear and long-lasting performance.",Footwear-Men,Puma,3180,White,1
+P00071,Nike Casual Shoes - Black,"Premium quality Casual Shoes from Nike, available in Black. Ideal for daily wear and long-lasting performance.",Footwear-Men,Nike,4850,Black,1
+P00072,Reebok Sports Shoes - Blue,"Premium quality Sports Shoes from Reebok, available in Blue. Ideal for daily wear and long-lasting performance.",Footwear-Men,Reebok,2860,Blue,1
+P00073,Adidas Casual Shoes - Blue,Adidas Casual Shoes in Blue. Designed for everyday use with durable material and comfortable fit.,Footwear-Men,Adidas,3280,Blue,0
+P00074,Puma Sports Shoes - Grey,"Sports Shoes by Puma, Grey edition. Built for performance, comfort, and everyday reliability.",Footwear-Men,Puma,4270,Grey,1
+P00075,Nike Running Shoes - Blue,"Running Shoes by Nike, Blue edition. Built for performance, comfort, and everyday reliability.",Footwear-Men,Nike,2460,Blue,0
+P00076,Nike Running Shoes - Gold,"Nike presents this Running Shoes (Gold) combining style, comfort and durability at an affordable price.",Footwear-Women,Nike,4260,Gold,1
+P00077,Puma Heels - Gold,Puma Heels in Gold. Designed for everyday use with durable material and comfortable fit.,Footwear-Women,Puma,-1,Gold,1
+P00078,Metro Sneakers - Pink,"Shop the Metro Sneakers in Pink - trusted quality, great value, and modern design.",Footwear-Women,Metro,1060,Pink,1
+P00079,Metro Flip Flops - White,"Shop the Metro Flip Flops in White - trusted quality, great value, and modern design.",Footwear-Women,Metro,3680,White,1
+P00080,Puma Sandals - Pink,"Puma presents this Sandals (Pink) combining style, comfort and durability at an affordable price.",Footwear-Women,Puma,1720,Pink,1
+P00081,Bata Ballerinas - Beige,"Ballerinas by Bata, Beige edition. Built for performance, comfort, and everyday reliability.",Footwear-Women,Bata,3120,Beige,1
+P00082,Bata Flip Flops - Beige,"Flip Flops by Bata, Beige edition. Built for performance, comfort, and everyday reliability.",Footwear-Women,Bata,2120,Beige,1
+P00083,Bata Sandals - Black,"Bata presents this Sandals (Black) combining style, comfort and durability at an affordable price.",Footwear-Women,Bata,3190,Black,1
+P00084,Metro Sandals - Pink,"Shop the Metro Sandals in Pink - trusted quality, great value, and modern design.",Footwear-Women,Metro,4510,Pink,1
+P00085,Adidas Sandals - Beige,Adidas Sandals in Beige. Designed for everyday use with durable material and comfortable fit.,footwear women,Adidas,2090,Beige,1
+P00086,Metro Ballerinas - Black,"Metro presents this Ballerinas (Black) combining style, comfort and durability at an affordable price.",Footwear-Women,Metro,2620,Black,1
+P00087,Adidas Sneakers - Black,"Premium quality Sneakers from Adidas, available in Black. Ideal for daily wear and long-lasting performance.",Footwear-Women,Adidas,1080,Black,0
+P00088,Metro Running Shoes - Beige,"Running Shoes by Metro, Beige edition. Built for performance, comfort, and everyday reliability.",Footwear-Women,Metro,4090,Beige,1
+P00089,Bata Heels - Beige,"Premium quality Heels from Bata, available in Beige. Ideal for daily wear and long-lasting performance.",Footwear-Women,Bata,2700,Beige,1
+P00090,Nike Running Shoes - Beige,"Premium quality Running Shoes from Nike, available in Beige. Ideal for daily wear and long-lasting performance.",Footwear-Women,,2490,Beige,1
+P00091,Metro Heels - Black,"Premium quality Heels from Metro, available in Black. Ideal for daily wear and long-lasting performance.",Footwear-Women,Metro,5260,Black,1
+P00092,Nike Heels - White,"Heels by Nike, White edition. Built for performance, comfort, and everyday reliability.",Footwear-Women,Nike,4500,White,0
+P00093,Metro Ballerinas - Beige,"Ballerinas by Metro, Beige edition. Built for performance, comfort, and everyday reliability.",Footwear-Women,Metro,5720,Beige,1
+P00094,Metro Heels - White,"Shop the Metro Heels in White - trusted quality, great value, and modern design.",Footwear-Women,Metro,4590,White,1
+P00095,Adidas Flip Flops - Pink,"Shop the Adidas Flip Flops in Pink - trusted quality, great value, and modern design.",Footwear-Women,Adidas,4970,Pink,1
+P00096,Puma Heels - Black,"Premium quality Heels from Puma, available in Black. Ideal for daily wear and long-lasting performance.",Footwear-Women,Puma,3040,Black,1
+P00097,Puma Sandals - Black,"Premium quality Sandals from Puma, available in Black. Ideal for daily wear and long-lasting performance.",Footwear-Women,Puma,1830,Black,1
+P00098,Adidas Flip Flops - White,"Shop the Adidas Flip Flops in White - trusted quality, great value, and modern design.",Footwear-Women,Adidas,1220,White,1
+P00099,Metro Heels - Beige,"Premium quality Heels from Metro, available in Beige. Ideal for daily wear and long-lasting performance.",Footwear-Women,Metro,1210,Beige,1
+P00100,Bata Sandals - Black,"Shop the Bata Sandals in Black - trusted quality, great value, and modern design.",Footwear-Women,Bata,5420,Black,1
+P00101,Puma Ballerinas - Beige,"Ballerinas by Puma, Beige edition. Built for performance, comfort, and everyday reliability.",Footwear-Women,Puma,4130,Beige,1
+P00102,Metro Sandals - White,"Premium quality Sandals from Metro, available in White. Ideal for daily wear and long-lasting performance.",Footwear-Women,Metro,4700,White,1
+P00103,Bata Running Shoes - Beige,"Shop the Bata Running Shoes in Beige - trusted quality, great value, and modern design.",Footwear-Women,Bata,3450,Beige,1
+P00104,Bata Sneakers - Gold,Bata Sneakers in Gold. Designed for everyday use with durable material and comfortable fit.,Footwear-Women,Bata,5070,Gold,1
+P00105,Metro Sandals - Black,"Shop the Metro Sandals in Black - trusted quality, great value, and modern design.",Footwear-Women,Metro,1390,Black,1
+P00106,Bata Sneakers - Black,"Shop the Bata Sneakers in Black - trusted quality, great value, and modern design.",Footwear-Women,Bata,2830,Black,1
+P00107,Bata Ballerinas - Pink,"Bata presents this Ballerinas (Pink) combining style, comfort and durability at an affordable price.",Footwear-Women,Bata,3800,Pink,1
+P00108,Bata Ballerinas - Black,Bata Ballerinas in Black. Designed for everyday use with durable material and comfortable fit.,Footwear-Women,Bata,4550,Black,1
+P00109,Nike Ballerinas - White,Nike Ballerinas in White. Designed for everyday use with durable material and comfortable fit.,Footwear-Women,Nike,1260,White,1
+P00110,Adidas Sneakers - Black,"Premium quality Sneakers from Adidas, available in Black. Ideal for daily wear and long-lasting performance.",Footwear-Women,Adidas,5790,Black,1
+P00111,Bata Flip Flops - Black,"Premium quality Flip Flops from Bata, available in Black. Ideal for daily wear and long-lasting performance.",Footwear-Women,Bata,5320,Black,1
+P00112,Puma Ballerinas - White,"Ballerinas by Puma, White edition. Built for performance, comfort, and everyday reliability.",Footwear-Women,Puma,5660,White,0
+P00113,Nike Sneakers - Pink,"Sneakers by Nike, Pink edition. Built for performance, comfort, and everyday reliability.",Footwear-Women,Nike,1580,Pink,1
+P00114,Puma Sandals - Beige,"Premium quality Sandals from Puma, available in Beige. Ideal for daily wear and long-lasting performance.",Footwear-Women,Puma,3950,Beige,1
+P00115,Adidas Running Shoes - Pink,Adidas Running Shoes in Pink. Designed for everyday use with durable material and comfortable fit.,Footwear-Women,Adidas,5620,Pink,1
+P00116,Metro Running Shoes - Pink,"Shop the Metro Running Shoes in Pink - trusted quality, great value, and modern design.",Footwear-Women,Metro,5060,Pink,1
+P00117,Nike Sandals - Pink,"Shop the Nike Sandals in Pink - trusted quality, great value, and modern design.",Footwear-Women,Nike,800,Pink,1
+P00118,Nike Heels - Pink,"Shop the Nike Heels in Pink - trusted quality, great value, and modern design.",Footwear-Women,Nike,5900,Pink,1
+P00119,Bata Sneakers - Gold,"Sneakers by Bata, Gold edition. Built for performance, comfort, and everyday reliability.",Footwear-Women,Bata,2910,Gold,1
+P00120,Metro Heels - Beige,"Heels by Metro, Beige edition. Built for performance, comfort, and everyday reliability.",Footwear-Women,Metro,4270,Beige,1
+P00121,Adidas Running Shoes - Pink,"Premium quality Running Shoes from Adidas, available in Pink. Ideal for daily wear and long-lasting performance.",Footwear-Women,Adidas,4390,Pink,1
+P00122,Metro Sandals - Beige,Metro Sandals in Beige. Designed for everyday use with durable material and comfortable fit.,Footwear-Women,Metro,3450,Beige,1
+P00123,Puma Sneakers - Beige,"Puma presents this Sneakers (Beige) combining style, comfort and durability at an affordable price.",Footwear-Women,Puma,2440,Beige,1
+P00124,Puma Ballerinas - Gold,"Ballerinas by Puma, Gold edition. Built for performance, comfort, and everyday reliability.",footwear women,Puma,2960,Gold,1
+P00125,Adidas Running Shoes - White,"Shop the Adidas Running Shoes in White - trusted quality, great value, and modern design.",Footwear-Women,Adidas,4030,White,1
+P00126,Adidas Flip Flops - Beige,"Shop the Adidas Flip Flops in Beige - trusted quality, great value, and modern design.",Footwear-Women,Adidas,5990,Beige,1
+P00127,Nike Running Shoes - Pink,"Shop the Nike Running Shoes in Pink - trusted quality, great value, and modern design.",Footwear-Women,Nike,2510,Pink,1
+P00128,Puma Flip Flops - Gold,"Shop the Puma Flip Flops in Gold - trusted quality, great value, and modern design.",Footwear-Women,Puma,3720,Gold,1
+P00129,Puma Heels - Gold,"Puma presents this Heels (Gold) combining style, comfort and durability at an affordable price.",Footwear-Women,Puma,3410,Gold,1
+P00130,Puma Ballerinas - Pink,Puma Ballerinas in Pink. Designed for everyday use with durable material and comfortable fit.,Footwear-Women,Puma,2590,Pink,1
+P00131,Puma Running Shoes - Gold,"Premium quality Running Shoes from Puma, available in Gold. Ideal for daily wear and long-lasting performance.",Footwear-Women,Puma,2220,Gold,1
+P00132,Bata Ballerinas - Gold,"Ballerinas by Bata, Gold edition. Built for performance, comfort, and everyday reliability.",footwear women,Bata,5000,Gold,1
+P00133,Nike Sneakers - Pink,"Nike presents this Sneakers (Pink) combining style, comfort and durability at an affordable price.",Footwear-Women,Nike,2560,Pink,1
+P00134,Nike Flip Flops - Gold,"Nike presents this Flip Flops (Gold) combining style, comfort and durability at an affordable price.",Footwear-Women,Nike,1740,Gold,1
+P00135,Nike Sandals - Pink,"Shop the Nike Sandals in Pink - trusted quality, great value, and modern design.",Footwear-Women,Nike,1730,Pink,1
+P00136,Nike Sandals - Pink,"Shop the Nike Sandals in Pink - trusted quality, great value, and modern design.",Footwear-Women,Nike,4540,Pink,1
+P00137,Adidas Running Shoes - Pink,,Footwear-Women,Adidas,4610,Pink,1
+P00138,Bata Heels - Black,Bata Heels in Black. Designed for everyday use with durable material and comfortable fit.,Footwear-Women,Bata,5420,Black,1
+P00139,Roadster T-Shirt - Navy,"T-Shirt by Roadster, Navy edition. Built for performance, comfort, and everyday reliability.",Apparel-Men,Roadster,880,Navy,1
+P00140,Allen Solly Hoodie - Olive,"Hoodie by Allen Solly, Olive edition. Built for performance, comfort, and everyday reliability.",Apparel-Men,Allen Solly,1320,Olive,1
+P00141,Zara Formal Shirt - Olive,"Zara presents this Formal Shirt (Olive) combining style, comfort and durability at an affordable price.",Apparel-Men,Zara,2160,Olive,1
+P00142,Levis Hoodie - Black,"Premium quality Hoodie from Levis, available in Black. Ideal for daily wear and long-lasting performance.",Apparel-Men,Levis,3520,Black,1
+P00143,Roadster Shorts - Black,"Premium quality Shorts from Roadster, available in Black. Ideal for daily wear and long-lasting performance.",Apparel-Men,Roadster,1040,Black,1
+P00144,Levis Jeans - Black,"Shop the Levis Jeans in Black - trusted quality, great value, and modern design.",Apparel-Men,Levis,2070,Black,1
+P00145,Zara Formal Shirt - Black,"Zara presents this Formal Shirt (Black) combining style, comfort and durability at an affordable price.",Apparel-Men,Zara,1350,Black,1
+P00146,US Polo Jacket - Black,"Premium quality Jacket from US Polo, available in Black. Ideal for daily wear and long-lasting performance.",Apparel-Men,US Polo,3210,Black,0
+P00147,US Polo Hoodie - Navy,US Polo Hoodie in Navy. Designed for everyday use with durable material and comfortable fit.,Apparel-Men,US Polo,2140,Navy,1
+P00148,US Polo Jeans - White,"Premium quality Jeans from US Polo, available in White. Ideal for daily wear and long-lasting performance.",Apparel-Men,US Polo,3780,White,1
+P00149,H&M Formal Shirt - Olive,"Formal Shirt by H&M, Olive edition. Built for performance, comfort, and everyday reliability.",Apparel-Men,H&M,3470,Olive,0
+P00150,Zara T-Shirt - Grey,"Zara presents this T-Shirt (Grey) combining style, comfort and durability at an affordable price.",Apparel-Men,Zara,3220,Grey,1
+P00151,Roadster Hoodie - Olive,"Shop the Roadster Hoodie in Olive - trusted quality, great value, and modern design.",Apparel-Men,Roadster,2420,Olive,1
+P00152,Levis Jacket - White,"Levis presents this Jacket (White) combining style, comfort and durability at an affordable price.",Apparel-Men,Levis,2870,White,1
+P00153,H&M Shorts - Olive,H&M Shorts in Olive. Designed for everyday use with durable material and comfortable fit.,Apparel-Men,H&M,2800,Olive,0
+P00154,US Polo Formal Shirt - Olive,"Premium quality Formal Shirt from US Polo, available in Olive. Ideal for daily wear and long-lasting performance.",Apparel-Men,US Polo,-1,Olive,1
+P00155,US Polo Jacket - White,"Jacket by US Polo, White edition. Built for performance, comfort, and everyday reliability.",Apparel-Men,US Polo,1140,White,1
+P00156,Zara T-Shirt - Grey,"Shop the Zara T-Shirt in Grey - trusted quality, great value, and modern design.",Apparel-Men,Zara,1820,Grey,1
+P00157,US Polo T-Shirt - Navy,"Shop the US Polo T-Shirt in Navy - trusted quality, great value, and modern design.",Apparel-Men,US Polo,1750,Navy,1
+P00158,Roadster Shorts - Grey,"Shorts by Roadster, Grey edition. Built for performance, comfort, and everyday reliability.",Apparel-Men,Roadster,3730,Grey,1
+P00159,Levis Formal Shirt - White,Levis Formal Shirt in White. Designed for everyday use with durable material and comfortable fit.,Apparel-Men,Levis,1720,White,0
+P00160,Zara Hoodie - Black,"Hoodie by Zara, Black edition. Built for performance, comfort, and everyday reliability.",Apparel-Men,Zara,3090,Black,1
+P00161,Levis Jeans - Olive,"Jeans by Levis, Olive edition. Built for performance, comfort, and everyday reliability.",Apparel-Men,Levis,1880,Olive,1
+P00162,US Polo Jacket - Black,"US Polo presents this Jacket (Black) combining style, comfort and durability at an affordable price.",Apparel-Men,US Polo,1230,Black,1
+P00163,Roadster Jacket - Grey,Roadster Jacket in Grey. Designed for everyday use with durable material and comfortable fit.,Apparel-Men,Roadster,900,Grey,0
+P00164,Allen Solly Jeans - Navy,"Jeans by Allen Solly, Navy edition. Built for performance, comfort, and everyday reliability.",Apparel-Men,Allen Solly,1670,Navy,1
+P00165,Zara T-Shirt - Navy,Zara T-Shirt in Navy. Designed for everyday use with durable material and comfortable fit.,Apparel-Men,Zara,3840,Navy,1
+P00166,Levis Shorts - Navy,"Levis presents this Shorts (Navy) combining style, comfort and durability at an affordable price.",Apparel-Men,Levis,2440,Navy,1
+P00167,Roadster Jacket - Grey,"Premium quality Jacket from Roadster, available in Grey. Ideal for daily wear and long-lasting performance.",Apparel-Men,Roadster,2330,Grey,1
+P00168,H&M Jacket - Navy,"Jacket by H&M, Navy edition. Built for performance, comfort, and everyday reliability.",Apparel-Men,H&M,2850,Navy,1
+P00169,H&M T-Shirt - White,"Shop the H&M T-Shirt in White - trusted quality, great value, and modern design.",Apparel-Men,H&M,3560,White,1
+P00170,Allen Solly Formal Shirt - Black,"Allen Solly presents this Formal Shirt (Black) combining style, comfort and durability at an affordable price.",Apparel-Men,Allen Solly,1560,Black,1
+P00171,Allen Solly Shorts - Grey,"Premium quality Shorts from Allen Solly, available in Grey. Ideal for daily wear and long-lasting performance.",Apparel-Men,Allen Solly,3940,Grey,1
+P00172,Zara Formal Shirt - White,"Formal Shirt by Zara, White edition. Built for performance, comfort, and everyday reliability.",Apparel-Men,Zara,2660,White,1
+P00173,Roadster Jeans - Navy,"Shop the Roadster Jeans in Navy - trusted quality, great value, and modern design.",Apparel-Men,Roadster,2740,Navy,1
+P00174,Zara T-Shirt - White,"Shop the Zara T-Shirt in White - trusted quality, great value, and modern design.",Apparel-Men,Zara,3450,White,1
+P00175,Zara Jacket - Navy,Zara Jacket in Navy. Designed for everyday use with durable material and comfortable fit.,Apparel-Men,Zara,2430,Navy,1
+P00176,Allen Solly Formal Shirt - Black,"Shop the Allen Solly Formal Shirt in Black - trusted quality, great value, and modern design.",Apparel-Men,Allen Solly,3980,Black,1
+P00177,Zara T-Shirt - Navy,"Premium quality T-Shirt from Zara, available in Navy. Ideal for daily wear and long-lasting performance.",Apparel-Men,Zara,2080,Navy,1
+P00178,Roadster Formal Shirt - Olive,"Shop the Roadster Formal Shirt in Olive - trusted quality, great value, and modern design.",Apparel-Men,Roadster,3240,Olive,1
+P00179,Roadster Shorts - Olive,"Roadster presents this Shorts (Olive) combining style, comfort and durability at an affordable price.",Apparel-Men,Roadster,1960,Olive,1
+P00180,Zara Hoodie - Black,Zara Hoodie in Black. Designed for everyday use with durable material and comfortable fit.,Apparel-Men,Zara,2930,Black,1
+P00181,US Polo Formal Shirt - Navy,US Polo Formal Shirt in Navy. Designed for everyday use with durable material and comfortable fit.,Apparel-Men,US Polo,3460,Navy,1
+P00182,Levis Shorts - Black,"Premium quality Shorts from Levis, available in Black. Ideal for daily wear and long-lasting performance.",Apparel-Men,Levis,2220,Black,1
+P00183,Levis T-Shirt - White,Levis T-Shirt in White. Designed for everyday use with durable material and comfortable fit.,Apparel-Men,Levis,3660,White,1
+P00184,Roadster Jacket - Navy,"Jacket by Roadster, Navy edition. Built for performance, comfort, and everyday reliability.",Apparel-Men,Roadster,1400,Navy,1
+P00185,US Polo Jeans - Navy,US Polo Jeans in Navy. Designed for everyday use with durable material and comfortable fit.,Apparel-Men,US Polo,1120,Navy,1
+P00186,Zara Hoodie - Navy,"Hoodie by Zara, Navy edition. Built for performance, comfort, and everyday reliability.",Apparel-Men,Zara,2440,Navy,1
+P00187,Zara Shorts - White,"Zara presents this Shorts (White) combining style, comfort and durability at an affordable price.",Apparel-Men,Zara,2280,White,1
+P00188,Zara Formal Shirt - Olive,Zara Formal Shirt in Olive. Designed for everyday use with durable material and comfortable fit.,Apparel-Men,Zara,1050,Olive,1
+P00189,Roadster Hoodie - White,"Shop the Roadster Hoodie in White - trusted quality, great value, and modern design.",Apparel-Men,Roadster,3020,White,1
+P00190,Zara Formal Shirt - Navy,"Shop the Zara Formal Shirt in Navy - trusted quality, great value, and modern design.",Apparel-Men,Zara,1970,Navy,1
+P00191,Zara Hoodie - White,"Zara presents this Hoodie (White) combining style, comfort and durability at an affordable price.",Apparel-Men,Zara,2750,White,0
+P00192,Roadster T-Shirt - Grey,Roadster T-Shirt in Grey. Designed for everyday use with durable material and comfortable fit.,Apparel-Men,Roadster,1520,Grey,1
+P00193,US Polo Shorts - Black,"Shop the US Polo Shorts in Black - trusted quality, great value, and modern design.",Apparel-Men,,2880,Black,1
+P00194,Roadster Jeans - Olive,"Roadster presents this Jeans (Olive) combining style, comfort and durability at an affordable price.",Apparel-Men,Roadster,3680,Olive,1
+P00195,H&M Hoodie - White,"Premium quality Hoodie from H&M, available in White. Ideal for daily wear and long-lasting performance.",Apparel-Men,H&M,3180,White,1
+P00196,US Polo Shorts - Black,"Shop the US Polo Shorts in Black - trusted quality, great value, and modern design.",Apparel-Men,US Polo,1660,Black,1
+P00197,Roadster Shorts - Navy,"Roadster presents this Shorts (Navy) combining style, comfort and durability at an affordable price.",Apparel-Men,Roadster,770,Navy,1
+P00198,Zara Jeans - Navy,"Jeans by Zara, Navy edition. Built for performance, comfort, and everyday reliability.",Apparel-Men,Zara,940,Navy,1
+P00199,Roadster Hoodie - Olive,"Premium quality Hoodie from Roadster, available in Olive. Ideal for daily wear and long-lasting performance.",Apparel-Men,Roadster,1520,Olive,1
+P00200,Zara Formal Shirt - White,Zara Formal Shirt in White. Designed for everyday use with durable material and comfortable fit.,Apparel-Men,Zara,3690,White,1
+P00201,Levis Jeans - Navy,"Shop the Levis Jeans in Navy - trusted quality, great value, and modern design.",Apparel-Men,Levis,3920,Navy,0
+P00202,Allen Solly Formal Shirt - Black,"Shop the Allen Solly Formal Shirt in Black - trusted quality, great value, and modern design.",Apparel-Men,Allen Solly,3640,Black,1
+P00203,Allen Solly T-Shirt - Grey,"Allen Solly presents this T-Shirt (Grey) combining style, comfort and durability at an affordable price.",Apparel-Men,Allen Solly,1910,Grey,1
+P00204,US Polo Formal Shirt - Black,"Premium quality Formal Shirt from US Polo, available in Black. Ideal for daily wear and long-lasting performance.",Apparel-Men,US Polo,3160,Black,1
+P00205,Allen Solly Hoodie - White,"Premium quality Hoodie from Allen Solly, available in White. Ideal for daily wear and long-lasting performance.",Apparel-Men,Allen Solly,2900,White,1
+P00206,US Polo Jacket - White,"Shop the US Polo Jacket in White - trusted quality, great value, and modern design.",Apparel-Men,US Polo,3060,White,1
+P00207,Levis T-Shirt - White,Levis T-Shirt in White. Designed for everyday use with durable material and comfortable fit.,Apparel-Men,,2420,White,1
+P00208,Allen Solly Jeans - Grey,"Allen Solly presents this Jeans (Grey) combining style, comfort and durability at an affordable price.",Apparel-Men,Allen Solly,2260,Grey,1
+P00209,US Polo Shorts - Olive,"Shorts by US Polo, Olive edition. Built for performance, comfort, and everyday reliability.",apparel men,US Polo,2120,Olive,1
+P00210,H&M Jacket - Black,"Shop the H&M Jacket in Black - trusted quality, great value, and modern design.",Apparel-Men,H&M,3810,Black,1
+P00211,Roadster T-Shirt - White,"Shop the Roadster T-Shirt in White - trusted quality, great value, and modern design.",Apparel-Men,Roadster,1290,White,1
+P00212,Vero Moda Kurti - Maroon,Vero Moda Kurti in Maroon. Designed for everyday use with durable material and comfortable fit.,Apparel-Women,Vero Moda,3340,Maroon,1
+P00213,H&M Kurti - White,"Premium quality Kurti from H&M, available in White. Ideal for daily wear and long-lasting performance.",Apparel-Women,H&M,1150,White,1
+P00214,W Kurti - Black,"Premium quality Kurti from W, available in Black. Ideal for daily wear and long-lasting performance.",Apparel-Women,W,3130,Black,0
+P00215,W Dress - Black,"Dress by W, Black edition. Built for performance, comfort, and everyday reliability.",Apparel-Women,W,2100,Black,1
+P00216,H&M Top - Pink,"H&M presents this Top (Pink) combining style, comfort and durability at an affordable price.",Apparel-Women,H&M,420,Pink,1
+P00217,H&M Dress - Yellow,"Premium quality Dress from H&M, available in Yellow. Ideal for daily wear and long-lasting performance.",Apparel-Women,H&M,2450,Yellow,1
+P00218,Zara Dress - Black,"Premium quality Dress from Zara, available in Black. Ideal for daily wear and long-lasting performance.",Apparel-Women,Zara,3330,Black,1
+P00219,Zara Dress - Maroon,"Premium quality Dress from Zara, available in Maroon. Ideal for daily wear and long-lasting performance.",Apparel-Women,Zara,830,Maroon,1
+P00220,W Kurti - Black,"Shop the W Kurti in Black - trusted quality, great value, and modern design.",Apparel-Women,W,4300,Black,1
+P00221,W Jacket - Black,"Jacket by W, Black edition. Built for performance, comfort, and everyday reliability.",Apparel-Women,W,4100,Black,1
+P00222,W Kurti - Yellow,"Shop the W Kurti in Yellow - trusted quality, great value, and modern design.",Apparel-Women,W,2870,Yellow,1
+P00223,Zara Kurti - White,"Shop the Zara Kurti in White - trusted quality, great value, and modern design.",Apparel-Women,Zara,3690,White,1
+P00224,Biba Leggings - White,Biba Leggings in White. Designed for everyday use with durable material and comfortable fit.,Apparel-Women,Biba,1000,White,1
+P00225,H&M Kurti - Pink,"Kurti by H&M, Pink edition. Built for performance, comfort, and everyday reliability.",Apparel-Women,H&M,2650,Pink,1
+P00226,W Leggings - Maroon,"Leggings by W, Maroon edition. Built for performance, comfort, and everyday reliability.",Apparel-Women,W,3520,Maroon,1
+P00227,Biba Jacket - Yellow,Biba Jacket in Yellow. Designed for everyday use with durable material and comfortable fit.,Apparel-Women,,3920,Yellow,1
+P00228,Zara Leggings - Yellow,"Shop the Zara Leggings in Yellow - trusted quality, great value, and modern design.",Apparel-Women,Zara,2160,Yellow,1
+P00229,H&M Jeans - Maroon,"Shop the H&M Jeans in Maroon - trusted quality, great value, and modern design.",Apparel-Women,H&M,4110,Maroon,1
+P00230,Zara Top - White,"Zara presents this Top (White) combining style, comfort and durability at an affordable price.",Apparel-Women,Zara,2960,White,1
+P00231,H&M Leggings - White,H&M Leggings in White. Designed for everyday use with durable material and comfortable fit.,Apparel-Women,H&M,950,White,1
+P00232,Zara Jeans - Black,"Premium quality Jeans from Zara, available in Black. Ideal for daily wear and long-lasting performance.",Apparel-Women,Zara,3450,Black,1
+P00233,W Jacket - Yellow,W Jacket in Yellow. Designed for everyday use with durable material and comfortable fit.,Apparel-Women,W,3100,Yellow,1
+P00234,Only Jeans - Black,"Jeans by Only, Black edition. Built for performance, comfort, and everyday reliability.",Apparel-Women,Only,2760,Black,1
+P00235,Zara Jacket - Yellow,"Premium quality Jacket from Zara, available in Yellow. Ideal for daily wear and long-lasting performance.",Apparel-Women,Zara,2140,Yellow,1
+P00236,H&M Kurti - Maroon,H&M Kurti in Maroon. Designed for everyday use with durable material and comfortable fit.,Apparel-Women,H&M,3410,Maroon,1
+P00237,W Dress - White,"Dress by W, White edition. Built for performance, comfort, and everyday reliability.",Apparel-Women,W,610,White,0
+P00238,Only Top - Black,"Only presents this Top (Black) combining style, comfort and durability at an affordable price.",Apparel-Women,Only,1880,Black,1
+P00239,Vero Moda Top - Maroon,"Premium quality Top from Vero Moda, available in Maroon. Ideal for daily wear and long-lasting performance.",Apparel-Women,Vero Moda,450,Maroon,1
+P00240,W Leggings - White,"Premium quality Leggings from W, available in White. Ideal for daily wear and long-lasting performance.",Apparel-Women,W,970,White,1
+P00241,Zara Kurti - Yellow,"Shop the Zara Kurti in Yellow - trusted quality, great value, and modern design.",Apparel-Women,Zara,2160,Yellow,1
+P00242,Vero Moda Dress - Maroon,"Vero Moda presents this Dress (Maroon) combining style, comfort and durability at an affordable price.",Apparel-Women,Vero Moda,2950,Maroon,1
+P00243,W Jacket - Black,"Premium quality Jacket from W, available in Black. Ideal for daily wear and long-lasting performance.",Apparel-Women,W,830,Black,1
+P00244,W Kurti - Black,"Shop the W Kurti in Black - trusted quality, great value, and modern design.",Apparel-Women,W,2630,Black,1
+P00245,Biba Jacket - White,"Biba presents this Jacket (White) combining style, comfort and durability at an affordable price.",Apparel-Women,Biba,3790,White,1
+P00246,W Kurti - Maroon,W Kurti in Maroon. Designed for everyday use with durable material and comfortable fit.,Apparel-Women,W,3920,Maroon,1
+P00247,Only Jacket - White,Only Jacket in White. Designed for everyday use with durable material and comfortable fit.,Apparel-Women,Only,2920,White,1
+P00248,W Kurti - Black,"W presents this Kurti (Black) combining style, comfort and durability at an affordable price.",Apparel-Women,W,2070,Black,0
+P00249,H&M Top - Maroon,H&M Top in Maroon. Designed for everyday use with durable material and comfortable fit.,Apparel-Women,H&M,3090,Maroon,1
+P00250,Only Jeans - Pink,"Shop the Only Jeans in Pink - trusted quality, great value, and modern design.",Apparel-Women,Only,1460,Pink,1
+P00251,H&M Jacket - Yellow,H&M Jacket in Yellow. Designed for everyday use with durable material and comfortable fit.,Apparel-Women,H&M,3300,Yellow,1
+P00252,Only Kurti - White,"Shop the Only Kurti in White - trusted quality, great value, and modern design.",Apparel-Women,Only,550,White,0
+P00253,Vero Moda Jacket - White,"Shop the Vero Moda Jacket in White - trusted quality, great value, and modern design.",Apparel-Women,Vero Moda,3710,White,1
+P00254,Biba Kurti - Maroon,"Kurti by Biba, Maroon edition. Built for performance, comfort, and everyday reliability.",apparel women,Biba,1810,Maroon,1
+P00255,Only Top - Black,Only Top in Black. Designed for everyday use with durable material and comfortable fit.,Apparel-Women,Only,3980,Black,1
+P00256,W Jeans - Yellow,"Shop the W Jeans in Yellow - trusted quality, great value, and modern design.",Apparel-Women,W,1040,Yellow,1
+P00257,Only Top - Pink,"Premium quality Top from Only, available in Pink. Ideal for daily wear and long-lasting performance.",Apparel-Women,Only,3130,Pink,1
+P00258,Only Kurti - Yellow,"Only presents this Kurti (Yellow) combining style, comfort and durability at an affordable price.",Apparel-Women,Only,1990,Yellow,1
+P00259,Only Dress - Pink,"Premium quality Dress from Only, available in Pink. Ideal for daily wear and long-lasting performance.",Apparel-Women,Only,1240,Pink,1
+P00260,H&M Jacket - Pink,"Premium quality Jacket from H&M, available in Pink. Ideal for daily wear and long-lasting performance.",Apparel-Women,H&M,1020,Pink,0
+P00261,Only Jeans - White,"Jeans by Only, White edition. Built for performance, comfort, and everyday reliability.",Apparel-Women,Only,-10,White,1
+P00262,W Top - Maroon,"Shop the W Top in Maroon - trusted quality, great value, and modern design.",Apparel-Women,W,1640,Maroon,1
+P00263,Biba Leggings - Maroon,"Leggings by Biba, Maroon edition. Built for performance, comfort, and everyday reliability.",Apparel-Women,Biba,2650,Maroon,1
+P00264,W Kurti - Maroon,"Shop the W Kurti in Maroon - trusted quality, great value, and modern design.",Apparel-Women,W,4180,Maroon,1
+P00265,Vero Moda Top - Black,"Top by Vero Moda, Black edition. Built for performance, comfort, and everyday reliability.",Apparel-Women,Vero Moda,1140,Black,1
+P00266,Biba Jeans - Yellow,"Shop the Biba Jeans in Yellow - trusted quality, great value, and modern design.",Apparel-Women,Biba,740,Yellow,1
+P00267,W Leggings - Pink,"Leggings by W, Pink edition. Built for performance, comfort, and everyday reliability.",Apparel-Women,W,3030,Pink,1
+P00268,H&M Kurti - White,"H&M presents this Kurti (White) combining style, comfort and durability at an affordable price.",Apparel-Women,H&M,1250,White,0
+P00269,Zara Jacket - Pink,"Premium quality Jacket from Zara, available in Pink. Ideal for daily wear and long-lasting performance.",Apparel-Women,Zara,720,Pink,1
+P00270,Biba Jacket - Yellow,"Biba presents this Jacket (Yellow) combining style, comfort and durability at an affordable price.",Apparel-Women,Biba,1700,Yellow,1
+P00271,Vero Moda Jeans - White,"Jeans by Vero Moda, White edition. Built for performance, comfort, and everyday reliability.",Apparel-Women,Vero Moda,3170,White,1
+P00272,Only Leggings - Maroon,"Only presents this Leggings (Maroon) combining style, comfort and durability at an affordable price.",Apparel-Women,Only,940,Maroon,1
+P00273,Only Jeans - Maroon,,Apparel-Women,Only,2460,Maroon,1
+P00274,Samsung 5G Smartphone - Silver,"Shop the Samsung 5G Smartphone in Silver - trusted quality, great value, and modern design.",electronics mobile,Samsung,48660,Silver,1
+P00275,Vivo Smartphone - Silver,"Shop the Vivo Smartphone in Silver - trusted quality, great value, and modern design.",Electronics-Mobile,Vivo,81260,Silver,1
+P00276,OnePlus 5G Smartphone - Black,"Shop the OnePlus 5G Smartphone in Black - trusted quality, great value, and modern design.",Electronics-Mobile,OnePlus,92670,Black,1
+P00277,Samsung Budget Smartphone - Silver,"Premium quality Budget Smartphone from Samsung, available in Silver. Ideal for daily wear and long-lasting performance.",Electronics-Mobile,Samsung,31630,Silver,1
+P00278,Xiaomi 5G Smartphone - Blue,"Premium quality 5G Smartphone from Xiaomi, available in Blue. Ideal for daily wear and long-lasting performance.",Electronics-Mobile,Xiaomi,26030,Blue,1
+P00279,Samsung Smartphone - Silver,"Smartphone by Samsung, Silver edition. Built for performance, comfort, and everyday reliability.",Electronics-Mobile,Samsung,122870,Silver,1
+P00280,Xiaomi 5G Smartphone - Blue,"5G Smartphone by Xiaomi, Blue edition. Built for performance, comfort, and everyday reliability.",electronics mobile,Xiaomi,31700,Blue,1
+P00281,Apple Flagship Phone - Black,"Apple presents this Flagship Phone (Black) combining style, comfort and durability at an affordable price.",Electronics-Mobile,Apple,61850,Black,1
+P00282,Apple Flagship Phone - Silver,"Shop the Apple Flagship Phone in Silver - trusted quality, great value, and modern design.",Electronics-Mobile,Apple,106620,Silver,1
+P00283,Apple Budget Smartphone - Green,"Premium quality Budget Smartphone from Apple, available in Green. Ideal for daily wear and long-lasting performance.",Electronics-Mobile,Apple,126480,Green,1
+P00284,Realme Flagship Phone - Green,"Realme presents this Flagship Phone (Green) combining style, comfort and durability at an affordable price.",Electronics-Mobile,Realme,108850,Green,1
+P00285,Realme Flagship Phone - Blue,"Premium quality Flagship Phone from Realme, available in Blue. Ideal for daily wear and long-lasting performance.",Electronics-Mobile,Realme,115070,Blue,1
+P00286,Apple Budget Smartphone - Black,"Shop the Apple Budget Smartphone in Black - trusted quality, great value, and modern design.",Electronics-Mobile,Apple,92040,Black,1
+P00287,Realme Smartphone - Black,Realme Smartphone in Black. Designed for everyday use with durable material and comfortable fit.,Electronics-Mobile,Realme,45360,Black,1
+P00288,OnePlus Flagship Phone - Blue,"Shop the OnePlus Flagship Phone in Blue - trusted quality, great value, and modern design.",Electronics-Mobile,OnePlus,116920,Blue,1
+P00289,Apple Flagship Phone - Silver,Apple Flagship Phone in Silver. Designed for everyday use with durable material and comfortable fit.,Electronics-Mobile,Apple,129960,Silver,1
+P00290,Xiaomi Budget Smartphone - Blue,Xiaomi Budget Smartphone in Blue. Designed for everyday use with durable material and comfortable fit.,Electronics-Mobile,Xiaomi,58610,Blue,1
+P00291,Samsung Budget Smartphone - Black,"Samsung presents this Budget Smartphone (Black) combining style, comfort and durability at an affordable price.",Electronics-Mobile,Samsung,117990,Black,1
+P00292,Apple Smartphone - Silver,"Shop the Apple Smartphone in Silver - trusted quality, great value, and modern design.",Electronics-Mobile,Apple,128240,Silver,1
+P00293,Apple Flagship Phone - Green,Apple Flagship Phone in Green. Designed for everyday use with durable material and comfortable fit.,Electronics-Mobile,Apple,88650,Green,1
+P00294,Samsung Budget Smartphone - Blue,"Premium quality Budget Smartphone from Samsung, available in Blue. Ideal for daily wear and long-lasting performance.",Electronics-Mobile,Samsung,117440,Blue,1
+P00295,Vivo Flagship Phone - Black,"Vivo presents this Flagship Phone (Black) combining style, comfort and durability at an affordable price.",Electronics-Mobile,Vivo,109730,Black,1
+P00296,Samsung Smartphone - Blue,"Smartphone by Samsung, Blue edition. Built for performance, comfort, and everyday reliability.",Electronics-Mobile,Samsung,63030,Blue,1
+P00297,Samsung Flagship Phone - Black,"Flagship Phone by Samsung, Black edition. Built for performance, comfort, and everyday reliability.",Electronics-Mobile,Samsung,90830,Black,1
+P00298,Vivo 5G Smartphone - Silver,Vivo 5G Smartphone in Silver. Designed for everyday use with durable material and comfortable fit.,Electronics-Mobile,Vivo,64260,Silver,1
+P00299,Apple Flagship Phone - Blue,Apple Flagship Phone in Blue. Designed for everyday use with durable material and comfortable fit.,Electronics-Mobile,Apple,95080,Blue,1
+P00300,OnePlus Smartphone - Black,"Shop the OnePlus Smartphone in Black - trusted quality, great value, and modern design.",Electronics-Mobile,OnePlus,59180,Black,1
+P00301,Xiaomi Budget Smartphone - Silver,Xiaomi Budget Smartphone in Silver. Designed for everyday use with durable material and comfortable fit.,Electronics-Mobile,Xiaomi,105950,Silver,1
+P00302,Samsung Budget Smartphone - Blue,Samsung Budget Smartphone in Blue. Designed for everyday use with durable material and comfortable fit.,Electronics-Mobile,Samsung,104070,Blue,1
+P00303,Vivo Budget Smartphone - Blue,"Vivo presents this Budget Smartphone (Blue) combining style, comfort and durability at an affordable price.",Electronics-Mobile,Vivo,13810,Blue,1
+P00304,Vivo 5G Smartphone - Green,"Shop the Vivo 5G Smartphone in Green - trusted quality, great value, and modern design.",Electronics-Mobile,Vivo,99140,Green,1
+P00305,Apple Smartphone - Green,"Apple presents this Smartphone (Green) combining style, comfort and durability at an affordable price.",Electronics-Mobile,Apple,12850,Green,1
+P00306,Apple Smartphone - Silver,"Smartphone by Apple, Silver edition. Built for performance, comfort, and everyday reliability.",Electronics-Mobile,Apple,48640,Silver,1
+P00307,Realme Flagship Phone - Silver,"Premium quality Flagship Phone from Realme, available in Silver. Ideal for daily wear and long-lasting performance.",Electronics-Mobile,Realme,12800,Silver,1
+P00308,Samsung Budget Smartphone - Silver,"Samsung presents this Budget Smartphone (Silver) combining style, comfort and durability at an affordable price.",Electronics-Mobile,Samsung,24310,Silver,1
+P00309,Xiaomi Flagship Phone - Green,"Premium quality Flagship Phone from Xiaomi, available in Green. Ideal for daily wear and long-lasting performance.",Electronics-Mobile,Xiaomi,52440,Green,1
+P00310,Xiaomi Budget Smartphone - Silver,Xiaomi Budget Smartphone in Silver. Designed for everyday use with durable material and comfortable fit.,Electronics-Mobile,Xiaomi,113010,Silver,1
+P00311,Samsung Flagship Phone - Blue,"Samsung presents this Flagship Phone (Blue) combining style, comfort and durability at an affordable price.",Electronics-Mobile,Samsung,79500,Blue,1
+P00312,Samsung Budget Smartphone - Silver,"Shop the Samsung Budget Smartphone in Silver - trusted quality, great value, and modern design.",Electronics-Mobile,Samsung,48170,Silver,1
+P00313,Xiaomi 5G Smartphone - Green,"Shop the Xiaomi 5G Smartphone in Green - trusted quality, great value, and modern design.",Electronics-Mobile,Xiaomi,54080,Green,1
+P00314,OnePlus Flagship Phone - Silver,,Electronics-Mobile,OnePlus,91820,Silver,1
+P00315,Vivo Flagship Phone - Silver,"Premium quality Flagship Phone from Vivo, available in Silver. Ideal for daily wear and long-lasting performance.",Electronics-Mobile,Vivo,75250,Silver,0
+P00316,Apple Flagship Phone - Black,Apple Flagship Phone in Black. Designed for everyday use with durable material and comfortable fit.,Electronics-Mobile,Apple,24540,Black,1
+P00317,Vivo Budget Smartphone - Silver,"Budget Smartphone by Vivo, Silver edition. Built for performance, comfort, and everyday reliability.",Electronics-Mobile,Vivo,58180,Silver,1
+P00318,Apple Flagship Phone - Silver,"Shop the Apple Flagship Phone in Silver - trusted quality, great value, and modern design.",Electronics-Mobile,Apple,56760,Silver,1
+P00319,Realme 5G Smartphone - Silver,"Realme presents this 5G Smartphone (Silver) combining style, comfort and durability at an affordable price.",Electronics-Mobile,Realme,60170,Silver,1
+P00320,Apple Smartphone - Black,"Premium quality Smartphone from Apple, available in Black. Ideal for daily wear and long-lasting performance.",Electronics-Mobile,Apple,104420,Black,1
+P00321,Xiaomi Smartphone - Silver,"Xiaomi presents this Smartphone (Silver) combining style, comfort and durability at an affordable price.",Electronics-Mobile,Xiaomi,109580,Silver,1
+P00322,Apple Budget Smartphone - Green,Apple Budget Smartphone in Green. Designed for everyday use with durable material and comfortable fit.,Electronics-Mobile,Apple,34240,Green,1
+P00323,Samsung Flagship Phone - Blue,"Shop the Samsung Flagship Phone in Blue - trusted quality, great value, and modern design.",Electronics-Mobile,,125790,Blue,0
+P00324,Vivo Budget Smartphone - Silver,Vivo Budget Smartphone in Silver. Designed for everyday use with durable material and comfortable fit.,Electronics-Mobile,Vivo,101000,Silver,1
+P00325,OnePlus Budget Smartphone - Blue,"Premium quality Budget Smartphone from OnePlus, available in Blue. Ideal for daily wear and long-lasting performance.",Electronics-Mobile,OnePlus,101300,Blue,1
+P00326,Realme 5G Smartphone - Black,"Premium quality 5G Smartphone from Realme, available in Black. Ideal for daily wear and long-lasting performance.",Electronics-Mobile,Realme,34340,Black,1
+P00327,Xiaomi Smartphone - Silver,"Smartphone by Xiaomi, Silver edition. Built for performance, comfort, and everyday reliability.",Electronics-Mobile,Xiaomi,80620,Silver,1
+P00328,Realme 5G Smartphone - Black,"Realme presents this 5G Smartphone (Black) combining style, comfort and durability at an affordable price.",Electronics-Mobile,Realme,16620,Black,1
+P00329,Vivo Flagship Phone - Green,"Shop the Vivo Flagship Phone in Green - trusted quality, great value, and modern design.",Electronics-Mobile,Vivo,108810,Green,1
+P00330,Samsung 5G Smartphone - Silver,Samsung 5G Smartphone in Silver. Designed for everyday use with durable material and comfortable fit.,Electronics-Mobile,Samsung,92190,Silver,1
+P00331,Vivo Budget Smartphone - Blue,"Budget Smartphone by Vivo, Blue edition. Built for performance, comfort, and everyday reliability.",Electronics-Mobile,Vivo,123070,Blue,1
+P00332,Apple 5G Smartphone - Green,Apple 5G Smartphone in Green. Designed for everyday use with durable material and comfortable fit.,Electronics-Mobile,Apple,73910,Green,1
+P00333,Realme 5G Smartphone - Silver,"Premium quality 5G Smartphone from Realme, available in Silver. Ideal for daily wear and long-lasting performance.",Electronics-Mobile,Realme,29580,Silver,1
+P00334,Vivo 5G Smartphone - Silver,"Vivo presents this 5G Smartphone (Silver) combining style, comfort and durability at an affordable price.",Electronics-Mobile,,76010,Silver,1
+P00335,OnePlus 5G Smartphone - Silver,"OnePlus presents this 5G Smartphone (Silver) combining style, comfort and durability at an affordable price.",Electronics-Mobile,OnePlus,24400,Silver,1
+P00336,Samsung 5G Smartphone - Blue,"5G Smartphone by Samsung, Blue edition. Built for performance, comfort, and everyday reliability.",Electronics-Mobile,Samsung,30440,Blue,1
+P00337,Realme Budget Smartphone - Black,Realme Budget Smartphone in Black. Designed for everyday use with durable material and comfortable fit.,Electronics-Mobile,Realme,116160,Black,1
+P00338,Vivo Budget Smartphone - Blue,"Budget Smartphone by Vivo, Blue edition. Built for performance, comfort, and everyday reliability.",Electronics-Mobile,Vivo,108520,Blue,1
+P00339,Dell 2-in-1 Laptop - Grey,"Dell presents this 2-in-1 Laptop (Grey) combining style, comfort and durability at an affordable price.",Electronics-Laptop,Dell,172020,Grey,1
+P00340,Lenovo 2-in-1 Laptop - Silver,"Lenovo presents this 2-in-1 Laptop (Silver) combining style, comfort and durability at an affordable price.",Electronics-Laptop,Lenovo,135450,Silver,1
+P00341,Acer Laptop - Silver,"Shop the Acer Laptop in Silver - trusted quality, great value, and modern design.",Electronics-Laptop,Acer,144240,Silver,1
+P00342,HP Ultrabook - Grey,"HP presents this Ultrabook (Grey) combining style, comfort and durability at an affordable price.",Electronics-Laptop,HP,66660,Grey,1
+P00343,Lenovo Ultrabook - Black,"Lenovo presents this Ultrabook (Black) combining style, comfort and durability at an affordable price.",Electronics-Laptop,Lenovo,63280,Black,1
+P00344,Dell Ultrabook - Silver,Dell Ultrabook in Silver. Designed for everyday use with durable material and comfortable fit.,Electronics-Laptop,Dell,151280,Silver,1
+P00345,HP Gaming Laptop - Silver,"HP presents this Gaming Laptop (Silver) combining style, comfort and durability at an affordable price.",Electronics-Laptop,HP,42260,Silver,0
+P00346,Apple 2-in-1 Laptop - Silver,"Apple presents this 2-in-1 Laptop (Silver) combining style, comfort and durability at an affordable price.",Electronics-Laptop,Apple,70860,Silver,0
+P00347,Acer Ultrabook - Silver,"Shop the Acer Ultrabook in Silver - trusted quality, great value, and modern design.",Electronics-Laptop,Acer,70770,Silver,0
+P00348,Asus 2-in-1 Laptop - Black,Asus 2-in-1 Laptop in Black. Designed for everyday use with durable material and comfortable fit.,Electronics-Laptop,,159380,Black,1
+P00349,Asus 2-in-1 Laptop - Silver,"2-in-1 Laptop by Asus, Silver edition. Built for performance, comfort, and everyday reliability.",Electronics-Laptop,Asus,85400,Silver,1
+P00350,Dell Ultrabook - Black,"Shop the Dell Ultrabook in Black - trusted quality, great value, and modern design.",Electronics-Laptop,Dell,185630,Black,1
+P00351,Dell Laptop - Black,"Dell presents this Laptop (Black) combining style, comfort and durability at an affordable price.",Electronics-Laptop,Dell,64110,Black,1
+P00352,Asus Ultrabook - Silver,Asus Ultrabook in Silver. Designed for everyday use with durable material and comfortable fit.,Electronics-Laptop,Asus,134010,Silver,1
+P00353,HP Ultrabook - Grey,HP Ultrabook in Grey. Designed for everyday use with durable material and comfortable fit.,Electronics-Laptop,HP,104650,Grey,1
+P00354,Asus Ultrabook - Grey,Asus Ultrabook in Grey. Designed for everyday use with durable material and comfortable fit.,Electronics-Laptop,Asus,189180,Grey,1
+P00355,Dell 2-in-1 Laptop - Black,"2-in-1 Laptop by Dell, Black edition. Built for performance, comfort, and everyday reliability.",Electronics-Laptop,Dell,117890,Black,0
+P00356,HP Gaming Laptop - Grey,"Shop the HP Gaming Laptop in Grey - trusted quality, great value, and modern design.",Electronics-Laptop,HP,162460,Grey,1
+P00357,Dell Laptop - Silver,"Shop the Dell Laptop in Silver - trusted quality, great value, and modern design.",Electronics-Laptop,Dell,116300,Silver,1
+P00358,HP Gaming Laptop - Black,"HP presents this Gaming Laptop (Black) combining style, comfort and durability at an affordable price.",Electronics-Laptop,HP,189710,Black,1
+P00359,Apple Ultrabook - Grey,"Ultrabook by Apple, Grey edition. Built for performance, comfort, and everyday reliability.",Electronics-Laptop,Apple,117180,Grey,1
+P00360,Apple 2-in-1 Laptop - Grey,"Apple presents this 2-in-1 Laptop (Grey) combining style, comfort and durability at an affordable price.",Electronics-Laptop,Apple,176570,Grey,1
+P00361,Dell Ultrabook - Black,"Shop the Dell Ultrabook in Black - trusted quality, great value, and modern design.",electronics laptop,Dell,57730,Black,1
+P00362,Acer Laptop - Grey,"Acer presents this Laptop (Grey) combining style, comfort and durability at an affordable price.",Electronics-Laptop,Acer,153410,Grey,0
+P00363,Apple Gaming Laptop - Grey,"Gaming Laptop by Apple, Grey edition. Built for performance, comfort, and everyday reliability.",Electronics-Laptop,Apple,42460,Grey,1
+P00364,Apple 2-in-1 Laptop - Silver,Apple 2-in-1 Laptop in Silver. Designed for everyday use with durable material and comfortable fit.,Electronics-Laptop,Apple,92490,Silver,1
+P00365,Acer Laptop - Silver,"Shop the Acer Laptop in Silver - trusted quality, great value, and modern design.",Electronics-Laptop,Acer,33960,Silver,1
+P00366,HP 2-in-1 Laptop - Grey,"Shop the HP 2-in-1 Laptop in Grey - trusted quality, great value, and modern design.",Electronics-Laptop,HP,82450,Grey,1
+P00367,Apple 2-in-1 Laptop - Grey,"Premium quality 2-in-1 Laptop from Apple, available in Grey. Ideal for daily wear and long-lasting performance.",Electronics-Laptop,Apple,45320,Grey,1
+P00368,Apple Ultrabook - Grey,"Ultrabook by Apple, Grey edition. Built for performance, comfort, and everyday reliability.",Electronics-Laptop,Apple,154400,Grey,1
+P00369,HP 2-in-1 Laptop - Grey,"2-in-1 Laptop by HP, Grey edition. Built for performance, comfort, and everyday reliability.",Electronics-Laptop,HP,118740,Grey,1
+P00370,Acer Ultrabook - Grey,"Premium quality Ultrabook from Acer, available in Grey. Ideal for daily wear and long-lasting performance.",Electronics-Laptop,Acer,155920,Grey,0
+P00371,Lenovo Ultrabook - Silver,"Lenovo presents this Ultrabook (Silver) combining style, comfort and durability at an affordable price.",Electronics-Laptop,,107020,Silver,1
+P00372,Acer 2-in-1 Laptop - Black,"Acer presents this 2-in-1 Laptop (Black) combining style, comfort and durability at an affordable price.",Electronics-Laptop,Acer,154780,Black,1
+P00373,Acer Ultrabook - Black,"Ultrabook by Acer, Black edition. Built for performance, comfort, and everyday reliability.",Electronics-Laptop,Acer,60950,Black,1
+P00374,Asus 2-in-1 Laptop - Black,"Asus presents this 2-in-1 Laptop (Black) combining style, comfort and durability at an affordable price.",Electronics-Laptop,Asus,67400,Black,1
+P00375,Acer Laptop - Black,"Acer presents this Laptop (Black) combining style, comfort and durability at an affordable price.",Electronics-Laptop,Acer,144960,Black,1
+P00376,HP Gaming Laptop - Grey,"Gaming Laptop by HP, Grey edition. Built for performance, comfort, and everyday reliability.",Electronics-Laptop,HP,100070,Grey,1
+P00377,HP Laptop - Grey,"Premium quality Laptop from HP, available in Grey. Ideal for daily wear and long-lasting performance.",Electronics-Laptop,HP,182830,Grey,1
+P00378,Acer Gaming Laptop - Grey,Acer Gaming Laptop in Grey. Designed for everyday use with durable material and comfortable fit.,Electronics-Laptop,Acer,90040,Grey,1
+P00379,Lenovo 2-in-1 Laptop - Silver,Lenovo 2-in-1 Laptop in Silver. Designed for everyday use with durable material and comfortable fit.,Electronics-Laptop,Lenovo,65040,Silver,0
+P00380,HP 2-in-1 Laptop - Grey,"Shop the HP 2-in-1 Laptop in Grey - trusted quality, great value, and modern design.",Electronics-Laptop,HP,153700,Grey,1
+P00381,Lenovo Ultrabook - Black,Lenovo Ultrabook in Black. Designed for everyday use with durable material and comfortable fit.,Electronics-Laptop,Lenovo,44510,Black,1
+P00382,HP Laptop - Silver,"Premium quality Laptop from HP, available in Silver. Ideal for daily wear and long-lasting performance.",Electronics-Laptop,HP,138540,Silver,0
+P00383,Dell 2-in-1 Laptop - Black,"Dell presents this 2-in-1 Laptop (Black) combining style, comfort and durability at an affordable price.",Electronics-Laptop,Dell,77840,Black,1
+P00384,Dell Ultrabook - Grey,Dell Ultrabook in Grey. Designed for everyday use with durable material and comfortable fit.,Electronics-Laptop,Dell,187010,Grey,0
+P00385,Lenovo Ultrabook - Black,"Ultrabook by Lenovo, Black edition. Built for performance, comfort, and everyday reliability.",Electronics-Laptop,Lenovo,171420,Black,1
+P00386,HP 2-in-1 Laptop - Black,HP 2-in-1 Laptop in Black. Designed for everyday use with durable material and comfortable fit.,Electronics-Laptop,HP,79540,Black,1
+P00387,Acer 2-in-1 Laptop - Grey,"Premium quality 2-in-1 Laptop from Acer, available in Grey. Ideal for daily wear and long-lasting performance.",Electronics-Laptop,Acer,96440,Grey,1
+P00388,Lenovo Ultrabook - Grey,"Premium quality Ultrabook from Lenovo, available in Grey. Ideal for daily wear and long-lasting performance.",Electronics-Laptop,Lenovo,79640,Grey,1
+P00389,Acer 2-in-1 Laptop - Black,"Acer presents this 2-in-1 Laptop (Black) combining style, comfort and durability at an affordable price.",Electronics-Laptop,Acer,164080,Black,1
+P00390,Acer Laptop - Silver,"Shop the Acer Laptop in Silver - trusted quality, great value, and modern design.",Electronics-Laptop,Acer,65860,Silver,1
+P00391,HP Laptop - Black,"Premium quality Laptop from HP, available in Black. Ideal for daily wear and long-lasting performance.",Electronics-Laptop,HP,129550,Black,1
+P00392,Lenovo Ultrabook - Black,"Ultrabook by Lenovo, Black edition. Built for performance, comfort, and everyday reliability.",Electronics-Laptop,Lenovo,181690,Black,1
+P00393,Acer Ultrabook - Grey,Acer Ultrabook in Grey. Designed for everyday use with durable material and comfortable fit.,Electronics-Laptop,Acer,90940,Grey,1
+P00394,Asus Ultrabook - Silver,"Ultrabook by Asus, Silver edition. Built for performance, comfort, and everyday reliability.",Electronics-Laptop,Asus,135280,Silver,0
+P00395,Acer Ultrabook - Grey,"Acer presents this Ultrabook (Grey) combining style, comfort and durability at an affordable price.",Electronics-Laptop,Acer,59780,Grey,1
+P00396,HP Gaming Laptop - Silver,"Premium quality Gaming Laptop from HP, available in Silver. Ideal for daily wear and long-lasting performance.",Electronics-Laptop,HP,154350,Silver,1
+P00397,Apple Ultrabook - Black,"Shop the Apple Ultrabook in Black - trusted quality, great value, and modern design.",Electronics-Laptop,Apple,172980,Black,1
+P00398,Acer Gaming Laptop - Silver,Acer Gaming Laptop in Silver. Designed for everyday use with durable material and comfortable fit.,Electronics-Laptop,Acer,185190,Silver,1
+P00399,Apple Ultrabook - Silver,Apple Ultrabook in Silver. Designed for everyday use with durable material and comfortable fit.,Electronics-Laptop,Apple,176890,Silver,1
+P00400,Apple Gaming Laptop - Grey,"Premium quality Gaming Laptop from Apple, available in Grey. Ideal for daily wear and long-lasting performance.",Electronics-Laptop,Apple,169680,Grey,1
+P00401,Apple 2-in-1 Laptop - Silver,"2-in-1 Laptop by Apple, Silver edition. Built for performance, comfort, and everyday reliability.",Electronics-Laptop,Apple,82840,Silver,1
+P00402,Apple 2-in-1 Laptop - Silver,"Premium quality 2-in-1 Laptop from Apple, available in Silver. Ideal for daily wear and long-lasting performance.",Electronics-Laptop,Apple,147860,Silver,1
+P00403,Asus Laptop - Grey,"Asus presents this Laptop (Grey) combining style, comfort and durability at an affordable price.",Electronics-Laptop,Asus,150210,Grey,1
+P00404,Asus Ultrabook - Silver,"Ultrabook by Asus, Silver edition. Built for performance, comfort, and everyday reliability.",Electronics-Laptop,Asus,86120,Silver,1
+P00405,Asus Ultrabook - Grey,"Ultrabook by Asus, Grey edition. Built for performance, comfort, and everyday reliability.",Electronics-Laptop,Asus,45710,Grey,0
+P00406,Dell 2-in-1 Laptop - Silver,"Shop the Dell 2-in-1 Laptop in Silver - trusted quality, great value, and modern design.",Electronics-Laptop,Dell,99999999,Silver,1
+P00407,HP 2-in-1 Laptop - Black,"Shop the HP 2-in-1 Laptop in Black - trusted quality, great value, and modern design.",Electronics-Laptop,HP,129260,Black,1
+P00408,Asus 2-in-1 Laptop - Silver,"Premium quality 2-in-1 Laptop from Asus, available in Silver. Ideal for daily wear and long-lasting performance.",Electronics-Laptop,Asus,170370,Silver,1
+P00409,Lenovo Laptop - Silver,"Shop the Lenovo Laptop in Silver - trusted quality, great value, and modern design.",Electronics-Laptop,Lenovo,169840,Silver,1
+P00410,Acer Gaming Laptop - Silver,"Acer presents this Gaming Laptop (Silver) combining style, comfort and durability at an affordable price.",Electronics-Laptop,Acer,34960,Silver,1
+P00411,Acer 2-in-1 Laptop - Grey,"Premium quality 2-in-1 Laptop from Acer, available in Grey. Ideal for daily wear and long-lasting performance.",Electronics-Laptop,Acer,128420,Grey,1
+P00412,Lenovo Gaming Laptop - Black,Lenovo Gaming Laptop in Black. Designed for everyday use with durable material and comfortable fit.,Electronics-Laptop,Lenovo,78410,Black,1
+P00413,Acer 2-in-1 Laptop - Grey,"Premium quality 2-in-1 Laptop from Acer, available in Grey. Ideal for daily wear and long-lasting performance.",Electronics-Laptop,Acer,33100,Grey,1
+P00414,Noise Bluetooth Earbuds - Red,Noise Bluetooth Earbuds in Red. Designed for everyday use with durable material and comfortable fit.,Electronics-Audio,Noise,20390,Red,1
+P00415,JBL Bluetooth Speaker - Red,"Bluetooth Speaker by JBL, Red edition. Built for performance, comfort, and everyday reliability.",Electronics-Audio,JBL,8480,Red,1
+P00416,JBL Wireless Headphones - Blue,"Wireless Headphones by JBL, Blue edition. Built for performance, comfort, and everyday reliability.",Electronics-Audio,JBL,8470,Blue,1
+P00417,Noise Neckband - White,"Premium quality Neckband from Noise, available in White. Ideal for daily wear and long-lasting performance.",Electronics-Audio,Noise,10690,White,0
+P00418,Noise Wireless Headphones - Red,"Noise presents this Wireless Headphones (Red) combining style, comfort and durability at an affordable price.",Electronics-Audio,Noise,10640,Red,1
+P00419,Noise Wireless Headphones - Red,"Shop the Noise Wireless Headphones in Red - trusted quality, great value, and modern design.",Electronics-Audio,Noise,19010,Red,1
+P00420,Sony Bluetooth Speaker - Blue,"Shop the Sony Bluetooth Speaker in Blue - trusted quality, great value, and modern design.",Electronics-Audio,Sony,23620,Blue,1
+P00421,Sony Bluetooth Speaker - White,"Shop the Sony Bluetooth Speaker in White - trusted quality, great value, and modern design.",Electronics-Audio,Sony,18420,White,1
+P00422,Boat Neckband - White,Boat Neckband in White. Designed for everyday use with durable material and comfortable fit.,Electronics-Audio,Boat,15970,White,1
+P00423,Bose Wireless Headphones - Red,"Bose presents this Wireless Headphones (Red) combining style, comfort and durability at an affordable price.",Electronics-Audio,Bose,8760,Red,1
+P00424,OnePlus Bluetooth Earbuds - Red,OnePlus Bluetooth Earbuds in Red. Designed for everyday use with durable material and comfortable fit.,Electronics-Audio,OnePlus,12960,Red,1
+P00425,Boat Bluetooth Earbuds - Blue,"Bluetooth Earbuds by Boat, Blue edition. Built for performance, comfort, and everyday reliability.",Electronics-Audio,Boat,13160,Blue,1
+P00426,JBL Wireless Headphones - White,"Premium quality Wireless Headphones from JBL, available in White. Ideal for daily wear and long-lasting performance.",Electronics-Audio,JBL,16510,White,1
+P00427,Sony Neckband - Black,"Premium quality Neckband from Sony, available in Black. Ideal for daily wear and long-lasting performance.",Electronics-Audio,Sony,7740,Black,0
+P00428,JBL Bluetooth Speaker - White,"Bluetooth Speaker by JBL, White edition. Built for performance, comfort, and everyday reliability.",Electronics-Audio,JBL,23590,White,1
+P00429,Bose Wireless Headphones - Blue,"Shop the Bose Wireless Headphones in Blue - trusted quality, great value, and modern design.",Electronics-Audio,Bose,10070,Blue,1
+P00430,OnePlus Neckband - Blue,"OnePlus presents this Neckband (Blue) combining style, comfort and durability at an affordable price.",Electronics-Audio,OnePlus,9370,Blue,1
+P00431,Bose Bluetooth Speaker - Black,"Shop the Bose Bluetooth Speaker in Black - trusted quality, great value, and modern design.",Electronics-Audio,,24470,Black,1
+P00432,Sony Wireless Headphones - Blue,"Shop the Sony Wireless Headphones in Blue - trusted quality, great value, and modern design.",Electronics-Audio,Sony,11050,Blue,1
+P00433,Boat Wireless Headphones - Black,"Wireless Headphones by Boat, Black edition. Built for performance, comfort, and everyday reliability.",Electronics-Audio,Boat,9340,Black,0
+P00434,Noise Bluetooth Speaker - Blue,"Premium quality Bluetooth Speaker from Noise, available in Blue. Ideal for daily wear and long-lasting performance.",Electronics-Audio,Noise,5790,Blue,1
+P00435,Bose Wireless Headphones - Red,"Bose presents this Wireless Headphones (Red) combining style, comfort and durability at an affordable price.",Electronics-Audio,Bose,18840,Red,1
+P00436,Bose Bluetooth Speaker - Red,"Bose presents this Bluetooth Speaker (Red) combining style, comfort and durability at an affordable price.",Electronics-Audio,Bose,6310,Red,1
+P00437,OnePlus Bluetooth Speaker - White,OnePlus Bluetooth Speaker in White. Designed for everyday use with durable material and comfortable fit.,Electronics-Audio,OnePlus,18560,White,1
+P00438,JBL Bluetooth Earbuds - Black,"Premium quality Bluetooth Earbuds from JBL, available in Black. Ideal for daily wear and long-lasting performance.",Electronics-Audio,JBL,-500,Black,1
+P00439,Boat Bluetooth Earbuds - White,"Premium quality Bluetooth Earbuds from Boat, available in White. Ideal for daily wear and long-lasting performance.",Electronics-Audio,Boat,1100,White,1
+P00440,Sony Bluetooth Earbuds - Red,"Shop the Sony Bluetooth Earbuds in Red - trusted quality, great value, and modern design.",Electronics-Audio,Sony,22400,Red,1
+P00441,Noise Bluetooth Speaker - Black,"Bluetooth Speaker by Noise, Black edition. Built for performance, comfort, and everyday reliability.",Electronics-Audio,Noise,1350,Black,1
+P00442,Noise Neckband - Black,"Shop the Noise Neckband in Black - trusted quality, great value, and modern design.",Electronics-Audio,Noise,17260,Black,1
+P00443,Boat Bluetooth Earbuds - Black,"Premium quality Bluetooth Earbuds from Boat, available in Black. Ideal for daily wear and long-lasting performance.",Electronics-Audio,Boat,17980,Black,1
+P00444,Noise Neckband - Blue,"Shop the Noise Neckband in Blue - trusted quality, great value, and modern design.",Electronics-Audio,Noise,9560,Blue,1
+P00445,Bose Bluetooth Speaker - White,"Premium quality Bluetooth Speaker from Bose, available in White. Ideal for daily wear and long-lasting performance.",Electronics-Audio,Bose,23650,White,1
+P00446,JBL Bluetooth Earbuds - Black,"Shop the JBL Bluetooth Earbuds in Black - trusted quality, great value, and modern design.",Electronics-Audio,JBL,14080,Black,1
+P00447,Bose Bluetooth Earbuds - Black,"Premium quality Bluetooth Earbuds from Bose, available in Black. Ideal for daily wear and long-lasting performance.",Electronics-Audio,Bose,23830,Black,1
+P00448,Bose Neckband - Black,Bose Neckband in Black. Designed for everyday use with durable material and comfortable fit.,Electronics-Audio,Bose,18100,Black,1
+P00449,OnePlus Bluetooth Speaker - Blue,OnePlus Bluetooth Speaker in Blue. Designed for everyday use with durable material and comfortable fit.,Electronics-Audio,OnePlus,2320,Blue,1
+P00450,Sony Bluetooth Earbuds - White,Sony Bluetooth Earbuds in White. Designed for everyday use with durable material and comfortable fit.,Electronics-Audio,Sony,11100,White,0
+P00451,Noise Wireless Headphones - Red,"Noise presents this Wireless Headphones (Red) combining style, comfort and durability at an affordable price.",Electronics-Audio,Noise,3320,Red,1
+P00452,Boat Bluetooth Speaker - Blue,"Premium quality Bluetooth Speaker from Boat, available in Blue. Ideal for daily wear and long-lasting performance.",Electronics-Audio,Boat,13380,Blue,1
+P00453,OnePlus Bluetooth Earbuds - Blue,OnePlus Bluetooth Earbuds in Blue. Designed for everyday use with durable material and comfortable fit.,Electronics-Audio,OnePlus,2560,Blue,1
+P00454,JBL Neckband - Red,JBL Neckband in Red. Designed for everyday use with durable material and comfortable fit.,Electronics-Audio,JBL,11490,Red,1
+P00455,Bose Bluetooth Speaker - White,"Bluetooth Speaker by Bose, White edition. Built for performance, comfort, and everyday reliability.",Electronics-Audio,Bose,12460,White,0
+P00456,Bose Wireless Headphones - Red,"Wireless Headphones by Bose, Red edition. Built for performance, comfort, and everyday reliability.",Electronics-Audio,Bose,3610,Red,1
+P00457,Boat Bluetooth Earbuds - Black,"Premium quality Bluetooth Earbuds from Boat, available in Black. Ideal for daily wear and long-lasting performance.",Electronics-Audio,Boat,9580,Black,1
+P00458,OnePlus Wireless Headphones - Red,"OnePlus presents this Wireless Headphones (Red) combining style, comfort and durability at an affordable price.",electronics audio,OnePlus,11180,Red,1
+P00459,JBL Neckband - Red,"JBL presents this Neckband (Red) combining style, comfort and durability at an affordable price.",Electronics-Audio,JBL,12590,Red,1
+P00460,JBL Wireless Headphones - Red,"Wireless Headphones by JBL, Red edition. Built for performance, comfort, and everyday reliability.",Electronics-Audio,JBL,15510,Red,1
+P00461,Bose Bluetooth Earbuds - Black,"Bose presents this Bluetooth Earbuds (Black) combining style, comfort and durability at an affordable price.",Electronics-Audio,,3740,Black,1
+P00462,Noise Neckband - Red,"Noise presents this Neckband (Red) combining style, comfort and durability at an affordable price.",Electronics-Audio,Noise,1200,Red,1
+P00463,JBL Wireless Headphones - White,"Shop the JBL Wireless Headphones in White - trusted quality, great value, and modern design.",Electronics-Audio,JBL,23260,White,1
+P00464,Sony Neckband - Blue,"Premium quality Neckband from Sony, available in Blue. Ideal for daily wear and long-lasting performance.",Electronics-Audio,Sony,16960,Blue,1
+P00465,Bose Neckband - Red,"Shop the Bose Neckband in Red - trusted quality, great value, and modern design.",electronics audio,Bose,10620,Red,1
+P00466,Sony Neckband - White,,Electronics-Audio,Sony,24420,White,1
+P00467,Boat Bluetooth Speaker - Black,"Boat presents this Bluetooth Speaker (Black) combining style, comfort and durability at an affordable price.",Electronics-Audio,Boat,5240,Black,1
+P00468,Bose Neckband - Red,"Shop the Bose Neckband in Red - trusted quality, great value, and modern design.",Electronics-Audio,Bose,11600,Red,1
+P00469,OnePlus Wireless Headphones - Blue,"Wireless Headphones by OnePlus, Blue edition. Built for performance, comfort, and everyday reliability.",Electronics-Audio,OnePlus,11310,Blue,0
+P00470,Boat Bluetooth Speaker - Blue,"Shop the Boat Bluetooth Speaker in Blue - trusted quality, great value, and modern design.",Electronics-Audio,Boat,6620,Blue,0
+P00471,Sony Bluetooth Speaker - White,"Shop the Sony Bluetooth Speaker in White - trusted quality, great value, and modern design.",Electronics-Audio,Sony,11480,White,1
+P00472,Bajaj Mixer Grinder - Silver,"Mixer Grinder by Bajaj, Silver edition. Built for performance, comfort, and everyday reliability.",Home-Kitchen,Bajaj,3650,Silver,1
+P00473,Pigeon Induction Cooktop - White,Pigeon Induction Cooktop in White. Designed for everyday use with durable material and comfortable fit.,Home-Kitchen,Pigeon,5470,White,1
+P00474,Pigeon Electric Kettle - Silver,"Premium quality Electric Kettle from Pigeon, available in Silver. Ideal for daily wear and long-lasting performance.",Home-Kitchen,Pigeon,5660,Silver,1
+P00475,Philips Electric Kettle - White,"Shop the Philips Electric Kettle in White - trusted quality, great value, and modern design.",Home-Kitchen,Philips,1910,White,0
+P00476,Pigeon Rice Cooker - White,"Shop the Pigeon Rice Cooker in White - trusted quality, great value, and modern design.",Home-Kitchen,Pigeon,9000,White,1
+P00477,Bajaj Rice Cooker - Black,"Premium quality Rice Cooker from Bajaj, available in Black. Ideal for daily wear and long-lasting performance.",Home-Kitchen,Bajaj,2490,Black,1
+P00478,Bajaj Induction Cooktop - Black,"Bajaj presents this Induction Cooktop (Black) combining style, comfort and durability at an affordable price.",Home-Kitchen,Bajaj,7250,Black,0
+P00479,Pigeon Mixer Grinder - Black,"Pigeon presents this Mixer Grinder (Black) combining style, comfort and durability at an affordable price.",home kitchen,Pigeon,2310,Black,1
+P00480,Butterfly Rice Cooker - Silver,"Butterfly presents this Rice Cooker (Silver) combining style, comfort and durability at an affordable price.",Home-Kitchen,Butterfly,8000,Silver,1
+P00481,Butterfly Rice Cooker - Silver,Butterfly Rice Cooker in Silver. Designed for everyday use with durable material and comfortable fit.,Home-Kitchen,Butterfly,6350,Silver,1
+P00482,Bajaj Electric Kettle - Black,"Premium quality Electric Kettle from Bajaj, available in Black. Ideal for daily wear and long-lasting performance.",Home-Kitchen,Bajaj,2600,Black,1
+P00483,Bajaj Electric Kettle - Silver,"Bajaj presents this Electric Kettle (Silver) combining style, comfort and durability at an affordable price.",Home-Kitchen,Bajaj,8610,Silver,1
+P00484,Pigeon Electric Kettle - Red,"Pigeon presents this Electric Kettle (Red) combining style, comfort and durability at an affordable price.",Home-Kitchen,Pigeon,1800,Red,1
+P00485,Prestige Mixer Grinder - Red,"Premium quality Mixer Grinder from Prestige, available in Red. Ideal for daily wear and long-lasting performance.",Home-Kitchen,,2490,Red,0
+P00486,Philips Rice Cooker - Silver,"Philips presents this Rice Cooker (Silver) combining style, comfort and durability at an affordable price.",Home-Kitchen,Philips,3320,Silver,1
+P00487,Pigeon Induction Cooktop - White,"Premium quality Induction Cooktop from Pigeon, available in White. Ideal for daily wear and long-lasting performance.",Home-Kitchen,Pigeon,3720,White,1
+P00488,Pigeon Electric Kettle - Black,"Shop the Pigeon Electric Kettle in Black - trusted quality, great value, and modern design.",Home-Kitchen,Pigeon,3930,Black,1
+P00489,Pigeon Mixer Grinder - Silver,"Pigeon presents this Mixer Grinder (Silver) combining style, comfort and durability at an affordable price.",Home-Kitchen,Pigeon,4070,Silver,1
+P00490,Prestige Rice Cooker - Black,"Prestige presents this Rice Cooker (Black) combining style, comfort and durability at an affordable price.",Home-Kitchen,Prestige,3760,Black,1
+P00491,Pigeon Mixer Grinder - Red,"Mixer Grinder by Pigeon, Red edition. Built for performance, comfort, and everyday reliability.",Home-Kitchen,Pigeon,8720,Red,0
+P00492,Bajaj Rice Cooker - White,"Rice Cooker by Bajaj, White edition. Built for performance, comfort, and everyday reliability.",Home-Kitchen,Bajaj,7130,White,1
+P00493,Bajaj Electric Kettle - Silver,"Electric Kettle by Bajaj, Silver edition. Built for performance, comfort, and everyday reliability.",Home-Kitchen,Bajaj,5570,Silver,1
+P00494,Philips Air Fryer - Black,"Philips presents this Air Fryer (Black) combining style, comfort and durability at an affordable price.",Home-Kitchen,Philips,4610,Black,1
+P00495,Bajaj Induction Cooktop - White,"Induction Cooktop by Bajaj, White edition. Built for performance, comfort, and everyday reliability.",Home-Kitchen,Bajaj,7550,White,1
+P00496,Pigeon Electric Kettle - Silver,"Electric Kettle by Pigeon, Silver edition. Built for performance, comfort, and everyday reliability.",Home-Kitchen,Pigeon,8670,Silver,1
+P00497,Philips Rice Cooker - Silver,"Philips presents this Rice Cooker (Silver) combining style, comfort and durability at an affordable price.",Home-Kitchen,Philips,8720,Silver,1
+P00498,Bajaj Electric Kettle - Black,Bajaj Electric Kettle in Black. Designed for everyday use with durable material and comfortable fit.,Home-Kitchen,Bajaj,6580,Black,1
+P00499,Philips Electric Kettle - White,"Shop the Philips Electric Kettle in White - trusted quality, great value, and modern design.",Home-Kitchen,Philips,7400,White,1
+P00500,Pigeon Electric Kettle - Silver,,Home-Kitchen,Pigeon,2050,Silver,1
+P00501,Philips Air Fryer - Black,"Premium quality Air Fryer from Philips, available in Black. Ideal for daily wear and long-lasting performance.",Home-Kitchen,Philips,5200,Black,1
+P00502,Philips Electric Kettle - White,"Electric Kettle by Philips, White edition. Built for performance, comfort, and everyday reliability.",Home-Kitchen,Philips,2550,White,1
+P00503,Butterfly Air Fryer - Black,"Air Fryer by Butterfly, Black edition. Built for performance, comfort, and everyday reliability.",Home-Kitchen,Butterfly,7930,Black,1
+P00504,Pigeon Mixer Grinder - Silver,Pigeon Mixer Grinder in Silver. Designed for everyday use with durable material and comfortable fit.,Home-Kitchen,Pigeon,5580,Silver,1
+P00505,Bajaj Mixer Grinder - White,"Premium quality Mixer Grinder from Bajaj, available in White. Ideal for daily wear and long-lasting performance.",Home-Kitchen,Bajaj,2620,White,1
+P00506,Butterfly Air Fryer - White,"Air Fryer by Butterfly, White edition. Built for performance, comfort, and everyday reliability.",Home-Kitchen,Butterfly,3420,White,1
+P00507,Philips Induction Cooktop - Black,"Induction Cooktop by Philips, Black edition. Built for performance, comfort, and everyday reliability.",Home-Kitchen,Philips,6450,Black,1
+P00508,Butterfly Induction Cooktop - Red,"Butterfly presents this Induction Cooktop (Red) combining style, comfort and durability at an affordable price.",Home-Kitchen,Butterfly,5490,Red,1
+P00509,Butterfly Mixer Grinder - Silver,Butterfly Mixer Grinder in Silver. Designed for everyday use with durable material and comfortable fit.,Home-Kitchen,Butterfly,7440,Silver,0
+P00510,Philips Induction Cooktop - Silver,"Philips presents this Induction Cooktop (Silver) combining style, comfort and durability at an affordable price.",Home-Kitchen,Philips,3100,Silver,1
+P00511,Pigeon Electric Kettle - Silver,"Shop the Pigeon Electric Kettle in Silver - trusted quality, great value, and modern design.",Home-Kitchen,Pigeon,5100,Silver,1
+P00512,Prestige Mixer Grinder - White,"Prestige presents this Mixer Grinder (White) combining style, comfort and durability at an affordable price.",Home-Kitchen,Prestige,5260,White,1
+P00513,Pigeon Air Fryer - Black,"Shop the Pigeon Air Fryer in Black - trusted quality, great value, and modern design.",Home-Kitchen,Pigeon,2220,Black,1
+P00514,Bajaj Mixer Grinder - White,"Shop the Bajaj Mixer Grinder in White - trusted quality, great value, and modern design.",Home-Kitchen,Bajaj,4270,White,1
+P00515,Pigeon Air Fryer - Red,,Home-Kitchen,Pigeon,5340,Red,1
+P00516,Philips Rice Cooker - White,Philips Rice Cooker in White. Designed for everyday use with durable material and comfortable fit.,home kitchen,Philips,6330,White,1
+P00517,Pigeon Mixer Grinder - Black,"Shop the Pigeon Mixer Grinder in Black - trusted quality, great value, and modern design.",Home-Kitchen,Pigeon,3290,Black,1
+P00518,Pigeon Induction Cooktop - Silver,,Home-Kitchen,Pigeon,5640,Silver,1
+P00519,Bajaj Mixer Grinder - Red,Bajaj Mixer Grinder in Red. Designed for everyday use with durable material and comfortable fit.,Home-Kitchen,Bajaj,4800,Red,1
+P00520,Philips Mixer Grinder - White,"Premium quality Mixer Grinder from Philips, available in White. Ideal for daily wear and long-lasting performance.",Home-Kitchen,Philips,5700,White,1
+P00521,Prestige Mixer Grinder - Black,"Shop the Prestige Mixer Grinder in Black - trusted quality, great value, and modern design.",Home-Kitchen,Prestige,4200,Black,1
+P00522,Butterfly Induction Cooktop - White,Butterfly Induction Cooktop in White. Designed for everyday use with durable material and comfortable fit.,home kitchen,Butterfly,850,White,1
+P00523,Prestige Electric Kettle - Silver,Prestige Electric Kettle in Silver. Designed for everyday use with durable material and comfortable fit.,Home-Kitchen,Prestige,8520,Silver,1
+P00524,Prestige Mixer Grinder - Black,"Prestige presents this Mixer Grinder (Black) combining style, comfort and durability at an affordable price.",Home-Kitchen,Prestige,5830,Black,1
+P00525,Philips Electric Kettle - Silver,Philips Electric Kettle in Silver. Designed for everyday use with durable material and comfortable fit.,Home-Kitchen,Philips,3040,Silver,1
+P00526,Prestige Rice Cooker - Silver,"Prestige presents this Rice Cooker (Silver) combining style, comfort and durability at an affordable price.",Home-Kitchen,Prestige,7910,Silver,1
+P00527,Philips Electric Kettle - White,Philips Electric Kettle in White. Designed for everyday use with durable material and comfortable fit.,Home-Kitchen,Philips,4260,White,1
+P00528,Philips Mixer Grinder - White,"Shop the Philips Mixer Grinder in White - trusted quality, great value, and modern design.",Home-Kitchen,Philips,6460,White,1
+P00529,Philips Induction Cooktop - Red,"Premium quality Induction Cooktop from Philips, available in Red. Ideal for daily wear and long-lasting performance.",Home-Kitchen,Philips,2080,Red,1
+P00530,Butterfly Rice Cooker - Red,"Butterfly presents this Rice Cooker (Red) combining style, comfort and durability at an affordable price.",Home-Kitchen,Butterfly,1140,Red,1
+P00531,Butterfly Rice Cooker - Silver,"Butterfly presents this Rice Cooker (Silver) combining style, comfort and durability at an affordable price.",Home-Kitchen,Butterfly,7120,Silver,1
+P00532,Philips Electric Kettle - White,"Premium quality Electric Kettle from Philips, available in White. Ideal for daily wear and long-lasting performance.",Home-Kitchen,Philips,2550,White,1
+P00533,Butterfly Mixer Grinder - Black,"Butterfly presents this Mixer Grinder (Black) combining style, comfort and durability at an affordable price.",Home-Kitchen,Butterfly,6620,Black,1
+P00534,Butterfly Electric Kettle - Red,"Shop the Butterfly Electric Kettle in Red - trusted quality, great value, and modern design.",Home-Kitchen,Butterfly,3530,Red,0
+P00535,Prestige Mixer Grinder - Black,"Prestige presents this Mixer Grinder (Black) combining style, comfort and durability at an affordable price.",Home-Kitchen,Prestige,920,Black,1
+P00536,Prestige Electric Kettle - Red,"Shop the Prestige Electric Kettle in Red - trusted quality, great value, and modern design.",Home-Kitchen,,8910,Red,1
+P00537,Pigeon Mixer Grinder - Silver,Pigeon Mixer Grinder in Silver. Designed for everyday use with durable material and comfortable fit.,Home-Kitchen,Pigeon,5240,Silver,1
+P00538,Butterfly Induction Cooktop - Silver,"Shop the Butterfly Induction Cooktop in Silver - trusted quality, great value, and modern design.",Home-Kitchen,Butterfly,6050,Silver,1
+P00539,Garnier Face Wash,"Shop the Garnier Face Wash in Standard - trusted quality, great value, and modern design.",Beauty-Skincare,Garnier,780,,1
+P00540,Lakme Face Wash,Lakme Face Wash in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,Lakme,650,,0
+P00541,Nivea Serum,"Serum by Nivea, Standard edition. Built for performance, comfort, and everyday reliability.",Beauty-Skincare,Nivea,1400,,1
+P00542,Garnier Moisturizer,Garnier Moisturizer in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,Garnier,390,,1
+P00543,Garnier Face Wash,"Shop the Garnier Face Wash in Standard - trusted quality, great value, and modern design.",Beauty-Skincare,Garnier,480,,0
+P00544,The Ordinary Face Cream,"The Ordinary presents this Face Cream (Standard) combining style, comfort and durability at an affordable price.",Beauty-Skincare,The Ordinary,1750,,1
+P00545,Lakme Sunscreen,Lakme Sunscreen in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,Lakme,1650,,1
+P00546,Nivea Sunscreen,"Shop the Nivea Sunscreen in Standard - trusted quality, great value, and modern design.",Beauty-Skincare,Nivea,1800,,1
+P00547,Nivea Sunscreen,"Sunscreen by Nivea, Standard edition. Built for performance, comfort, and everyday reliability.",Beauty-Skincare,Nivea,1610,,1
+P00548,Ponds Serum,"Ponds presents this Serum (Standard) combining style, comfort and durability at an affordable price.",Beauty-Skincare,Ponds,1200,,1
+P00549,The Ordinary Moisturizer,"Premium quality Moisturizer from The Ordinary, available in Standard. Ideal for daily wear and long-lasting performance.",Beauty-Skincare,The Ordinary,900,,1
+P00550,Nivea Face Cream,Nivea Face Cream in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,Nivea,1530,,1
+P00551,The Ordinary Face Wash,The Ordinary Face Wash in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,The Ordinary,240,,1
+P00552,Ponds Sunscreen,"Premium quality Sunscreen from Ponds, available in Standard. Ideal for daily wear and long-lasting performance.",Beauty-Skincare,Ponds,930,,1
+P00553,Nivea Face Cream,"Shop the Nivea Face Cream in Standard - trusted quality, great value, and modern design.",Beauty-Skincare,Nivea,1790,,1
+P00554,Lakme Serum,"Lakme presents this Serum (Standard) combining style, comfort and durability at an affordable price.",Beauty-Skincare,Lakme,1620,,1
+P00555,Nivea Face Cream,Nivea Face Cream in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,Nivea,910,,1
+P00556,Nivea Moisturizer,"Moisturizer by Nivea, Standard edition. Built for performance, comfort, and everyday reliability.",Beauty-Skincare,Nivea,610,,0
+P00557,Ponds Face Wash,"Shop the Ponds Face Wash in Standard - trusted quality, great value, and modern design.",beauty skincare,Ponds,1940,,1
+P00558,Mamaearth Sunscreen,"Sunscreen by Mamaearth, Standard edition. Built for performance, comfort, and everyday reliability.",Beauty-Skincare,Mamaearth,320,,1
+P00559,Mamaearth Moisturizer,"Moisturizer by Mamaearth, Standard edition. Built for performance, comfort, and everyday reliability.",beauty skincare,Mamaearth,750,,1
+P00560,Garnier Face Cream,"Shop the Garnier Face Cream in Standard - trusted quality, great value, and modern design.",Beauty-Skincare,Garnier,640,,1
+P00561,Ponds Moisturizer,"Moisturizer by Ponds, Standard edition. Built for performance, comfort, and everyday reliability.",Beauty-Skincare,Ponds,1650,,1
+P00562,Lakme Moisturizer,"Shop the Lakme Moisturizer in Standard - trusted quality, great value, and modern design.",Beauty-Skincare,Lakme,160,,1
+P00563,The Ordinary Sunscreen,The Ordinary Sunscreen in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,The Ordinary,1450,,0
+P00564,Nivea Serum,,Beauty-Skincare,Nivea,1890,,1
+P00565,The Ordinary Moisturizer,"Shop the The Ordinary Moisturizer in Standard - trusted quality, great value, and modern design.",Beauty-Skincare,The Ordinary,1010,,0
+P00566,Lakme Sunscreen,Lakme Sunscreen in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,Lakme,340,,0
+P00567,The Ordinary Serum,"The Ordinary presents this Serum (Standard) combining style, comfort and durability at an affordable price.",Beauty-Skincare,The Ordinary,1580,,1
+P00568,Garnier Face Wash,Garnier Face Wash in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,Garnier,1340,,1
+P00569,Garnier Serum,"Serum by Garnier, Standard edition. Built for performance, comfort, and everyday reliability.",Beauty-Skincare,Garnier,300,,1
+P00570,Ponds Moisturizer,"Ponds presents this Moisturizer (Standard) combining style, comfort and durability at an affordable price.",Beauty-Skincare,Ponds,630,,1
+P00571,Mamaearth Serum,"Mamaearth presents this Serum (Standard) combining style, comfort and durability at an affordable price.",Beauty-Skincare,Mamaearth,1580,,1
+P00572,Mamaearth Moisturizer,"Premium quality Moisturizer from Mamaearth, available in Standard. Ideal for daily wear and long-lasting performance.",Beauty-Skincare,Mamaearth,300,,1
+P00573,The Ordinary Face Wash,The Ordinary Face Wash in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,The Ordinary,470,,1
+P00574,Ponds Sunscreen,Ponds Sunscreen in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,Ponds,980,,1
+P00575,Lakme Serum,"Shop the Lakme Serum in Standard - trusted quality, great value, and modern design.",Beauty-Skincare,Lakme,780,,1
+P00576,Nivea Face Wash,"Nivea presents this Face Wash (Standard) combining style, comfort and durability at an affordable price.",Beauty-Skincare,Nivea,470,,1
+P00577,Garnier Face Cream,"Premium quality Face Cream from Garnier, available in Standard. Ideal for daily wear and long-lasting performance.",Beauty-Skincare,Garnier,230,,1
+P00578,Mamaearth Moisturizer,"Premium quality Moisturizer from Mamaearth, available in Standard. Ideal for daily wear and long-lasting performance.",Beauty-Skincare,Mamaearth,340,,0
+P00579,Ponds Face Cream,"Ponds presents this Face Cream (Standard) combining style, comfort and durability at an affordable price.",Beauty-Skincare,Ponds,250,,1
+P00580,Lakme Face Wash,"Shop the Lakme Face Wash in Standard - trusted quality, great value, and modern design.",Beauty-Skincare,Lakme,980,,1
+P00581,The Ordinary Moisturizer,"Shop the The Ordinary Moisturizer in Standard - trusted quality, great value, and modern design.",Beauty-Skincare,The Ordinary,340,,1
+P00582,Lakme Face Wash,Lakme Face Wash in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,Lakme,170,,1
+P00583,Lakme Moisturizer,"Shop the Lakme Moisturizer in Standard - trusted quality, great value, and modern design.",Beauty-Skincare,Lakme,550,,1
+P00584,Garnier Face Wash,"Face Wash by Garnier, Standard edition. Built for performance, comfort, and everyday reliability.",Beauty-Skincare,Garnier,1340,,1
+P00585,Nivea Face Wash,"Premium quality Face Wash from Nivea, available in Standard. Ideal for daily wear and long-lasting performance.",Beauty-Skincare,Nivea,280,,1
+P00586,Ponds Moisturizer,"Ponds presents this Moisturizer (Standard) combining style, comfort and durability at an affordable price.",Beauty-Skincare,Ponds,340,,1
+P00587,Ponds Face Wash,"Face Wash by Ponds, Standard edition. Built for performance, comfort, and everyday reliability.",Beauty-Skincare,Ponds,490,,1
+P00588,Garnier Serum,Garnier Serum in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,Garnier,1160,,1
+P00589,Ponds Moisturizer,"Premium quality Moisturizer from Ponds, available in Standard. Ideal for daily wear and long-lasting performance.",Beauty-Skincare,Ponds,870,,1
+P00590,Mamaearth Sunscreen,"Premium quality Sunscreen from Mamaearth, available in Standard. Ideal for daily wear and long-lasting performance.",Beauty-Skincare,Mamaearth,1060,,1
+P00591,The Ordinary Face Cream,"The Ordinary presents this Face Cream (Standard) combining style, comfort and durability at an affordable price.",Beauty-Skincare,The Ordinary,650,,1
+P00592,The Ordinary Serum,The Ordinary Serum in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,The Ordinary,270,,1
+P00593,Lakme Serum,"Serum by Lakme, Standard edition. Built for performance, comfort, and everyday reliability.",Beauty-Skincare,Lakme,560,,1
+P00594,The Ordinary Face Wash,"The Ordinary presents this Face Wash (Standard) combining style, comfort and durability at an affordable price.",Beauty-Skincare,The Ordinary,930,,1
+P00595,Ponds Sunscreen,"Sunscreen by Ponds, Standard edition. Built for performance, comfort, and everyday reliability.",Beauty-Skincare,Ponds,1310,,1
+P00596,Mamaearth Moisturizer,"Mamaearth presents this Moisturizer (Standard) combining style, comfort and durability at an affordable price.",Beauty-Skincare,Mamaearth,200,,1
+P00597,Nivea Sunscreen,"Shop the Nivea Sunscreen in Standard - trusted quality, great value, and modern design.",beauty skincare,Nivea,270,,1
+P00598,The Ordinary Moisturizer,The Ordinary Moisturizer in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,The Ordinary,480,,1
+P00599,Lakme Sunscreen,Lakme Sunscreen in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,Lakme,1240,,1
+P00600,Lakme Face Cream,"Shop the Lakme Face Cream in Standard - trusted quality, great value, and modern design.",Beauty-Skincare,Lakme,1880,,1
+P00601,Lakme Moisturizer,"Moisturizer by Lakme, Standard edition. Built for performance, comfort, and everyday reliability.",Beauty-Skincare,Lakme,630,,1
+P00602,Garnier Sunscreen,Garnier Sunscreen in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,Garnier,1360,,1
+P00603,Mamaearth Face Cream,"Premium quality Face Cream from Mamaearth, available in Standard. Ideal for daily wear and long-lasting performance.",Beauty-Skincare,Mamaearth,1300,,1
+P00604,Lakme Serum,"Lakme presents this Serum (Standard) combining style, comfort and durability at an affordable price.",Beauty-Skincare,Lakme,1260,,1
+P00605,Nivea Face Wash,"Premium quality Face Wash from Nivea, available in Standard. Ideal for daily wear and long-lasting performance.",Beauty-Skincare,Nivea,260,,1
+P00606,Nivea Face Cream,Nivea Face Cream in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,Nivea,1130,,1
+P00607,The Ordinary Moisturizer,"Premium quality Moisturizer from The Ordinary, available in Standard. Ideal for daily wear and long-lasting performance.",Beauty-Skincare,The Ordinary,1800,,1
+P00608,Lakme Sunscreen,Lakme Sunscreen in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,Lakme,270,,1
+P00609,Garnier Moisturizer,Garnier Moisturizer in Standard. Designed for everyday use with durable material and comfortable fit.,Beauty-Skincare,Garnier,1730,,1
+P00610,Mamaearth Face Wash,"Shop the Mamaearth Face Wash in Standard - trusted quality, great value, and modern design.",Beauty-Skincare,Mamaearth,910,,1
+P00611,Mamaearth Sunscreen,"Premium quality Sunscreen from Mamaearth, available in Standard. Ideal for daily wear and long-lasting performance.",Beauty-Skincare,Mamaearth,810,,0
+P00612,Garnier Serum,"Shop the Garnier Serum in Standard - trusted quality, great value, and modern design.",Beauty-Skincare,Garnier,1770,,1
+P00613,Lakme Face Cream,"Face Cream by Lakme, Standard edition. Built for performance, comfort, and everyday reliability.",Beauty-Skincare,Lakme,1570,,1
+P00614,Boldfit Dumbbells - Blue,"Boldfit presents this Dumbbells (Blue) combining style, comfort and durability at an affordable price.",Sports-Fitness,Boldfit,2810,Blue,1
+P00615,Decathlon Cricket Bat - Green,"Cricket Bat by Decathlon, Green edition. Built for performance, comfort, and everyday reliability.",Sports-Fitness,Decathlon,3510,Green,1
+P00616,Boldfit Resistance Band - Green,"Resistance Band by Boldfit, Green edition. Built for performance, comfort, and everyday reliability.",Sports-Fitness,Boldfit,2110,Green,1
+P00617,Nike Dumbbells - Blue,"Premium quality Dumbbells from Nike, available in Blue. Ideal for daily wear and long-lasting performance.",Sports-Fitness,Nike,940,Blue,1
+P00618,Nivia Dumbbells - Green,"Nivia presents this Dumbbells (Green) combining style, comfort and durability at an affordable price.",Sports-Fitness,Nivia,1020,Green,1
+P00619,Nivia Dumbbells - Black,Nivia Dumbbells in Black. Designed for everyday use with durable material and comfortable fit.,Sports-Fitness,Nivia,5980,Black,1
+P00620,Decathlon Cricket Bat - Black,"Shop the Decathlon Cricket Bat in Black - trusted quality, great value, and modern design.",Sports-Fitness,Decathlon,690,Black,1
+P00621,Nike Dumbbells - Blue,"Shop the Nike Dumbbells in Blue - trusted quality, great value, and modern design.",Sports-Fitness,Nike,4340,Blue,1
+P00622,Nike Yoga Mat - Blue,"Premium quality Yoga Mat from Nike, available in Blue. Ideal for daily wear and long-lasting performance.",Sports-Fitness,Nike,5030,Blue,1
+P00623,Decathlon Yoga Mat - Blue,"Decathlon presents this Yoga Mat (Blue) combining style, comfort and durability at an affordable price.",Sports-Fitness,Decathlon,460,Blue,1
+P00624,Decathlon Yoga Mat - Blue,"Shop the Decathlon Yoga Mat in Blue - trusted quality, great value, and modern design.",Sports-Fitness,Decathlon,1690,Blue,1
+P00625,Decathlon Skipping Rope - Black,"Skipping Rope by Decathlon, Black edition. Built for performance, comfort, and everyday reliability.",Sports-Fitness,Decathlon,3070,Black,0
+P00626,Nike Cricket Bat - Black,"Premium quality Cricket Bat from Nike, available in Black. Ideal for daily wear and long-lasting performance.",Sports-Fitness,Nike,3830,Black,1
+P00627,Nike Dumbbells - Black,"Nike presents this Dumbbells (Black) combining style, comfort and durability at an affordable price.",Sports-Fitness,Nike,1130,Black,1
+P00628,Cosco Gym Bag - Green,"Gym Bag by Cosco, Green edition. Built for performance, comfort, and everyday reliability.",Sports-Fitness,Cosco,4840,Green,1
+P00629,Nivia Resistance Band - Black,Nivia Resistance Band in Black. Designed for everyday use with durable material and comfortable fit.,Sports-Fitness,Nivia,1080,Black,1
+P00630,Boldfit Gym Bag - Black,,Sports-Fitness,Boldfit,740,Black,1
+P00631,Decathlon Resistance Band - Green,"Resistance Band by Decathlon, Green edition. Built for performance, comfort, and everyday reliability.",Sports-Fitness,Decathlon,5420,Green,1
+P00632,Decathlon Yoga Mat - Black,"Decathlon presents this Yoga Mat (Black) combining style, comfort and durability at an affordable price.",sports fitness,Decathlon,1700,Black,0
+P00633,Nike Yoga Mat - Blue,"Shop the Nike Yoga Mat in Blue - trusted quality, great value, and modern design.",Sports-Fitness,Nike,3560,Blue,1
+P00634,Nivia Yoga Mat - Green,"Shop the Nivia Yoga Mat in Green - trusted quality, great value, and modern design.",Sports-Fitness,Nivia,4760,Green,1
+P00635,Nike Resistance Band - Black,Nike Resistance Band in Black. Designed for everyday use with durable material and comfortable fit.,Sports-Fitness,Nike,3950,Black,1
+P00636,Nike Resistance Band - Black,"Resistance Band by Nike, Black edition. Built for performance, comfort, and everyday reliability.",Sports-Fitness,Nike,2500,Black,1
+P00637,Decathlon Yoga Mat - Green,"Yoga Mat by Decathlon, Green edition. Built for performance, comfort, and everyday reliability.",Sports-Fitness,Decathlon,3120,Green,1
+P00638,Boldfit Dumbbells - Green,"Shop the Boldfit Dumbbells in Green - trusted quality, great value, and modern design.",Sports-Fitness,Boldfit,800,Green,1
+P00639,Nike Skipping Rope - Green,"Skipping Rope by Nike, Green edition. Built for performance, comfort, and everyday reliability.",Sports-Fitness,Nike,4190,Green,1
+P00640,Nike Resistance Band - Black,Nike Resistance Band in Black. Designed for everyday use with durable material and comfortable fit.,Sports-Fitness,Nike,3530,Black,1
+P00641,Boldfit Skipping Rope - Green,"Premium quality Skipping Rope from Boldfit, available in Green. Ideal for daily wear and long-lasting performance.",Sports-Fitness,Boldfit,5380,Green,1
+P00642,Nike Dumbbells - Black,"Premium quality Dumbbells from Nike, available in Black. Ideal for daily wear and long-lasting performance.",Sports-Fitness,Nike,2030,Black,1
+P00643,Nike Yoga Mat - Green,"Premium quality Yoga Mat from Nike, available in Green. Ideal for daily wear and long-lasting performance.",Sports-Fitness,Nike,3860,Green,0
+P00644,Cosco Skipping Rope - Blue,Cosco Skipping Rope in Blue. Designed for everyday use with durable material and comfortable fit.,Sports-Fitness,Cosco,2920,Blue,1
+P00645,Boldfit Gym Bag - Green,"Boldfit presents this Gym Bag (Green) combining style, comfort and durability at an affordable price.",sports fitness,Boldfit,2970,Green,1
+P00646,Decathlon Cricket Bat - Green,"Cricket Bat by Decathlon, Green edition. Built for performance, comfort, and everyday reliability.",Sports-Fitness,Decathlon,5110,Green,1
+P00647,Decathlon Gym Bag - Black,"Gym Bag by Decathlon, Black edition. Built for performance, comfort, and everyday reliability.",Sports-Fitness,Decathlon,1510,Black,1
+P00648,Decathlon Yoga Mat - Green,"Decathlon presents this Yoga Mat (Green) combining style, comfort and durability at an affordable price.",Sports-Fitness,Decathlon,1130,Green,1
+P00649,Nivia Gym Bag - Blue,"Shop the Nivia Gym Bag in Blue - trusted quality, great value, and modern design.",Sports-Fitness,Nivia,3440,Blue,1
+P00650,Nike Yoga Mat - Black,"Shop the Nike Yoga Mat in Black - trusted quality, great value, and modern design.",Sports-Fitness,Nike,2560,Black,1
+P00651,Boldfit Cricket Bat - Green,Boldfit Cricket Bat in Green. Designed for everyday use with durable material and comfortable fit.,Sports-Fitness,Boldfit,3590,Green,1
+P00652,Nivia Cricket Bat - Black,"Shop the Nivia Cricket Bat in Black - trusted quality, great value, and modern design.",Sports-Fitness,Nivia,700,Black,0
+P00653,Nivia Yoga Mat - Blue,"Nivia presents this Yoga Mat (Blue) combining style, comfort and durability at an affordable price.",Sports-Fitness,Nivia,2780,Blue,1
+P00654,Nike Cricket Bat - Green,"Premium quality Cricket Bat from Nike, available in Green. Ideal for daily wear and long-lasting performance.",Sports-Fitness,Nike,1100,Green,1
+P00655,Nike Resistance Band - Blue,"Resistance Band by Nike, Blue edition. Built for performance, comfort, and everyday reliability.",Sports-Fitness,Nike,3710,Blue,1
+P00656,Cosco Gym Bag - Black,"Shop the Cosco Gym Bag in Black - trusted quality, great value, and modern design.",Sports-Fitness,Cosco,3630,Black,1
+P00657,Nivia Yoga Mat - Green,Nivia Yoga Mat in Green. Designed for everyday use with durable material and comfortable fit.,Sports-Fitness,Nivia,1600,Green,1
+P00658,Boldfit Gym Bag - Black,"Gym Bag by Boldfit, Black edition. Built for performance, comfort, and everyday reliability.",Sports-Fitness,Boldfit,4590,Black,1
+P00659,Cosco Dumbbells - Black,Cosco Dumbbells in Black. Designed for everyday use with durable material and comfortable fit.,Sports-Fitness,Cosco,2340,Black,1
+P00660,Nivia Cricket Bat - Black,"Nivia presents this Cricket Bat (Black) combining style, comfort and durability at an affordable price.",Sports-Fitness,Nivia,2540,Black,1
+P00661,Boldfit Gym Bag - Green,Boldfit Gym Bag in Green. Designed for everyday use with durable material and comfortable fit.,Sports-Fitness,Boldfit,1310,Green,1
+P00662,Nike Skipping Rope - Blue,"Shop the Nike Skipping Rope in Blue - trusted quality, great value, and modern design.",Sports-Fitness,Nike,1750,Blue,1
+P00663,Nivia Resistance Band - Black,Nivia Resistance Band in Black. Designed for everyday use with durable material and comfortable fit.,Sports-Fitness,Nivia,2420,Black,1
+P00664,Nike Yoga Mat - Black,"Premium quality Yoga Mat from Nike, available in Black. Ideal for daily wear and long-lasting performance.",Sports-Fitness,Nike,4990,Black,1
+P00665,Cosco Cricket Bat - Black,"Shop the Cosco Cricket Bat in Black - trusted quality, great value, and modern design.",Sports-Fitness,Cosco,2500,Black,1
+P00666,Decathlon Gym Bag - Black,"Premium quality Gym Bag from Decathlon, available in Black. Ideal for daily wear and long-lasting performance.",Sports-Fitness,Decathlon,5600,Black,1
+P00667,Decathlon Dumbbells - Blue,"Decathlon presents this Dumbbells (Blue) combining style, comfort and durability at an affordable price.",Sports-Fitness,Decathlon,5280,Blue,1
+P00668,Nivia Gym Bag - Blue,"Shop the Nivia Gym Bag in Blue - trusted quality, great value, and modern design.",Sports-Fitness,Nivia,3160,Blue,1
+P00669,Nike Resistance Band - Green,"Resistance Band by Nike, Green edition. Built for performance, comfort, and everyday reliability.",Sports-Fitness,,4560,Green,1
+P00670,Decathlon Yoga Mat - Green,"Decathlon presents this Yoga Mat (Green) combining style, comfort and durability at an affordable price.",Sports-Fitness,Decathlon,5720,Green,1
+P00671,Boldfit Skipping Rope - Blue,Boldfit Skipping Rope in Blue. Designed for everyday use with durable material and comfortable fit.,Sports-Fitness,Boldfit,2740,Blue,1
+P00672,Nivia Resistance Band - Green,"Nivia presents this Resistance Band (Green) combining style, comfort and durability at an affordable price.",Sports-Fitness,Nivia,2960,Green,1
+P00673,Nivia Dumbbells - Black,"Premium quality Dumbbells from Nivia, available in Black. Ideal for daily wear and long-lasting performance.",Sports-Fitness,Nivia,4540,Black,1
+P00674,Boldfit Gym Bag - Green,"Premium quality Gym Bag from Boldfit, available in Green. Ideal for daily wear and long-lasting performance.",Sports-Fitness,Boldfit,2920,Green,1
+P00675,Nike Resistance Band - Blue,"Shop the Nike Resistance Band in Blue - trusted quality, great value, and modern design.",Sports-Fitness,Nike,3730,Blue,1
+P00676,Puma Sling Bag - Blue,"Premium quality Sling Bag from Puma, available in Blue. Ideal for daily wear and long-lasting performance.",Bags-Luggage,Puma,123456789,Blue,1
+P00677,Safari Duffel Bag - Grey,"Premium quality Duffel Bag from Safari, available in Grey. Ideal for daily wear and long-lasting performance.",Bags-Luggage,Safari,7420,Grey,1
+P00678,Puma Trolley Bag - Grey,"Shop the Puma Trolley Bag in Grey - trusted quality, great value, and modern design.",Bags-Luggage,Puma,1300,Grey,1
+P00679,Skybags Sling Bag - Blue,"Skybags presents this Sling Bag (Blue) combining style, comfort and durability at an affordable price.",Bags-Luggage,Skybags,6070,Blue,1
+P00680,American Tourister Duffel Bag - Blue,"American Tourister presents this Duffel Bag (Blue) combining style, comfort and durability at an affordable price.",Bags-Luggage,American Tourister,6600,Blue,1
+P00681,Skybags Duffel Bag - Grey,"Skybags presents this Duffel Bag (Grey) combining style, comfort and durability at an affordable price.",Bags-Luggage,Skybags,5300,Grey,1
+P00682,Wildcraft Laptop Bag - Black,"Laptop Bag by Wildcraft, Black edition. Built for performance, comfort, and everyday reliability.",Bags-Luggage,Wildcraft,7600,Black,1
+P00683,Puma Backpack - Red,"Premium quality Backpack from Puma, available in Red. Ideal for daily wear and long-lasting performance.",Bags-Luggage,Puma,7780,Red,1
+P00684,Safari Sling Bag - Grey,Safari Sling Bag in Grey. Designed for everyday use with durable material and comfortable fit.,Bags-Luggage,Safari,3880,Grey,1
+P00685,American Tourister Trolley Bag - Blue,"Shop the American Tourister Trolley Bag in Blue - trusted quality, great value, and modern design.",Bags-Luggage,American Tourister,3310,Blue,0
+P00686,Safari Trolley Bag - Grey,"Premium quality Trolley Bag from Safari, available in Grey. Ideal for daily wear and long-lasting performance.",Bags-Luggage,Safari,7560,Grey,1
+P00687,Safari Duffel Bag - Blue,Safari Duffel Bag in Blue. Designed for everyday use with durable material and comfortable fit.,Bags-Luggage,Safari,3070,Blue,1
+P00688,Skybags Trolley Bag - Blue,"Premium quality Trolley Bag from Skybags, available in Blue. Ideal for daily wear and long-lasting performance.",Bags-Luggage,Skybags,5220,Blue,1
+P00689,Wildcraft Trolley Bag - Red,"Shop the Wildcraft Trolley Bag in Red - trusted quality, great value, and modern design.",Bags-Luggage,Wildcraft,5690,Red,1
+P00690,Safari Laptop Bag - Black,"Laptop Bag by Safari, Black edition. Built for performance, comfort, and everyday reliability.",Bags-Luggage,Safari,810,Black,1
+P00691,Skybags Backpack - Grey,"Backpack by Skybags, Grey edition. Built for performance, comfort, and everyday reliability.",Bags-Luggage,Skybags,6700,Grey,1
+P00692,Wildcraft Trolley Bag - Blue,"Wildcraft presents this Trolley Bag (Blue) combining style, comfort and durability at an affordable price.",Bags-Luggage,Wildcraft,6180,Blue,1
+P00693,Wildcraft Laptop Bag - Grey,Wildcraft Laptop Bag in Grey. Designed for everyday use with durable material and comfortable fit.,Bags-Luggage,Wildcraft,1870,Grey,1
+P00694,Skybags Duffel Bag - Red,"Duffel Bag by Skybags, Red edition. Built for performance, comfort, and everyday reliability.",Bags-Luggage,Skybags,6460,Red,1
+P00695,Skybags Laptop Bag - Blue,"Shop the Skybags Laptop Bag in Blue - trusted quality, great value, and modern design.",Bags-Luggage,Skybags,3310,Blue,1
+P00696,American Tourister Trolley Bag - Red,"Premium quality Trolley Bag from American Tourister, available in Red. Ideal for daily wear and long-lasting performance.",Bags-Luggage,American Tourister,660,Red,1
+P00697,American Tourister Trolley Bag - Black,"Trolley Bag by American Tourister, Black edition. Built for performance, comfort, and everyday reliability.",Bags-Luggage,American Tourister,5330,Black,1
+P00698,Skybags Backpack - Red,"Skybags presents this Backpack (Red) combining style, comfort and durability at an affordable price.",Bags-Luggage,Skybags,7680,Red,1
+P00699,Puma Backpack - Black,Puma Backpack in Black. Designed for everyday use with durable material and comfortable fit.,Bags-Luggage,Puma,5920,Black,1
+P00700,Wildcraft Backpack - Black,"Shop the Wildcraft Backpack in Black - trusted quality, great value, and modern design.",Bags-Luggage,Wildcraft,3910,Black,1
+P00701,Puma Duffel Bag - Red,"Premium quality Duffel Bag from Puma, available in Red. Ideal for daily wear and long-lasting performance.",Bags-Luggage,Puma,6250,Red,1
+P00702,Wildcraft Duffel Bag - Red,Wildcraft Duffel Bag in Red. Designed for everyday use with durable material and comfortable fit.,Bags-Luggage,Wildcraft,5920,Red,1
+P00703,Skybags Sling Bag - Blue,Skybags Sling Bag in Blue. Designed for everyday use with durable material and comfortable fit.,Bags-Luggage,Skybags,3930,Blue,1
+P00704,Puma Backpack - Grey,Puma Backpack in Grey. Designed for everyday use with durable material and comfortable fit.,Bags-Luggage,Puma,1430,Grey,1
+P00705,Puma Trolley Bag - Grey,"Trolley Bag by Puma, Grey edition. Built for performance, comfort, and everyday reliability.",Bags-Luggage,Puma,7310,Grey,0
+P00706,Skybags Laptop Bag - Grey,Skybags Laptop Bag in Grey. Designed for everyday use with durable material and comfortable fit.,Bags-Luggage,Skybags,1810,Grey,1
+P00707,American Tourister Laptop Bag - Grey,American Tourister Laptop Bag in Grey. Designed for everyday use with durable material and comfortable fit.,Bags-Luggage,American Tourister,2420,Grey,1
+P00708,Wildcraft Backpack - Red,Wildcraft Backpack in Red. Designed for everyday use with durable material and comfortable fit.,Bags-Luggage,Wildcraft,1720,Red,1
+P00709,Wildcraft Backpack - Grey,"Premium quality Backpack from Wildcraft, available in Grey. Ideal for daily wear and long-lasting performance.",Bags-Luggage,Wildcraft,5780,Grey,1
+P00710,Skybags Duffel Bag - Red,Skybags Duffel Bag in Red. Designed for everyday use with durable material and comfortable fit.,Bags-Luggage,Skybags,910,Red,1
+P00711,Wildcraft Duffel Bag - Grey,"Wildcraft presents this Duffel Bag (Grey) combining style, comfort and durability at an affordable price.",Bags-Luggage,Wildcraft,7060,Grey,1
+P00712,Wildcraft Backpack - Black,"Premium quality Backpack from Wildcraft, available in Black. Ideal for daily wear and long-lasting performance.",Bags-Luggage,Wildcraft,580,Black,1
+P00713,American Tourister Duffel Bag - Grey,"Shop the American Tourister Duffel Bag in Grey - trusted quality, great value, and modern design.",Bags-Luggage,American Tourister,7830,Grey,0
+P00714,Skybags Backpack - Grey,"Skybags presents this Backpack (Grey) combining style, comfort and durability at an affordable price.",Bags-Luggage,Skybags,7180,Grey,1
+P00715,Safari Laptop Bag - Red,"Shop the Safari Laptop Bag in Red - trusted quality, great value, and modern design.",Bags-Luggage,Safari,2720,Red,1
+P00716,Safari Laptop Bag - Blue,"Premium quality Laptop Bag from Safari, available in Blue. Ideal for daily wear and long-lasting performance.",Bags-Luggage,Safari,1420,Blue,1
+P00717,Wildcraft Trolley Bag - Black,"Trolley Bag by Wildcraft, Black edition. Built for performance, comfort, and everyday reliability.",Bags-Luggage,Wildcraft,3910,Black,1
+P00718,Puma Laptop Bag - Blue,"Shop the Puma Laptop Bag in Blue - trusted quality, great value, and modern design.",Bags-Luggage,Puma,5510,Blue,1
+P00719,Puma Backpack - Blue,"Shop the Puma Backpack in Blue - trusted quality, great value, and modern design.",Bags-Luggage,Puma,4460,Blue,1
+P00720,Safari Laptop Bag - Black,"Safari presents this Laptop Bag (Black) combining style, comfort and durability at an affordable price.",Bags-Luggage,Safari,1020,Black,1
+P00721,Wildcraft Sling Bag - Blue,"Wildcraft presents this Sling Bag (Blue) combining style, comfort and durability at an affordable price.",Bags-Luggage,Wildcraft,5990,Blue,1
+P00722,Puma Backpack - Red,"Premium quality Backpack from Puma, available in Red. Ideal for daily wear and long-lasting performance.",Bags-Luggage,Puma,5920,Red,1
+P00723,Safari Trolley Bag - Black,"Premium quality Trolley Bag from Safari, available in Black. Ideal for daily wear and long-lasting performance.",Bags-Luggage,Safari,590,Black,1
+P00724,Safari Laptop Bag - Blue,"Shop the Safari Laptop Bag in Blue - trusted quality, great value, and modern design.",Bags-Luggage,Safari,1110,Blue,1
+P00725,Skybags Duffel Bag - Black,"Premium quality Duffel Bag from Skybags, available in Black. Ideal for daily wear and long-lasting performance.",Bags-Luggage,Skybags,4650,Black,1
+P00726,Safari Laptop Bag - Blue,"Shop the Safari Laptop Bag in Blue - trusted quality, great value, and modern design.",Bags-Luggage,Safari,1140,Blue,1
+P00727,Puma Laptop Bag - Black,"Shop the Puma Laptop Bag in Black - trusted quality, great value, and modern design.",Bags-Luggage,Puma,7520,Black,1
+P00728,Wildcraft Laptop Bag - Black,"Shop the Wildcraft Laptop Bag in Black - trusted quality, great value, and modern design.",Bags-Luggage,Wildcraft,1340,Black,1
+P00729,Puma Sling Bag - Black,Puma Sling Bag in Black. Designed for everyday use with durable material and comfortable fit.,Bags-Luggage,Puma,7260,Black,1
+P00730,Puma Duffel Bag - Blue,"Shop the Puma Duffel Bag in Blue - trusted quality, great value, and modern design.",Bags-Luggage,Puma,5860,Blue,0
+P00731,Skybags Backpack - Blue,"Shop the Skybags Backpack in Blue - trusted quality, great value, and modern design.",Bags-Luggage,Skybags,7420,Blue,1
+P00405,Asus Ultrabook - Grey,"Ultrabook by Asus, Grey edition. Built for performance, comfort, and everyday reliability.",Electronics-Laptop,Asus,45710,Grey,0
+P00727,Puma Laptop Bag - Black,"Shop the Puma Laptop Bag in Black - trusted quality, great value, and modern design.",Bags-Luggage,Puma,7520,Black,1
+P00160,Zara Hoodie - Black,"Hoodie by Zara, Black edition. Built for performance, comfort, and everyday reliability.",Apparel-Men,Zara,3090,Black,1
+P00423,Bose Wireless Headphones - Red,"Bose presents this Wireless Headphones (Red) combining style, comfort and durability at an affordable price.",Electronics-Audio,Bose,0,Red,1
+P00513,Pigeon Air Fryer - Black,"Shop the Pigeon Air Fryer in Black - trusted quality, great value, and modern design.",Home-Kitchen,Pigeon,2220,Black,1
+P00242,Vero Moda Dress - Maroon,"Vero Moda presents this Dress (Maroon) combining style, comfort and durability at an affordable price.",Apparel-Women,Vero Moda,2950,Maroon,1
+P00699,Puma Backpack - Black,Puma Backpack in Black. Designed for everyday use with durable material and comfortable fit.,Bags-Luggage,Puma,5920,Black,1
+P00248,W Kurti - Black,"W presents this Kurti (Black) combining style, comfort and durability at an affordable price.",Apparel-Women,W,2070,Black,0
+P00356,HP Gaming Laptop - Grey,"Shop the HP Gaming Laptop in Grey - trusted quality, great value, and modern design.",Electronics-Laptop,HP,162460,Grey,1
+P00529,Philips Induction Cooktop - Red,"Premium quality Induction Cooktop from Philips, available in Red. Ideal for daily wear and long-lasting performance.",Home-Kitchen,Philips,2080,Red,1
+P00121,Adidas Running Shoes - Pink,"Premium quality Running Shoes from Adidas, available in Pink. Ideal for daily wear and long-lasting performance.",Footwear-Women,Adidas,4390,Pink,1
+P00070,Puma Casual Shoes - White,"Premium quality Casual Shoes from Puma, available in White. Ideal for daily wear and long-lasting performance.",Footwear-Men,Puma,3180,White,1

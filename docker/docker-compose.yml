@@ -1,0 +1,82 @@
+# Dynamic E-Commerce Search & Zero-Result Query Resolution System
+# Bring up the MVP stack (API + Qdrant):
+#   docker compose -f docker/docker-compose.yml up --build
+#
+# Bring up the full stack including monitoring:
+#   docker compose -f docker/docker-compose.yml --profile monitoring up --build
+#
+# Bring up with Elasticsearch instead of the BM25 substitute (optional, Phase 9):
+#   docker compose -f docker/docker-compose.yml --profile elasticsearch up --build
+
+version: "3.9"
+
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: search-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    restart: unless-stopped
+
+  search-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: search-api
+    ports:
+      - "8000:8000"
+    environment:
+      - DATA_DIR=/app/data
+      - ENV=dev
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+    depends_on:
+      - qdrant
+    restart: unless-stopped
+
+  # ---- Optional: Elasticsearch (Phase 9 real keyword-search backend) ----
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    container_name: search-elasticsearch
+    profiles: ["elasticsearch"]
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+    ports:
+      - "9200:9200"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+
+  # ---- Optional: Monitoring stack (Phase 14) ----
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: search-prometheus
+    profiles: ["monitoring"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    depends_on:
+      - search-api
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: search-grafana
+    profiles: ["monitoring"]
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_AUTH_ANONYMOUS_ENABLED=true
+    volumes:
+      - ./grafana_dashboard.json:/var/lib/grafana/dashboards/search_dashboard.json
+    depends_on:
+      - prometheus
+
+volumes:
+  qdrant_storage:
+  es_data:

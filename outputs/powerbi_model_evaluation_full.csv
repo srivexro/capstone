@@ -1,0 +1,3 @@
+system,Precision_at_10,Recall_at_10,MRR,NDCG_at_10,Zero_Result_Rate_pct,Avg_Latency_ms,P95_Latency_ms
+"Baseline (keyword-only, raw query)",0.618,0.508,0.81,0.69,15.517,1.505,6.432
+Treatment (hybrid + typo/intent/expansion),0.634,0.519,0.906,0.763,0.0,18.747,24.306
