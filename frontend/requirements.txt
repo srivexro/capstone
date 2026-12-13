@@ -1,0 +1,7 @@
+# Frontend only (no ML dependencies; talks to the search API over HTTP)
+streamlit>=1.40
+plotly>=5.20
+pandas>=2.0
+numpy>=1.26
+pyarrow>=14,<21          # <21 keeps compatibility with the API's numpy 1.26 pin when installed in one venv
+requests>=2.31

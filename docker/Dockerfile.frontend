@@ -1,0 +1,21 @@
+# Streamlit frontend: search demo + business/evaluation dashboard.
+# Lightweight image: no ML dependencies, it calls the search API over HTTP.
+FROM python:3.11-slim
+
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+
+COPY frontend/requirements.txt /app/frontend/requirements.txt
+RUN pip install --no-cache-dir -r /app/frontend/requirements.txt
+
+COPY frontend/ /app/frontend/
+# ROI calculator reuses the business model (numpy/pandas only)
+COPY evaluation/__init__.py evaluation/business.py /app/evaluation/
+
+ENV SEARCH_MODE=api OUTPUTS_DIR=/app/outputs
+EXPOSE 8501
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"
+
+WORKDIR /app/frontend
+CMD ["streamlit", "run", "streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]

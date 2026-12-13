@@ -1,5 +1,5 @@
 # Dynamic E-Commerce Search & Zero-Result Query Resolution System
-# Bring up the MVP stack (API + Qdrant):
+# Bring up the MVP stack (API + Qdrant + Streamlit frontend on http://localhost:8501):
 #   docker compose -f docker/docker-compose.yml up --build
 #
 # Bring up the full stack including monitoring:
@@ -33,6 +33,23 @@ services:
       - QDRANT_PORT=6333
     depends_on:
       - qdrant
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.frontend
+    container_name: search-frontend
+    ports:
+      - "8501:8501"
+    environment:
+      - SEARCH_API_URL=http://search-api:8000          # container-to-container
+      - PUBLIC_API_URL=http://localhost:8000           # links shown in the browser
+      - GRAFANA_URL=http://localhost:3000
+    volumes:
+      - ../outputs:/app/outputs:ro                     # dashboard reads the latest evaluation outputs
+    depends_on:
+      - search-api
     restart: unless-stopped
 
   # ---- Optional: Elasticsearch (Phase 9 real keyword-search backend) ----

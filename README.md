@@ -19,6 +19,10 @@ capstone/
 │   ├── main.py                        <- FastAPI service (Phase 12)
 │   ├── search_engine.py               <- core pipeline logic (Phases 4-11), production-shaped
 │   └── search_engine_elasticsearch.py <- reference Elasticsearch backend (optional, Phase 9)
+├── frontend/                          <- Streamlit app: search demo + business/quality dashboard
+│   ├── streamlit_app.py               <- entry point (pages in frontend/views/)
+│   └── views/                         <- search, business impact + ROI calculator, search quality,
+│                                         zero results & unmet demand, system status
 ├── evaluation/                        <- independent evaluation (Phase 16)
 │   ├── oracle.py                      <- relevance grades from catalog attributes (not from the engine)
 │   ├── build_test_set.py              <- query families x perturbations + negatives
@@ -26,8 +30,9 @@ capstone/
 │   ├── run_evaluation.py              <- ablations, bootstrap CIs, business KPIs, ROI (test split)
 │   ├── metrics.py, business.py        <- IR metrics; click model + ROI scenarios
 ├── docker/
-│   ├── Dockerfile
-│   ├── docker-compose.yml             <- FastAPI + Qdrant (+ optional Elasticsearch/Prometheus/Grafana)
+│   ├── Dockerfile                     <- search API image
+│   ├── Dockerfile.frontend            <- Streamlit image (no ML dependencies)
+│   ├── docker-compose.yml             <- API + Qdrant + frontend (+ optional Elasticsearch/Prometheus/Grafana)
 │   ├── prometheus.yml
 │   └── grafana/                       <- provisioning + dashboard JSON (Phase 14 monitoring)
 ├── models/
@@ -60,16 +65,25 @@ curl "http://localhost:8000/search?query=nik%20shose%20under%203000&top_k=5"
 curl "http://localhost:8000/health"
 ```
 
-### 3. Evaluation only (~4 minutes)
+### 3. The frontend (search demo + dashboard)
+```bash
+pip install -r frontend/requirements.txt
+streamlit run frontend/streamlit_app.py          # http://localhost:8501
+```
+It calls the API at `SEARCH_API_URL` (default `http://localhost:8000`). If no API is running it builds the
+search engine in-process, so the demo also works on its own. Dashboard pages read the CSVs in `outputs/`.
+
+### 4. Evaluation only (~4 minutes)
 ```bash
 python -m evaluation.build_test_set     # data/eval_queries.csv
 python -m evaluation.tune_threshold     # dev split only
 python -m evaluation.run_evaluation     # test split -> outputs/eval_*, business_kpi_*, roi_*, powerbi_*
 ```
 
-### 4. The API, via Docker (API + Qdrant server)
+### 5. Everything, via Docker (API + Qdrant server)
 ```bash
 docker compose -f docker/docker-compose.yml up --build
+# frontend http://localhost:8501 · API docs http://localhost:8000/docs
 # add monitoring (Prometheus :9090, Grafana :3000 with the dashboard pre-loaded):
 docker compose -f docker/docker-compose.yml --profile monitoring up --build
 ```
@@ -83,7 +97,8 @@ docker compose -f docker/docker-compose.yml --profile monitoring up --build
 | Dense (DPR-style) vector search with HuggingFace Sentence-Transformers | `sentence-transformers/multi-qa-MiniLM-L6-cos-v1` bi-encoder (384-d) | Set `EMBEDDING_BACKEND=tfidf` for an offline fallback |
 | Qdrant / Pinecone | Qdrant: embedded `:memory:` locally, real server via docker-compose (`QDRANT_HOST`) | Brand/colour/price/gender filters pushed down as payload filters in server mode |
 | FastAPI + Elasticsearch/Pinecone, sub-30 ms | FastAPI; in-process BM25 for the keyword side (`app/search_engine_elasticsearch.py` is an optional ES backend) | p95 17.8 ms in-process; 29.4 ms on the Docker stack with a Qdrant server |
-| Docker, Grafana | `docker/` compose stack: API + Qdrant (+ Prometheus + Grafana with an auto-provisioned dashboard) | |
+| Docker, Grafana | `docker/` compose stack: API + Qdrant + Streamlit frontend (+ Prometheus + Grafana with an auto-provisioned dashboard) | |
+| Frontend / dashboard (architecture: … → API → Frontend/Dashboard) | Streamlit (`frontend/`): shopper search page showing what the pipeline did, plus business-impact, ROI-calculator, search-quality and unmet-demand dashboards | Power BI CSV exports in `outputs/powerbi_*.csv` as well |
 
 ### Search pipeline (`app/search_engine.py`)
 normalize → SymSpell correction / segmentation → FastText intent (service queries → `redirect`) →

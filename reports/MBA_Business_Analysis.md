@@ -127,7 +127,7 @@ the illustrative values with real ones and re-run `python -m evaluation.run_eval
    0.08 pp (the conservative break-even). Guardrails: p95 latency < 30 ms, zero results on answerable queries.
 3. **Route help questions to the help centre.** This is a CX win independent of ranking quality: 3.6% of
    historical traffic was help questions that previously ended on an empty product page.
-4. **Turn out-of-catalog searches into a merchandising report.** "washing machine 9kg", "iphone 20" and "ps7 console"
+4. **Turn out-of-catalog searches into a merchandising report.** "washing machine 9kg", "vr headset pro max" and "ps7 console"
    are recurring, unmet demand. Ship the out-of-catalog query log (`out_of_catalog_query` API log line) as a weekly
    report to category managers.
 5. **Fix the vocabulary gap with data, not more rules.** Held-out colloquial words ("trainers", "chappals",
