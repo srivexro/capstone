@@ -85,10 +85,10 @@ def intent_of(spec: dict) -> str:
         return "price_filter"
     if spec.get("brand") and not spec.get("type"):
         return "brand_search"
-    if spec.get("category") and not spec.get("type"):
-        return "category_search"
     if spec.get("color") or spec.get("gender"):
         return "attribute_search"
+    if spec.get("category", "").startswith(("Men's", "Women's")):
+        return "attribute_search"        # "womens shoes" is the same kind of search as "womens sandals"
     return "product_search"     # incl. brand + type and products we don't sell
 
 # Click model (position-based): P(click) = EXAMINATION^(position-1) x ATTRACTIVENESS[grade]
@@ -138,7 +138,7 @@ CATEGORY_QUERIES = {
 }
 # Everyday words that the catalog titles rarely use -> the catalog's product type (and category).
 SYNONYMS = [
-    ("trainers", "sneaker", None), ("kicks", "sneaker", None), ("tennis shoes", "sneaker", None),
+    ("trainers", "sneaker", None), ("tennis shoes", "sneaker", None),
     ("gym shoes", "sneaker", None), ("rucksack", "backpack", None), ("knapsack", "backpack", None),
     ("bookbag", "backpack", None), ("trolley bag", "luggage", None), ("roller bag", "luggage", None),
     ("check in bag", "luggage", None), ("pocketbook", "purse", None), ("billfold", "wallet", None),
@@ -160,7 +160,7 @@ SYNONYMS = [
     ("building bricks", "building set", None), ("jigsaw", "puzzle", None),
     ("remote control car", "rc car", None), ("knee support", "brace", None),
     ("ankle support", "brace", None), ("cycle", "bike", None), ("in ear headphones", "earbud", None),
-    ("earpods", "earbud", None), ("cans", "headphone", None), ("purse for women", "purse", None),
+    ("earpods", "earbud", None), ("purse for women", "purse", None),
 ]
 # Products the store does not sell (checked against the catalog below).
 OUT_OF_CATALOG = [
@@ -173,10 +173,16 @@ OUT_OF_CATALOG = [
     "rtx 4090",
 ]
 SERVICE = [
-    "track my order", "where is my order", "order status", "return policy", "how to return an item",
-    "refund status", "cancel my order", "customer service", "contact customer service",
-    "shipping cost", "free shipping", "change delivery address", "gift card balance",
-    "payment failed", "exchange an item", "my account",
+    "track my order", "where is my order", "order status", "track package", "where is my package",
+    "my order has not arrived", "cancel my order", "cancel order", "order cancellation",
+    "return policy", "how to return an item", "start a return", "return window", "return a damaged item",
+    "wrong item received return", "refund status", "refund not received", "how long does a refund take",
+    "customer service", "contact customer service", "customer support phone number", "contact us",
+    "talk to customer support", "shipping cost", "free shipping", "how long does shipping take",
+    "delivery time", "change delivery address", "change shipping address", "late delivery",
+    "gift card balance", "payment failed", "payment declined", "update payment method",
+    "apply promo code", "coupon not working", "exchange an item", "exchange for a different size",
+    "my account", "reset password", "login problem", "warranty claim",
 ]
 GENDER_FORMS = {"women": ["womens {t}", "women's {t}", "{t} for women", "ladies {t}"],
                 "men": ["mens {t}", "men's {t}", "{t} for men"]}

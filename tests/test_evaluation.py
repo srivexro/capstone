@@ -43,27 +43,30 @@ def test_paired_bootstrap_detects_improvement():
 
 # ----------------------------------------------------------------------------- oracle
 @pytest.fixture(scope="module")
-def attrs(products):
-    # the evaluation grades the cleaned catalog the engine indexes (no invalid prices)
-    valid = products[(products["price"] > 0) & (products["price"] <= 300_000)]
-    return oracle.catalog_attributes(valid)
+def judge(products):
+    return oracle.RelevanceJudge(products)
 
 
-def test_oracle_grades(attrs):
-    g = oracle.grade(attrs, {"type": "Running Shoes", "brand": "Nike", "price_max": 3000})
+def test_oracle_grades(judge, products):
+    g = judge.grade({"type": "backpack", "color": "black", "price_max": 50})
     assert set(np.unique(g)) <= {0, 1, 2}
-    exact = attrs[g == 2]
+    exact = products[g == 2]
     assert len(exact) > 0
-    assert (exact["a_type"] == "Running Shoes").all() and (exact["a_brand"] == "Nike").all()
-    assert (exact["price"] <= 3000).all()
-    # substitutes: same family, same constraints
-    sub = attrs[g == 1]
-    assert (sub["a_brand"] == "Nike").all() and not (sub["a_type"] == "Running Shoes").any()
+    assert (exact["color"].str.lower() == "black").all() and (exact["price"] <= 50).all()
+    # some titles never say "backpack" ("Sling, Black"): the product type comes from the category
+    assert exact["product_type"].str.contains("backpack").all()
+    # grade 1: a backpack that misses a condition, or a related product
+    assert (g == 1).sum() > 0
 
 
-def test_oracle_constraint_violation_is_irrelevant(attrs):
-    g = oracle.grade(attrs, {"type": "Running Shoes", "price_max": 1})
-    assert (g == 0).all()
+def test_oracle_constraint_violation_is_not_exact(judge):
+    g = judge.grade({"type": "backpack", "price_max": 0.5})
+    assert not (g == 2).any()
+
+
+def test_oracle_out_of_catalog_and_service_are_irrelevant(judge):
+    assert (judge.grade({"out_of_catalog": True, "keywords": ["lawn", "mower"]}) == 0).all()
+    assert (judge.grade({"service": True}) == 0).all()
 
 
 # ----------------------------------------------------------------------------- business model

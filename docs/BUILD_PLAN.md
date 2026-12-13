@@ -1,6 +1,6 @@
 # Build plan: rebuilding the capstone on the Amazon US 2023 dataset
 
-**Status**: plan v2, approved; Phases 0–2 done (v2 changes: no Power BI, a derived description field to meet the
+**Status**: plan v2, approved; Phases 0–3 done (v2 changes: no Power BI, a derived description field to meet the
 "Title, Description, Category" requirement, the 150-query check labelled by AI, F1 reported explicitly)
 **Goal**: the same system as today (it already meets every requirement of Problem Statement 13), rebuilt on a
 real product catalog. The team ends up with study material so all three members can explain every part in the viva.
@@ -146,6 +146,18 @@ about 15.5% and 18% (random variation), which the report states as a range.
 - Ranking: `0.70 × relevance + 0.15 × popularity (real) + 0.15 × in stock`.
 - Retrain and quantize FastText on the new intent labels.
 - Re-check latency at 15k products. If it goes over 30 ms, reduce the candidate pool or the catalog size, not the design.
+
+**Done.** Results:
+- Vocabulary learned from the catalog: brands (a one-word brand only filters when it is distinctive in titles),
+  colours incl. "rose gold", product words. Rare seller typos ("headphnes") are kept out of the spelling dictionary.
+- Ranking uses the real popularity column (bought last month, reviews, stars). "Recovered" = the old keyword
+  search (`app/legacy_search.py`) shows nothing for the query.
+- Intent model: `app/train_intent.py` (split grouped by clean query, brands replaced by a placeholder).
+  Test accuracy 98.3 %, macro F1 0.94; help questions are also caught by rules before the model.
+- Latency in-process, 16,000 products, 2,000 logged queries: p50 19 ms, **p95 22 ms**. Typo test set 95.6 %.
+- Dense retrieval: Qdrant server under Docker; without a server the same exact cosine search runs in NumPy.
+- Open for Phase 4: the relevance gate lets most out-of-catalog queries through (3 of 40 return an honest empty
+  page; e.g. "washing machine" shows juicers). Threshold 0.45 and keyword coverage are tuned on the dev split.
 
 ### Phase 4: Evaluation and business case
 - Rebuild the test set (query families × variations, out-of-catalog, help questions) with the same dev/test split

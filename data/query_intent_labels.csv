@@ -507,43 +507,43 @@ gift toy,product_search
 crafts toy,product_search
 sensory toy,product_search
 name puzzle,product_search
-backpacks,category_search
-handbags,category_search
-womens handbags,category_search
-travel luggage,category_search
-headphones and earbuds,category_search
-audio,category_search
-phone accessories,category_search
-cell phone accessories,category_search
-laptop accessories,category_search
-computer accessories,category_search
-mens watches,category_search
-men's watches,category_search
-skin care,category_search
-skincare products,category_search
-sports and fitness,category_search
-fitness equipment,category_search
-mens shoes,category_search
-men's shoes,category_search
-shoes for men,category_search
-womens shoes,category_search
-women's shoes,category_search
-shoes for women,category_search
-mens clothing,category_search
-men's clothes,category_search
-clothes for men,category_search
-womens clothing,category_search
-women's clothes,category_search
-clothes for women,category_search
-womens watches,category_search
-women's watches,category_search
-ladies watches,category_search
-kitchen,category_search
-kitchen and dining,category_search
-kitchen gadgets,category_search
-toys,category_search
-toys and games,category_search
-toys for kids,category_search
+backpacks,product_search
+handbags,attribute_search
+womens handbags,attribute_search
+travel luggage,product_search
+headphones and earbuds,product_search
+audio,product_search
+phone accessories,product_search
+cell phone accessories,product_search
+laptop accessories,product_search
+computer accessories,product_search
+mens watches,attribute_search
+men's watches,attribute_search
+skin care,product_search
+skincare products,product_search
+sports and fitness,product_search
+fitness equipment,product_search
+mens shoes,attribute_search
+men's shoes,attribute_search
+shoes for men,attribute_search
+womens shoes,attribute_search
+women's shoes,attribute_search
+shoes for women,attribute_search
+mens clothing,attribute_search
+men's clothes,attribute_search
+clothes for men,attribute_search
+womens clothing,attribute_search
+women's clothes,attribute_search
+clothes for women,attribute_search
+womens watches,attribute_search
+women's watches,attribute_search
+ladies watches,attribute_search
+kitchen,product_search
+kitchen and dining,product_search
+kitchen gadgets,product_search
+toys,product_search
+toys and games,product_search
+toys for kids,product_search
 mens watch,attribute_search
 men's watch,attribute_search
 watch for men,attribute_search
@@ -1826,7 +1826,6 @@ timepiece,product_search
 rucksack,product_search
 knapsack,product_search
 bookbag,product_search
-cans,product_search
 wellies,product_search
 gumboots,product_search
 in ear headphones,product_search
@@ -1838,7 +1837,6 @@ phone cover,product_search
 mobile cover,product_search
 cellphone case,product_search
 trainers,product_search
-kicks,product_search
 gym shoes,product_search
 pocketbook,product_search
 screen guard,product_search
@@ -1918,19 +1916,45 @@ rtx 4090,product_search
 track my order,non_product_service_query
 where is my order,non_product_service_query
 order status,non_product_service_query
+track package,non_product_service_query
+where is my package,non_product_service_query
+my order has not arrived,non_product_service_query
+cancel my order,non_product_service_query
+cancel order,non_product_service_query
+order cancellation,non_product_service_query
 return policy,non_product_service_query
 how to return an item,non_product_service_query
+start a return,non_product_service_query
+return window,non_product_service_query
+return a damaged item,non_product_service_query
+wrong item received return,non_product_service_query
 refund status,non_product_service_query
-cancel my order,non_product_service_query
+refund not received,non_product_service_query
+how long does a refund take,non_product_service_query
 customer service,non_product_service_query
 contact customer service,non_product_service_query
+customer support phone number,non_product_service_query
+contact us,non_product_service_query
+talk to customer support,non_product_service_query
 shipping cost,non_product_service_query
 free shipping,non_product_service_query
+how long does shipping take,non_product_service_query
+delivery time,non_product_service_query
 change delivery address,non_product_service_query
+change shipping address,non_product_service_query
+late delivery,non_product_service_query
 gift card balance,non_product_service_query
 payment failed,non_product_service_query
+payment declined,non_product_service_query
+update payment method,non_product_service_query
+apply promo code,non_product_service_query
+coupon not working,non_product_service_query
 exchange an item,non_product_service_query
+exchange for a different size,non_product_service_query
 my account,non_product_service_query
+reset password,non_product_service_query
+login problem,non_product_service_query
+warranty claim,non_product_service_query
 luxury waatch,product_search
 boe conduction headphones,product_search
 sennheiseer headphones under 200,price_filter
@@ -1945,13 +1969,13 @@ laptop backpaack,product_search
 shoulfer bag,product_search
 wommens sandals under 50,price_filter
 jvc heapdhones,product_search
-skinvare products,category_search
+skinvare products,product_search
 womdns boots,attribute_search
 helmet lses than 30 dollars,price_filter
 slkppers for men,attribute_search
 biccyle,product_search
-laptop accessoories,category_search
-fitness eauipment,category_search
+laptop accessoories,product_search
+fitness eauipment,product_search
 backkpack,product_search
 laptop docking statiln,product_search
 blakc headset,attribute_search
@@ -2007,12 +2031,12 @@ stockigs,product_search
 popsocketts phone grip,product_search
 sofks under 20 dollars,price_filter
 leather wach,product_search
-kitcchen,category_search
+kitcchen,product_search
 privacy sceeen protector,product_search
 clear phone gfip,attribute_search
 black corssbody,attribute_search
 mens waatch,attribute_search
-skincare producst,category_search
+skincare producst,product_search
 wite pocket watch,attribute_search
 wpmens shoulder bag,attribute_search
 watcch for women,attribute_search
@@ -2036,7 +2060,7 @@ ladies scoks,attribute_search
 sandls under 40,price_filter
 nebkband headphones,product_search
 uniqieme screen protector under 15,price_filter
-men's watchse,category_search
+men's watchse,attribute_search
 wagch,product_search
 mens wath,attribute_search
 disney backapck,product_search
@@ -2048,7 +2072,7 @@ mesn watch under 50,price_filter
 increasing elevator sheos,product_search
 zip around walet,product_search
 initial toet bag,product_search
-fitnes equipment,category_search
+fitnes equipment,product_search
 womens boos,attribute_search
 ttoe,product_search
 jaacket for men,attribute_search
@@ -2061,13 +2085,13 @@ pants for wimen,attribute_search
 bpack earbuds,attribute_search
 westminster spinnner,product_search
 men's body wssh,attribute_search
-toys and gzmes,category_search
+toys and gzmes,product_search
 mens watbh,attribute_search
 philipps headphones,product_search
 women's shouldrr bag,attribute_search
 woemns purse,attribute_search
 men's wstch,attribute_search
-laptop accessroies,category_search
+laptop accessroies,product_search
 lugggae,product_search
 socks udner 20 dollars,price_filter
 wach,product_search
@@ -2077,10 +2101,10 @@ leeather handbag,product_search
 brown wqtch,attribute_search
 jeetch,brand_search
 garmment bag,product_search
-handbaags,category_search
+handbaags,attribute_search
 vset,product_search
 olay seerum,product_search
-headphones and erabuds,category_search
+headphones and erabuds,product_search
 men's wtch,attribute_search
 goggkes,product_search
 berntwood ii carry-on,product_search
@@ -2104,14 +2128,14 @@ clear crossboyd bag for women,attribute_search
 loungefly bckpack,product_search
 quatrz watch,product_search
 backapck under $40,price_filter
-skincrae products,category_search
+skincrae products,product_search
 heelled sandals,product_search
 incerasing elevator shoes,product_search
 designer lugggage,product_search
 pnilips headphones,product_search
 dial wattch,product_search
 black earbudds,attribute_search
-futness equipment,category_search
+futness equipment,product_search
 backpack unxer $40,price_filter
 msiso,brand_search
 blue tte,attribute_search
@@ -2145,7 +2169,7 @@ hempz moizturizer,product_search
 tnk top,product_search
 wrist watbh,product_search
 wired earphonds,product_search
-fitness equipmejt,category_search
+fitness equipmejt,product_search
 woemns backpack,attribute_search
 saneals,product_search
 watch for wmen,attribute_search
@@ -2179,7 +2203,7 @@ black earuds,attribute_search
 watch for wmoen,attribute_search
 quartz wathc,product_search
 earpbones,product_search
-kitchen and diniing,category_search
+kitchen and diniing,product_search
 disney bacpkack,product_search
 womens tank top udner 25,price_filter
 hesdset,product_search
@@ -2188,7 +2212,7 @@ lone prak,brand_search
 black eabruds,attribute_search
 gloevs,product_search
 pzcifica,brand_search
-laptop acceessories,category_search
+laptop acceessories,product_search
 wathc,product_search
 bonne conduction headphones,product_search
 burt's bees lip bapm,product_search
@@ -2198,7 +2222,7 @@ toddler backlack,product_search
 wprk boots,product_search
 goggels,product_search
 ladies laptpp backpack,attribute_search
-lapyop accessories,category_search
+lapyop accessories,product_search
 black wach for men,attribute_search
 mens sneakes,attribute_search
 shos,product_search
@@ -2226,7 +2250,7 @@ stdel watch strap,product_search
 under arkour t-shirt,product_search
 wetminster spinner,product_search
 snadals,product_search
-sportts and fitness,category_search
+sportts and fitness,product_search
 mens wattch under 50,price_filter
 wired haedphones,product_search
 chpstick,brand_search
@@ -2254,7 +2278,7 @@ womns sling bag under 20,price_filter
 backpack unedr $40,price_filter
 women's wagch,attribute_search
 ltoion,product_search
-fitness equipmeent,category_search
+fitness equipmeent,product_search
 woens watch,attribute_search
 blue purse for wlmen,attribute_search
 soundcore eaebuds,product_search
@@ -2264,7 +2288,7 @@ grey boots for woemn,attribute_search
 puse for women,attribute_search
 watch udner 40,price_filter
 zip aroudn wallet,product_search
-laptip accessories,category_search
+laptip accessories,product_search
 sofks,product_search
 shoees,product_search
 sohes,product_search
@@ -2309,7 +2333,7 @@ jetevh,brand_search
 womens wach,attribute_search
 water botgle under 10 dollars,price_filter
 eye crdam,product_search
-lapop accessories,category_search
+lapop accessories,product_search
 watfh for women,attribute_search
 ladies crossboddy bag,attribute_search
 socks undr 20 dollars,price_filter
@@ -2340,7 +2364,7 @@ jetehc,brand_search
 muelller,brand_search
 womens pufse,attribute_search
 philips hedphones,product_search
-mes clothing,category_search
+mes clothing,attribute_search
 sanadls,product_search
 tlte bag,product_search
 bakking pan,product_search
@@ -2352,7 +2376,7 @@ tote unfer $40,price_filter
 koss headphonws,product_search
 clear sheos,attribute_search
 method saop,product_search
-laptpp accessories,category_search
+laptpp accessories,product_search
 soundcore earubds,product_search
 syoes,product_search
 ladids shoulder bag,attribute_search
@@ -2377,7 +2401,7 @@ mesn watch,attribute_search
 mens hooddie under 40,price_filter
 ladies drress,attribute_search
 sneakres,product_search
-skinczre products,category_search
+skinczre products,product_search
 brace under 15 dpllars,price_filter
 wbite socks,attribute_search
 wured earphones,product_search
@@ -2397,7 +2421,7 @@ soundcore earrbuds,product_search
 scoks under 20 dollars,price_filter
 mens wtach under 50,price_filter
 green lyggage set,attribute_search
-laprop accessories,category_search
+laprop accessories,product_search
 under armoru,brand_search
 sneakrrs,product_search
 luggaage,product_search
@@ -2407,8 +2431,8 @@ dockng station,product_search
 carabelle,brand_search
 cotnainer below 15,price_filter
 wireless bluetooth earbufs,product_search
-laptop accessorirs,category_search
-mesn clothing,category_search
+laptop accessorirs,product_search
+mesn clothing,attribute_search
 disnwy backpack,product_search
 t-shirt lrss than 20 dollars,price_filter
 watcch for men,attribute_search
@@ -2435,13 +2459,13 @@ watvh for men,attribute_search
 steroe headset,product_search
 kage spade handbag,product_search
 womens wqtch,attribute_search
-travel luggabe,category_search
+travel luggabe,product_search
 socks under 20 dolllars,price_filter
 sgirt,product_search
 wrist waatch,product_search
 shoulder bag uneer 25,price_filter
 bsking pan,product_search
-mens watcehs,category_search
+mens watcehs,attribute_search
 blqck earbuds,attribute_search
 woden puzzle,product_search
 sweatre,product_search
@@ -2450,7 +2474,7 @@ new'c screen prptector,product_search
 shoes for womwn,attribute_search
 jetwch,brand_search
 mechanical wqtch,product_search
-skincare ptoducts,category_search
+skincare ptoducts,product_search
 womens puurse under 25,price_filter
 men's warch,attribute_search
 ankle bopts,product_search
@@ -2459,7 +2483,7 @@ socks undwr 20 dollars,price_filter
 sling bag beloow 20,price_filter
 philops headphones,product_search
 geren backpack,attribute_search
-trvael luggage,category_search
+trvael luggage,product_search
 scoks,product_search
 jabra earubds,product_search
 joggers under 40 dollras,price_filter
@@ -2493,21 +2517,21 @@ shapewear undeer 30,price_filter
 womens syoes under 75,price_filter
 socks under 20 dollaars,price_filter
 womens crosssbody bag under 30,price_filter
-women's clotthes,category_search
+women's clotthes,attribute_search
 quartz wath,product_search
 sunwcreen,product_search
 blakc knife,attribute_search
 mosso,brand_search
 mnes watch under 50,price_filter
-syoes for men,category_search
+syoes for men,attribute_search
 toy less thaan 15 dollars,price_filter
 bdysuit,product_search
 qurtz watch,product_search
 women's watvh,attribute_search
-travel luggafe,category_search
+travel luggafe,product_search
 work bopts,product_search
 qiartz pocket watch,product_search
-womens watces,category_search
+womens watces,attribute_search
 quzrtz watch,product_search
 backpaack,product_search
 suppershieldz screen protector,product_search
@@ -2531,7 +2555,7 @@ leego,brand_search
 toy less than 15 dlolars,price_filter
 mens watch uder 50,price_filter
 blaack earbuds,attribute_search
-shhoes for men,category_search
+shhoes for men,attribute_search
 slnig bag,product_search
 preschool bacipack,product_search
 wmens watch,attribute_search
@@ -2545,7 +2569,7 @@ bown watch,attribute_search
 brown hwels,attribute_search
 quattz watch,product_search
 shoes undder $75,price_filter
-laptlp accessories,category_search
+laptlp accessories,product_search
 camera lens protector leess than 10 dollars,price_filter
 screen protetcor,product_search
 disey toy,product_search
@@ -2574,7 +2598,7 @@ party derss,product_search
 women's caardigan,attribute_search
 laadies pants,attribute_search
 black shose for men,attribute_search
-luggae,category_search
+luggae,product_search
 jvc eabruds,product_search
 shitr,product_search
 erbuds,product_search
@@ -2588,11 +2612,11 @@ bloouse for women,attribute_search
 socks under 20 dolalrs,price_filter
 watch srap,product_search
 runninng shoes,product_search
-womens hanndbags,category_search
+womens hanndbags,attribute_search
 bulk heaephones,product_search
 woork boots,product_search
 sldep headphones,product_search
-auudio,category_search
+auudio,product_search
 wrist watfh,product_search
 womens crossboody,attribute_search
 mens waych,attribute_search
@@ -2601,10 +2625,10 @@ mens wach under 50,price_filter
 slipppers,product_search
 blacck charger,attribute_search
 sundcore earbuds,product_search
-tys,category_search
+tys,product_search
 quartz wtch,product_search
 wagch under 50,price_filter
-travle luggage,category_search
+travle luggage,product_search
 wireless earhuds,product_search
 socks unedr 15,price_filter
 wattch for men,attribute_search
@@ -2616,7 +2640,7 @@ blavk watch strap,attribute_search
 leto,brand_search
 disney pkush,product_search
 analoog watch,product_search
-clpthes for men,category_search
+clpthes for men,attribute_search
 loungeefly backpack,product_search
 black crosssbody,attribute_search
 wztch for women,attribute_search
@@ -2631,17 +2655,17 @@ miasha,brand_search
 soundfore earbuds,product_search
 ldarning toy,product_search
 stainless steel wach,product_search
-clthes for men,category_search
+clthes for men,attribute_search
 earbuds uder 25,price_filter
 popsockets phne grip,product_search
 mens running snoes,attribute_search
 sokcs under 20 dollars,price_filter
 ladues wallet,attribute_search
 black crossbbody,attribute_search
-lapptop accessories,category_search
+lapptop accessories,product_search
 colling pad,product_search
 broqn watch,attribute_search
-skicnare products,category_search
+skicnare products,product_search
 mens pocket wathc under 20,price_filter
 leather shhoes,product_search
 hihg waisted leggings,product_search
@@ -2653,7 +2677,7 @@ boots for womn,attribute_search
 brown wstch,attribute_search
 loafesr under $75,price_filter
 women's sprots bra,attribute_search
-womenns handbags,category_search
+womenns handbags,attribute_search
 mwns watch under 50,price_filter
 snesory toy,product_search
 blakc backpack,attribute_search
@@ -2664,7 +2688,7 @@ womns watch,attribute_search
 can opdner,product_search
 stainer,product_search
 silver warch strap,attribute_search
-fiitness equipment,category_search
+fiitness equipment,product_search
 popsockets pyone grip,product_search
 pagani desibn,brand_search
 sandals unddr 40,price_filter
@@ -2697,7 +2721,7 @@ bdoy wash,product_search
 tite,product_search
 luggage uner $150,price_filter
 socks udner 15,price_filter
-auido,category_search
+auido,product_search
 eatbuds,product_search
 sihrt below 30,price_filter
 clear backoack,attribute_search
@@ -2740,7 +2764,7 @@ soks,product_search
 shirt bleow 30,price_filter
 quargz watch,product_search
 two tlne watch,product_search
-men's waches,category_search
+men's waches,attribute_search
 chrger under 15 dollars,price_filter
 ladirs nightgown,attribute_search
 heaphones under 20,price_filter
@@ -2769,7 +2793,7 @@ women's handbzg,attribute_search
 garmet bag,product_search
 moccasin undeer 50 dollars,price_filter
 avanrtee,brand_search
-skincaer products,category_search
+skincaer products,product_search
 pwnny loafers,product_search
 backpack unfer $40,price_filter
 bidy wash,product_search
@@ -2777,7 +2801,7 @@ spigen wath,product_search
 wirrless earbuds,product_search
 black eaprhones,attribute_search
 lufgage set,product_search
-headhpones and earbuds,category_search
+headhpones and earbuds,product_search
 headphonees,product_search
 womes watch under 50,price_filter
 white sneakres,attribute_search
@@ -2791,7 +2815,7 @@ laides crossbody,attribute_search
 fave wash,product_search
 wlmens crossbody bag under 30,price_filter
 mens wathc,attribute_search
-travel luggae,category_search
+travel luggae,product_search
 mens jacket undre 50,price_filter
 fabe wash,product_search
 johgers,product_search
@@ -2808,7 +2832,7 @@ willton,brand_search
 spigne,brand_search
 blafk watch for men,attribute_search
 sacthel for women,attribute_search
-toys and gmes,category_search
+toys and gmes,product_search
 seennheiser headphones,product_search
 lapgop charger,product_search
 pholips headphones,product_search
@@ -2869,13 +2893,13 @@ philips hwadphones,product_search
 bowl unfer 15 dollars,price_filter
 fashion snneakers,product_search
 jetceh,brand_search
-laptpo accessories,category_search
+laptpo accessories,product_search
 women's watcch,attribute_search
 quartz waatch,product_search
 zip arounnd wallet,product_search
 hiking sboes,product_search
 laerning toy,product_search
-laptop accesories,category_search
+laptop accesories,product_search
 burgudy luggage set,attribute_search
 pcikleball paddle,product_search
 brejtwood ii,brand_search
@@ -2892,7 +2916,7 @@ earbids,product_search
 brrace,product_search
 bone conduction headphnoes,product_search
 blendrr under 40 dollars,price_filter
-cell pone accessories,category_search
+cell pone accessories,product_search
 mens wagch,attribute_search
 sneaakers,product_search
 rinng light,product_search
@@ -2912,7 +2936,7 @@ women's shspewear,attribute_search
 skulllcandy earbuds,product_search
 stockngs,product_search
 black wqtch,attribute_search
-computer accessorkes,category_search
+computer accessorkes,product_search
 shpes,product_search
 wood wqtch,product_search
 speaer,product_search
@@ -2928,7 +2952,7 @@ pik backpack,attribute_search
 black luhgage,attribute_search
 scooer under $40,price_filter
 quited tote bag,product_search
-handbahs,category_search
+handbahs,attribute_search
 whiet charger,attribute_search
 blck watch for men,attribute_search
 sutcase,product_search
@@ -2937,16 +2961,16 @@ whte t-shirt,attribute_search
 body lotoon,product_search
 jetecch,brand_search
 black earbuuds,attribute_search
-bakcpacks,category_search
+bakcpacks,product_search
 women's runnnig shoes,attribute_search
-laotop accessories,category_search
+laotop accessories,product_search
 mens watch undrr 50,price_filter
 linsul,brand_search
 cuisiinart pan,product_search
 cup bekow 15,price_filter
 womens sadnals under 50,price_filter
 wommens jacket,attribute_search
-sjin care,category_search
+sjin care,product_search
 soundcore earuds,product_search
 gold wtch,attribute_search
 caot,product_search
@@ -2961,8 +2985,8 @@ watcch,product_search
 uniquee,brand_search
 undrwear,product_search
 meens watch under 50,price_filter
-cloghes for men,category_search
-men's watcnes,category_search
+cloghes for men,attribute_search
+men's watcnes,attribute_search
 supefshieldz screen protector,product_search
 hezdphones,product_search
 mens running shoes uder 75,price_filter
@@ -2975,13 +2999,13 @@ philips headphonse,product_search
 warch for men,attribute_search
 dapack,product_search
 shooes,product_search
-cepl phone accessories,category_search
+cepl phone accessories,product_search
 unniqueme,brand_search
 scurb,product_search
 black earbbuds,attribute_search
 sandaks,product_search
 socks under 20 dollarrs,price_filter
-auio,category_search
+auio,product_search
 carger,product_search
 wooden wtach,product_search
 supershieldz scrreen protector,product_search
@@ -2990,12 +3014,12 @@ women's ssndals,attribute_search
 wztch under 50,price_filter
 uniqieme,brand_search
 screen protector less than 10 dolllars,price_filter
-travel lugbage,category_search
+travel lugbage,product_search
 sipgen watch,product_search
 lome peak,brand_search
 pink watch for womn,attribute_search
 rakcet,product_search
-fitness eqipment,category_search
+fitness eqipment,product_search
 watch uder 50,price_filter
 under armoour,brand_search
 soigen screen protector,product_search
@@ -3004,10 +3028,10 @@ rerfigerator under 10 dollars,price_filter
 socks under 20 dolpars,price_filter
 jeteh,brand_search
 boack watch,attribute_search
-sincare products,category_search
+sincare products,product_search
 wired earbds,product_search
-travel luggave,category_search
-men's watchees,category_search
+travel luggave,product_search
+men's watchees,attribute_search
 niivea cream,product_search
 lnisoul,brand_search
 lzdies socks,attribute_search
@@ -3016,7 +3040,7 @@ black wach,attribute_search
 watch for womne,attribute_search
 disney crossboyd bag,product_search
 ran shoes,product_search
-clorhes for men,category_search
+clorhes for men,attribute_search
 work boogs,product_search
 jcket,product_search
 backpck,product_search
@@ -3036,7 +3060,7 @@ wrist wach,product_search
 blsck shoes for men,attribute_search
 analig watch,product_search
 socks uner 20 dollars,price_filter
-mens clothign,category_search
+mens clothign,attribute_search
 black wathc for men,attribute_search
 kate spdae,brand_search
 blqck can opener,attribute_search
@@ -3045,7 +3069,7 @@ wach for men,attribute_search
 women's caridgan,attribute_search
 supershieldz screen proteector under 10,price_filter
 black wach strap for women,attribute_search
-laptop acessories,category_search
+laptop acessories,product_search
 crossbody bag bellow 30,price_filter
 quilted ttoe bag,product_search
 sandals undder 40,price_filter
@@ -3055,24 +3079,24 @@ purple headdphones,attribute_search
 scks under 20 dollars,price_filter
 trouswrs,product_search
 black purse for womeen,attribute_search
-skinncare products,category_search
+skinncare products,product_search
 hempz moidturizer,product_search
 boat shies,product_search
-clothes for womeen,category_search
+clothes for womeen,attribute_search
 ladies pirse,attribute_search
 womens crossbbody bag under 30,price_filter
 women's sqndals,attribute_search
-kktchen,category_search
+kktchen,product_search
 women's wath,attribute_search
-laltop accessories,category_search
+laltop accessories,product_search
 mdns watch under 50,price_filter
 crew scoks,product_search
-skin caer,category_search
+skin caer,product_search
 camera lens protcetor,product_search
 sgoes,product_search
 men's sweaer,attribute_search
-clothes for wmen,category_search
-shes for men,category_search
+clothes for wmen,attribute_search
+shes for men,attribute_search
 boxer biefs under 30 dollars,price_filter
 joggesr,product_search
 philisp headphones,product_search
@@ -3080,13 +3104,13 @@ pruse for women,attribute_search
 black ezrbuds,attribute_search
 soundcoee earbuds,product_search
 mens vwst,attribute_search
-headphones and earbuss,category_search
+headphones and earbuss,product_search
 socks unedr 20 dollars,price_filter
 iory toy,attribute_search
 ciisinart pan,product_search
 black wallet for womdn,attribute_search
 women's soprts bra,attribute_search
-sikn care,category_search
+sikn care,product_search
 cuiinart pan,product_search
 zip aronud wallet,product_search
 uiqueme,brand_search
@@ -3114,7 +3138,7 @@ sandqls,product_search
 spiegn screen protector,product_search
 running shoes bleow 100,price_filter
 cossbody bag,product_search
-women's colthes,category_search
+women's colthes,attribute_search
 sppigen screen protector,product_search
 womens crossboyd bag,attribute_search
 screen protector less than 10 dlolars,price_filter
@@ -3132,7 +3156,7 @@ black watcch for men,attribute_search
 daypaack,product_search
 janra headphones,product_search
 purlle backpack,attribute_search
-shors for men,category_search
+shors for men,attribute_search
 crew slcks,product_search
 men's sandls,attribute_search
 pik headphones,attribute_search
@@ -3140,7 +3164,7 @@ phiips,brand_search
 daypqck,product_search
 women's sandqls,attribute_search
 men's wath,attribute_search
-kitcehn,category_search
+kitcehn,product_search
 wattch strap,product_search
 clear screwn protector,attribute_search
 men's wathc,attribute_search
@@ -3155,7 +3179,7 @@ mens boots undder 100,price_filter
 clear earbudds,attribute_search
 sneakrs,product_search
 grreen shoes,attribute_search
-laptop accezsories,category_search
+laptop accezsories,product_search
 ladies drwss,attribute_search
 vrst,product_search
 fidet toy,product_search
@@ -3174,7 +3198,7 @@ silver wathc,attribute_search
 backpacck below 30,price_filter
 jsaix,brand_search
 earphones bepow 25,price_filter
-fitnss equipment,category_search
+fitnss equipment,product_search
 quarrtz watch,product_search
 stockinggs,product_search
 wrist waych,product_search
@@ -3202,7 +3226,7 @@ womns wallet under 25,price_filter
 nuvea body wash,product_search
 soundcore earbbuds,product_search
 pocket wattch,product_search
-men's wztches,category_search
+men's wztches,attribute_search
 timer uneer $10,price_filter
 blkin earbuds,product_search
 rain jackwt,product_search
@@ -3238,7 +3262,7 @@ leatehr backpack,product_search
 garmnet bag,product_search
 increasing elevaator shoes,product_search
 toy less than 15 dolkars,price_filter
-fitnrss equipment,category_search
+fitnrss equipment,product_search
 eye ceeam,product_search
 heaxphones,product_search
 women's stocikngs,attribute_search
@@ -3264,7 +3288,7 @@ women's hajdbag,attribute_search
 laptop slewve,product_search
 headphines,product_search
 womens booots,attribute_search
-fitness equipmnet,category_search
+fitness equipmnet,product_search
 bdlkin earbuds,product_search
 runnnig shoes,product_search
 headphonws,product_search
@@ -3282,14 +3306,14 @@ wach for women,attribute_search
 muleler,brand_search
 noise cancelling headphonws,product_search
 bjilding set,product_search
-men's watces,category_search
+men's watces,attribute_search
 belkin screen potector,product_search
 wtach for women,attribute_search
-laptop accessoriees,category_search
+laptop accessoriees,product_search
 women's sadals,attribute_search
 womens looafers under 75,price_filter
 stainless stewl watch,product_search
-aydio,category_search
+aydio,product_search
 sneamers,product_search
 mens watch umder 50,price_filter
 rubbber watch strap,product_search
@@ -3303,7 +3327,7 @@ aneeno moisturizer,product_search
 evenng handbag,product_search
 cgarger under 15 dollars,price_filter
 service shes,product_search
-toyys and games,category_search
+toyys and games,product_search
 womnes watch,attribute_search
 jteech screen protector under 10,price_filter
 brwn watch,attribute_search
@@ -3319,8 +3343,8 @@ backpak under $40,price_filter
 blue watcch for men,attribute_search
 pickoeball paddle under 50,price_filter
 tavel daypack,product_search
-cell phone afcessories,category_search
-fitness equipmet,category_search
+cell phone afcessories,product_search
+fitness equipmet,product_search
 panst,product_search
 lerning toy,product_search
 loungeffly backpack,product_search
@@ -3338,11 +3362,11 @@ magnavox earrbuds,product_search
 fashion sneqkers,product_search
 whhite watch for women,attribute_search
 diney,brand_search
-toys for kis,category_search
+toys for kis,product_search
 gpld watch for women,attribute_search
 earphines,product_search
 tite bag,product_search
-lapgop accessories,category_search
+lapgop accessories,product_search
 lugage,product_search
 silver waych for men,attribute_search
 lovevook laltop backpack under 30,price_filter
@@ -3352,13 +3376,13 @@ tore bag,product_search
 eabuds under 20,price_filter
 mens watch unfer 50,price_filter
 womens watch undder 50,price_filter
-womens hadbags,category_search
-laptop accessoriies,category_search
+womens hadbags,attribute_search
+laptop accessoriies,product_search
 body lottion,product_search
 women's running sheos,attribute_search
 fashion sneakres,product_search
 sandals undre 40,price_filter
-lugagge,category_search
+lugagge,product_search
 mehtod soap,product_search
 soccks under 20 dollars,price_filter
 blck watch strap for men,attribute_search
@@ -3370,10 +3394,10 @@ black boots for womne,attribute_search
 womens soes under 75,price_filter
 wireless cyarger,product_search
 lreobo,brand_search
-travel lggage,category_search
+travel lggage,product_search
 nuke,brand_search
 sneeakers,product_search
-women's clotges,category_search
+women's clotges,attribute_search
 borwn watch,attribute_search
 mwthod soap,product_search
 stociings,product_search
@@ -3387,19 +3411,19 @@ disjey wallet,product_search
 gaarment bag,product_search
 pannasonic oven,product_search
 lugggage,product_search
-women's shoees,category_search
+women's shoees,attribute_search
 blck shoes for men,attribute_search
 bluetooht headset,product_search
 jeech,brand_search
 belkiin,brand_search
 lobevook,brand_search
 alba boranica scrub,product_search
-men's wtaches,category_search
+men's wtaches,attribute_search
 black watvh for men,attribute_search
 headphpnes,product_search
 bodysuuit,product_search
 mens watch unnder 50,price_filter
-backpackks,category_search
+backpackks,product_search
 disnry purse,product_search
 timrr,product_search
 boack earbuds,attribute_search
@@ -3444,16 +3468,16 @@ toy less tyan 15 dollars,price_filter
 linnsoul,brand_search
 wipton pan,product_search
 mosisso,brand_search
-skicare products,category_search
+skicare products,product_search
 tnak top for women,attribute_search
 panasnic headphones,product_search
 mueller slicre,product_search
-laptop acecssories,category_search
+laptop acecssories,product_search
 burt's bers,brand_search
 sweztshirt,product_search
 mrns watch,attribute_search
 mens sweatpantts,attribute_search
-men's wtches,category_search
+men's wtches,attribute_search
 rolling backpcak,product_search
 muueller,brand_search
 cuisinrat pan,product_search
@@ -3478,19 +3502,19 @@ soudncore earbuds,product_search
 amazoon basics,brand_search
 ladies shos,attribute_search
 soccr socks,product_search
-woomens watches,category_search
+woomens watches,attribute_search
 sandas,product_search
 bakign pan,product_search
 earbuds udner 25,price_filter
 screen protector less than 10 dolpars,price_filter
 camera lens protector lrss than 10 dollars,price_filter
 wagch for men,attribute_search
-clothse for men,category_search
+clothse for men,attribute_search
 boluse,product_search
 ladies watfh,attribute_search
 soundcoer,brand_search
 meethod soap,product_search
-men's waatches,category_search
+men's waatches,attribute_search
 black wtach,attribute_search
 wlton pan,product_search
 patns,product_search
@@ -3508,7 +3532,7 @@ rain boits,product_search
 men's wztch,attribute_search
 socls under 20 dollars,price_filter
 acutime watch,product_search
-handbgas,category_search
+handbgas,attribute_search
 womens sanadls,attribute_search
 picklebaol paddle under $40,price_filter
 curt shoes,product_search
@@ -3517,7 +3541,7 @@ spigen screeen protector,product_search
 blue backapck,attribute_search
 headswt,product_search
 boxer under 30 dollqrs,price_filter
-women's sheos,category_search
+women's sheos,attribute_search
 soyndcore earbuds,product_search
 soundcore earmuds,product_search
 bacpack under $40,price_filter
@@ -3560,21 +3584,21 @@ men's spippers,attribute_search
 pats,product_search
 roose gold watch,attribute_search
 pnk luggage set,attribute_search
-latpop accessories,category_search
+latpop accessories,product_search
 artitude soap,product_search
 burt's bes,brand_search
 sanddals,product_search
 women's sanals,attribute_search
 philils headphones,product_search
-laptop accessorues,category_search
+laptop accessorues,product_search
 face wahs under 10 dollars,price_filter
 men's loaefrs,attribute_search
 gold wath,attribute_search
-ftiness equipment,category_search
+ftiness equipment,product_search
 watch ujder 40,price_filter
 jackte,product_search
 lonevook laptop backpack,product_search
-sboes for men,category_search
+sboes for men,attribute_search
 lne peak,brand_search
 ladies sweatshhirt,attribute_search
 luggge set,product_search
@@ -3591,18 +3615,18 @@ socks under 20 dlolars,price_filter
 ladies cfossbody bag,attribute_search
 men's watvh,attribute_search
 cnvas backpack,product_search
-headphones and earhuds,category_search
+headphones and earhuds,product_search
 sweatshirt under 40 doplars,price_filter
 blakc watch,attribute_search
 womens wlalet,attribute_search
-audo,category_search
+audo,product_search
 philips heapdhones,product_search
-cltohes for men,category_search
+cltohes for men,attribute_search
 noise cancelling headpyones,product_search
 bpack watch,attribute_search
 skirt for wommen,attribute_search
 spigen sreen protector,product_search
-phone accrssories,category_search
+phone accrssories,product_search
 unnder armour t-shirt,product_search
 linsoyl,brand_search
 women's putse,attribute_search
@@ -3610,7 +3634,7 @@ new'c screen proetctor,product_search
 shods,product_search
 quartz watcch,product_search
 souncdore earbuds,product_search
-cel phone accessories,category_search
+cel phone accessories,product_search
 new'c screen progector,product_search
 wrost watch,product_search
 mens running shoes undrr 75,price_filter
@@ -3622,22 +3646,22 @@ saop,product_search
 method sopa,product_search
 red heapdhones,attribute_search
 shoulder toye,product_search
-cll phone accessories,category_search
+cll phone accessories,product_search
 knee hgih boots,product_search
 meens t-shirt under 25,price_filter
 slippres,product_search
 wathc under 40,price_filter
-lptop accessories,category_search
+lptop accessories,product_search
 ladiws pants,attribute_search
 mesn pocket watch under 20,price_filter
 silevr watch,attribute_search
 jaabra earbuds,product_search
 wesge,product_search
-hadphones and earbuds,category_search
+hadphones and earbuds,product_search
 ankle bootts,product_search
 supershieldz screen protwctor,product_search
 womens bacmpack,attribute_search
-lapttop accessories,category_search
+lapttop accessories,product_search
 headphones undder 20,price_filter
 earbusd under 20,price_filter
 digital wach,product_search
@@ -3682,9 +3706,9 @@ euecrin,brand_search
 daypck under $20,price_filter
 ladies waolet,attribute_search
 disny crossbody bag,product_search
-womes watches,category_search
+womes watches,attribute_search
 wireless chager,product_search
-men's watcehs,category_search
+men's watcehs,attribute_search
 geeen backpack,attribute_search
 combat booots,product_search
 lego building kit udner 40,price_filter
@@ -3702,7 +3726,7 @@ quarrz watch,product_search
 phillips headphones,product_search
 ldies laptop backpack,attribute_search
 supershieldz screen proteector,product_search
-cell phome accessories,category_search
+cell phome accessories,product_search
 blakc watch for men,attribute_search
 cyarger under 15 dollars,price_filter
 bkack watch,attribute_search
@@ -3726,7 +3750,7 @@ ovrn,product_search
 wirk boots,product_search
 snekaers for men,attribute_search
 blakc earbuds,attribute_search
-skinare products,category_search
+skinare products,product_search
 yoga pats,product_search
 philips headpphones,product_search
 hikign boots,product_search
@@ -3737,10 +3761,10 @@ blak watch,attribute_search
 sneskers,product_search
 crossbody for wlmen,attribute_search
 tonr,product_search
-women's wathes,category_search
+women's wathes,attribute_search
 grment bag,product_search
 phliips headphones,product_search
-fitness equpiment,category_search
+fitness equpiment,product_search
 lone peaak shoes,product_search
 black earbus,attribute_search
 blouse unxer $20,price_filter
@@ -3809,7 +3833,7 @@ wireleess headphones,product_search
 womens running sohes,attribute_search
 muiscal toy,product_search
 sadals,product_search
-cell phnoe accessories,category_search
+cell phnoe accessories,product_search
 coolnig pad,product_search
 sohes under $75,price_filter
 leto building toy set under 15,price_filter
@@ -3858,7 +3882,7 @@ tee under 20 dollqrs,price_filter
 womens watcch under 50,price_filter
 amazon essentiaals sweatpants,product_search
 meens watch,attribute_search
-kitchen and dininng,category_search
+kitchen and dininng,product_search
 mens watch unser 50,price_filter
 socis under 20 dollars,price_filter
 mens wattch,attribute_search
@@ -3892,7 +3916,7 @@ watch srtap,product_search
 soundbore earbuds,product_search
 gery garment bag,attribute_search
 green liggage,attribute_search
-travel luggge,category_search
+travel luggge,product_search
 sfoop under 10 dollars,price_filter
 clear earbids,attribute_search
 watvh,product_search
@@ -3901,7 +3925,7 @@ lvaazza,brand_search
 black watch for woen,attribute_search
 whiye headphones,attribute_search
 mesn joggers under 30,price_filter
-kitchen and dinign,category_search
+kitchen and dinign,product_search
 jetech screne protector,product_search
 crdigan,product_search
 mens running shoes undeer 75,price_filter
@@ -3929,12 +3953,12 @@ loungefly backpzck,product_search
 men's waatch,attribute_search
 black shooes for men,attribute_search
 bluue watch for men,attribute_search
-sheos for men,category_search
+sheos for men,attribute_search
 lefobo,brand_search
 watch strrap,product_search
 pink wach for men,attribute_search
 glld watch,attribute_search
-luggge,category_search
+luggge,product_search
 backpack undder $40,price_filter
 mens sneakers uneer 75,price_filter
 mens boots unedr 100,price_filter
@@ -3946,18 +3970,18 @@ closg,product_search
 sivler watch for men,attribute_search
 garmnt bag,product_search
 soundcore earbuuds,product_search
-men's wathces,category_search
+men's wathces,attribute_search
 brosn watch for men,attribute_search
 greeen watch,attribute_search
 goold watch for men,attribute_search
-ladies wztches,category_search
+ladies wztches,attribute_search
 wimens tank top under 25,price_filter
 womeens watch,attribute_search
 socks undder 20 dollars,price_filter
 body ltoion,product_search
 sahpewear below 25,price_filter
 spcks under 20 dollars,price_filter
-mens waatches,category_search
+mens waatches,attribute_search
 sikver earbuds,attribute_search
 black headseet,attribute_search
 black phone gip,attribute_search
@@ -3985,7 +4009,7 @@ lzdies sweatshirt,attribute_search
 dayack,product_search
 cobmat boots,product_search
 women's saneals,attribute_search
-womens clothig,category_search
+womens clothig,attribute_search
 wach under 50,price_filter
 mevhanical pocket watch,product_search
 watfh,product_search
@@ -4015,7 +4039,7 @@ socks under 20 dillars,price_filter
 supershieldz scren protector,product_search
 womens tote bag undr 25,price_filter
 attitude bdy wash,product_search
-fitness eqiupment,category_search
+fitness eqiupment,product_search
 tpte bag,product_search
 women's cossbody,attribute_search
 moitsurizer below 20,price_filter
@@ -4025,7 +4049,7 @@ anaalog watch,product_search
 cllear shoes,attribute_search
 motnessori toy,product_search
 womens sandzls,attribute_search
-skincare proucts,category_search
+skincare proucts,product_search
 women's swatshirt,attribute_search
 soundcore earbdus,product_search
 hooodie for men,attribute_search
@@ -4046,7 +4070,7 @@ ankoe boots,product_search
 bone conduction hwadphones,product_search
 tiimer under $10,price_filter
 gimbal lss than 150 dollars,price_filter
-shods for women,category_search
+shods for women,attribute_search
 wihte t-shirt,attribute_search
 sohes for men,attribute_search
 scrreen protector less than 10 dollars,price_filter
@@ -4060,7 +4084,7 @@ backpavk under $40,price_filter
 screen replzcement,product_search
 stuffed anikal,product_search
 black wath strap for men,attribute_search
-fotness equipment,category_search
+fotness equipment,product_search
 womens tore,attribute_search
 loungefly wllet,product_search
 sap,product_search
@@ -4101,7 +4125,7 @@ womens socks unfer 15,price_filter
 uinqueme,brand_search
 dsney luggage,product_search
 spigen watvh,product_search
-tohs,category_search
+tohs,product_search
 jafket for men,attribute_search
 puse,product_search
 knfie,product_search
@@ -4110,7 +4134,7 @@ phone wallte,product_search
 spigen screen prottector,product_search
 docking statino,product_search
 womens walelt,attribute_search
-skin crae,category_search
+skin crae,product_search
 woens watch under 50,price_filter
 black booots,attribute_search
 psrty dress,product_search
@@ -4138,12 +4162,12 @@ womens jacjet,attribute_search
 bije below 15,price_filter
 shirt bepow 30,price_filter
 wirekess earbuds,product_search
-laptop accessorise,category_search
+laptop accessorise,product_search
 soundcore erabuds,product_search
 ceaft kit,product_search
 baot shoes,product_search
 ppuch under 20,price_filter
-laptp accessories,category_search
+laptp accessories,product_search
 mask unddr 20,price_filter
 benayr watch,product_search
 boack crossbody,attribute_search
@@ -4166,9 +4190,9 @@ purrse,product_search
 serim,product_search
 bone conduction headohones,product_search
 methld soap,product_search
-women's shos,category_search
+women's shos,attribute_search
 mens boots uncer 100,price_filter
-sports and fitneds,category_search
+sports and fitneds,product_search
 rose gold wtach,attribute_search
 walllet,product_search
 seeum below 15,price_filter
@@ -4178,7 +4202,7 @@ ttoe bag for women,attribute_search
 black pnts,attribute_search
 slppers,product_search
 montessoti toy,product_search
-laptop accssories,category_search
+laptop accssories,product_search
 lrgo toy,product_search
 blue wath,attribute_search
 lsdies watch,attribute_search
@@ -4189,7 +4213,7 @@ bellin charger,product_search
 watch uncer 50,price_filter
 srrum,product_search
 chhapstick,brand_search
-skincare producgs,category_search
+skincare producgs,product_search
 pruse,product_search
 shoes for womeen,attribute_search
 wmens bra,attribute_search
@@ -4202,7 +4226,7 @@ bike beelow 15,price_filter
 cluutch,product_search
 wmoens shoes under 75,price_filter
 blak watch for men,attribute_search
-cell phhone accessories,category_search
+cell phhone accessories,product_search
 jzcket,product_search
 ugren,brand_search
 mee erbuds,product_search
@@ -4279,7 +4303,7 @@ cooat,product_search
 analogeu watch,product_search
 headset less than 25 dlolars,price_filter
 phipips headphones,product_search
-cell phoone accessories,category_search
+cell phoone accessories,product_search
 wommens jumpsuit,attribute_search
 wrist wtch,product_search
 ankel socks,product_search
@@ -4301,7 +4325,7 @@ jumpsut,product_search
 unbreakcable screen protctor under 20,price_filter
 eaebuds under 25,price_filter
 buildiing block under $30,price_filter
-skincare produtcs,category_search
+skincare produtcs,product_search
 mens underwera,attribute_search
 derss,product_search
 charer,product_search
@@ -4315,7 +4339,7 @@ headset unnder 30,price_filter
 metohd soap,product_search
 qartz watch,product_search
 black eabuds,attribute_search
-womens sohes,category_search
+womens sohes,attribute_search
 bottel,product_search
 ankle boogs,product_search
 camra lens protector,product_search
@@ -4348,11 +4372,11 @@ glod watch,attribute_search
 womwns watch,attribute_search
 boots unedr 75,price_filter
 leto toy,product_search
-laptop accdssories,category_search
+laptop accdssories,product_search
 sypershieldz camera lens,product_search
 bllack loafers,attribute_search
 zo cleansdr,product_search
-phone acbessories,category_search
+phone acbessories,product_search
 jeans bwlow 50,price_filter
 jzcket for men,attribute_search
 womens totte bag under 25,price_filter
@@ -4369,7 +4393,7 @@ trackuit,product_search
 jogges for men,attribute_search
 diney toy,product_search
 bpue privacy screen,attribute_search
-laptop accessoreis,category_search
+laptop accessoreis,product_search
 mens running shooes,attribute_search
 wtach under 50,price_filter
 bkack belt,attribute_search
@@ -4377,7 +4401,7 @@ couft shoes,product_search
 purse under 25 dpllars,price_filter
 spezker,product_search
 two toone watch,product_search
-women's clotehs,category_search
+women's clotehs,attribute_search
 jakcet under 50 dollars,price_filter
 jaket,product_search
 mwns loafers under 75,price_filter
@@ -4387,7 +4411,7 @@ unbreakcaable screen protector,product_search
 eucwrin,brand_search
 runnning shoes under 75 dollars,price_filter
 crossbody for wommen,attribute_search
-handabgs,category_search
+handabgs,attribute_search
 seum,product_search
 unkqueme,brand_search
 fashkon sneakers,product_search
@@ -4397,10 +4421,10 @@ sandaals,product_search
 fashion snaekers,product_search
 action figure les than 25 dollars,price_filter
 scgool backpack,product_search
-tous for kids,category_search
+tous for kids,product_search
 mens undewear under 25,price_filter
 soundcote earbuds,product_search
-fitness equiment,category_search
+fitness equiment,product_search
 tarining shoes,product_search
 blzck headphones,attribute_search
 scooter undwr $40,price_filter
@@ -4409,7 +4433,7 @@ brcae,product_search
 backpack bdlow 30,price_filter
 dill under 25,price_filter
 slign bag under $25,price_filter
-laptop accessoriws,category_search
+laptop accessoriws,product_search
 blue bacpack for women,attribute_search
 crossbody for womn,attribute_search
 womens tank top unedr 25,price_filter
@@ -4450,7 +4474,7 @@ snoes,product_search
 wokr boots,product_search
 ladies shies,attribute_search
 mens jenas under 40,price_filter
-phone accezsories,category_search
+phone accezsories,product_search
 bodyuit under 30 dollars,price_filter
 boaat shoes,product_search
 flleece hoodie,product_search
@@ -4458,7 +4482,7 @@ seeater,product_search
 swimusit,product_search
 ladies stokings,attribute_search
 spigen wqtch,product_search
-fitenss equipment,category_search
+fitenss equipment,product_search
 abla botanica scrub,product_search
 watch for womwn,attribute_search
 walking sheos,product_search
@@ -4468,14 +4492,14 @@ woens shirt under 25,price_filter
 evening handdbag,product_search
 womens watch uder 50,price_filter
 suictase under 100,price_filter
-lugbage,category_search
+lugbage,product_search
 clesr screen protector,attribute_search
 white fpotball,attribute_search
 olay fae wash,product_search
 ckogs under $50,price_filter
 vets,product_search
 hanes socsk,product_search
-fitness equimpent,category_search
+fitness equimpent,product_search
 fcae scrub,product_search
 disnney toy,product_search
 pocekt watch,product_search
@@ -4514,7 +4538,7 @@ bnoe conduction headphones,product_search
 leather wztch strap,product_search
 ladiws shoes,attribute_search
 black wstch for men,attribute_search
-bacckpacks,category_search
+bacckpacks,product_search
 boack laptop backpack,attribute_search
 benyar watch undre 40,price_filter
 hansbag,product_search
@@ -4545,7 +4569,7 @@ wtch under 50,price_filter
 leapfog toy,product_search
 ldies handbag,attribute_search
 hat for womne,attribute_search
-ladies wattches,category_search
+ladies wattches,attribute_search
 womwns loafers,attribute_search
 toye under $40,price_filter
 leatger backpack,product_search
@@ -4564,7 +4588,7 @@ black hedset,attribute_search
 skullcandy earbuds undr 30,price_filter
 daily mooisturizer,product_search
 suutcase,product_search
-shods for men,category_search
+shods for men,attribute_search
 bilding kit less than 40 dollars,price_filter
 cllear garment bag,attribute_search
 hiikng boots,product_search
@@ -4572,7 +4596,7 @@ starbukcs,brand_search
 multifuntion watch,product_search
 sikver watch for women,attribute_search
 muelller slicer,product_search
-sporgs and fitness,category_search
+sporgs and fitness,product_search
 ejcerin,brand_search
 liinsoul,brand_search
 spigen screne protector,product_search
@@ -4587,7 +4611,7 @@ popsockets phoone grip,product_search
 urrbanx,brand_search
 womens watvh strap under 20,price_filter
 white shles,attribute_search
-womeens handbags,category_search
+womeens handbags,attribute_search
 cardigan bepow 30,price_filter
 body lotino,product_search
 heeled sandls,product_search
@@ -4615,8 +4639,8 @@ tte,product_search
 flip flops udner 40,price_filter
 jvc hedaphones,product_search
 casual syoes,product_search
-fintess equipment,category_search
-mrns clothing,category_search
+fintess equipment,product_search
+mrns clothing,attribute_search
 nike slcks,product_search
 ear headpyones,product_search
 docck,product_search
@@ -4628,14 +4652,14 @@ gaement bag,product_search
 heesl for women,attribute_search
 trusers for women,attribute_search
 dinosar,product_search
-laptop accessoris,category_search
+laptop accessoris,product_search
 bkack t-shirt for men,attribute_search
 method soqp,product_search
 womens watcch,attribute_search
 noiwe cancelling headphones,product_search
 disney lugvage,product_search
 zip around wallte,product_search
-mens cloyhing,category_search
+mens cloyhing,attribute_search
 cowboy booys,product_search
 hadbag,product_search
 womens wstch,attribute_search
@@ -4649,8 +4673,8 @@ blavk socks for men,attribute_search
 crossobdy for women,attribute_search
 zo cldanser,product_search
 women's backpakc,attribute_search
-sgoes for men,category_search
-laptop accwssories,category_search
+sgoes for men,attribute_search
+laptop accwssories,product_search
 golf pantts,product_search
 road running sohes,product_search
 wedge bdlow 100,price_filter
@@ -4663,7 +4687,7 @@ ropmer,product_search
 boack knife,attribute_search
 bine conduction headphones,product_search
 green backpaack,attribute_search
-travel lugage,category_search
+travel lugage,product_search
 panasonic headphonse,product_search
 carfigan,product_search
 headphnoes,product_search
@@ -4682,13 +4706,13 @@ uncerwear,product_search
 urabnx,brand_search
 bkack handbag for women,attribute_search
 spap,product_search
-fitness equipmetn,category_search
+fitness equipmetn,product_search
 cheese grayer,product_search
 gokd watch for women,attribute_search
-babkpacks,category_search
+babkpacks,product_search
 trosuers,product_search
 bile,product_search
-laaptop accessories,category_search
+laaptop accessories,product_search
 mukes,product_search
 hardside luggagge,product_search
 backpack unnder $40,price_filter
@@ -4715,7 +4739,7 @@ fpip flops,product_search
 clofs,product_search
 noise camcelling headphones,product_search
 cream undeer 20,price_filter
-skincare produccts,category_search
+skincare produccts,product_search
 huting boots,product_search
 siccer ball,product_search
 compressino socks,product_search
@@ -4747,7 +4771,7 @@ linsouul,brand_search
 lades sweatshirt,attribute_search
 white snneakers,attribute_search
 supershieldz screen prptector,product_search
-computter accessories,category_search
+computter accessories,product_search
 sports wach,product_search
 handbag bwlow 30,price_filter
 wpmens watch,attribute_search
@@ -4764,7 +4788,7 @@ black earrbuds,attribute_search
 analog warch,product_search
 dock udner 75 dollars,price_filter
 eye cram under $20,price_filter
-fitness eqjipment,category_search
+fitness eqjipment,product_search
 wifeless earbuds,product_search
 lounegfly backpack,product_search
 muellwr,brand_search
@@ -4785,7 +4809,7 @@ womens snadals under 50,price_filter
 mens running sheos under 75,price_filter
 mens watch unedr 50,price_filter
 wmens wallet,attribute_search
-men's sheos,category_search
+men's sheos,attribute_search
 saafety shoes,product_search
 pink backpack for womeen,attribute_search
 ladkes pants,attribute_search
@@ -4799,7 +4823,7 @@ rhonestone purse,product_search
 grey soes for men,attribute_search
 meens running shoes under 75,price_filter
 lone peak syoes,product_search
-skincare poducts,category_search
+skincare poducts,product_search
 bra for woomen,attribute_search
 rc car unnder $50,price_filter
 blck watch,attribute_search
@@ -4814,7 +4838,7 @@ souncore earbuds,product_search
 watvh under 40,price_filter
 red backpack for woemn,attribute_search
 bakng pan,product_search
-mesn shoes,category_search
+mesn shoes,attribute_search
 biots under 100 dollars,price_filter
 pants for womwn,attribute_search
 purae,product_search
@@ -4824,7 +4848,7 @@ rian shoes,product_search
 cleat leess than 25 dollars,price_filter
 black crosbody,attribute_search
 camera lens potector less than 10 dollars,price_filter
-kitcheen gadgets,category_search
+kitcheen gadgets,product_search
 watch strpa,product_search
 maks,product_search
 cup brlow 15,price_filter
@@ -4834,11 +4858,11 @@ pyrse,product_search
 bikke,product_search
 seeatshirt,product_search
 wmens dress,attribute_search
-cell phone abcessories,category_search
+cell phone abcessories,product_search
 philips heaadphones,product_search
 gimnal,product_search
 grwy sneakers,attribute_search
-clotehs for men,category_search
+clotehs for men,attribute_search
 womens tte,attribute_search
 pociet watch,product_search
 women's troussers,attribute_search
@@ -4847,12 +4871,12 @@ privacy screeen protector,product_search
 women's wztch,attribute_search
 hadnbag,product_search
 linssoul,brand_search
-tous and games,category_search
+tous and games,product_search
 sigen screen protector,product_search
 melissa & doug puxzle,product_search
 lotoin,product_search
 wired earbus,product_search
-hezdphones and earbuds,category_search
+hezdphones and earbuds,product_search
 ladies shles,attribute_search
 cofffee maker,product_search
 wite shirt for men,attribute_search
@@ -4861,7 +4885,7 @@ headest,product_search
 boack tote,attribute_search
 red hedaphones,attribute_search
 magavox,brand_search
-men's warches,category_search
+men's warches,attribute_search
 mens boots udner 100,price_filter
 avamtree,brand_search
 popsockets phome grip,product_search
@@ -4869,36 +4893,36 @@ trech coat,product_search
 blakc shoulder bag,attribute_search
 mosido,brand_search
 mens scoks under 15,price_filter
-men's watfhes,category_search
+men's watfhes,attribute_search
 multifunction wqtch,product_search
-clothees for men,category_search
+clothees for men,attribute_search
 ring liht,product_search
 womens wtach under 50,price_filter
 disnwy luggage,product_search
 puprle watch,attribute_search
 bpots,product_search
-womens hndbags,category_search
+womens hndbags,attribute_search
 oramge luggage set,attribute_search
 schlich toy,product_search
 women's waatch,attribute_search
 doe cleanser,product_search
 satin dess,product_search
 beelt,product_search
-shooes for men,category_search
-laptop accessoires,category_search
+shooes for men,attribute_search
+laptop accessoires,product_search
 golf bal below 25,price_filter
-women's clpthes,category_search
+women's clpthes,attribute_search
 sandals ujder 40,price_filter
 charger undder 20 dollars,price_filter
 khqki pants,attribute_search
 black wattch,attribute_search
 golf shors,product_search
 womnes watch under 50,price_filter
-wpmens clothing,category_search
+wpmens clothing,attribute_search
 uniqueme pirvacy screen,product_search
 wrrist watch,product_search
 myeller,brand_search
-tooys and games,category_search
+tooys and games,product_search
 dosney backpack,product_search
 naby headphones,attribute_search
 oxo good grpis cup,product_search
@@ -4929,9 +4953,9 @@ sippers,product_search
 womens cluthc,attribute_search
 supershieeldz,brand_search
 privacy screen bellow 15,price_filter
-kitcen,category_search
+kitcen,product_search
 trjck under 20,price_filter
-laptop accessores,category_search
+laptop accessores,product_search
 philips headlhones under 25,price_filter
 bifold waallet,product_search
 men's pantts,attribute_search
@@ -4940,7 +4964,7 @@ gey watch,attribute_search
 bra belwo 20,price_filter
 ladiws sandals,attribute_search
 lefo toy,product_search
-ceell phone accessories,category_search
+ceell phone accessories,product_search
 can openre,product_search
 womesn loafers under 75,price_filter
 toy less tahn 15 dollars,price_filter
@@ -4960,7 +4984,7 @@ womens walllet under 25,price_filter
 imuwa usa,brand_search
 buulding block,product_search
 reeader watch,product_search
-womens sheos,category_search
+womens sheos,attribute_search
 cpogs,product_search
 wihte handbag,attribute_search
 orange lugagge set,attribute_search
@@ -5025,7 +5049,7 @@ womesn running shoes,attribute_search
 momtessori toy,product_search
 womenns backpack,attribute_search
 loafers ujder $75,price_filter
-ladkes watches,category_search
+ladkes watches,attribute_search
 baath toy,product_search
 blaack luggage,attribute_search
 pivacy screen protector,product_search
@@ -5047,10 +5071,10 @@ wireess earbuds,product_search
 boots undder 75,price_filter
 garmetn bag,product_search
 refrigerator under 10 doklars,price_filter
-headphojes and earbuds,category_search
+headphojes and earbuds,product_search
 pilips headphones,product_search
-laptop accrssories,category_search
-mdns shoes,category_search
+laptop accrssories,product_search
+mdns shoes,attribute_search
 womens wath under 50,price_filter
 ladies tlte bag,attribute_search
 wlmens purse under 25,price_filter
@@ -5069,7 +5093,7 @@ wstch under 50,price_filter
 poket watch under 20 dollars,price_filter
 walking sheos under 50,price_filter
 disny toy,product_search
-laptop accsesories,category_search
+laptop accsesories,product_search
 chargger,product_search
 womens watch unfer 50,price_filter
 sokcs,product_search
@@ -5091,7 +5115,7 @@ womesn purse under 25,price_filter
 silver eabuds,attribute_search
 socks unxer 20 dollars,price_filter
 pickleball paddel,product_search
-skincae products,category_search
+skincae products,product_search
 zip arond wallet,product_search
 garmwnt bag,product_search
 mooisturizer,product_search
@@ -5134,11 +5158,11 @@ noise canceoling headphones,product_search
 blaack headset,attribute_search
 women's hanfbag,attribute_search
 men's pqnts,attribute_search
-skincare prodycts,category_search
+skincare prodycts,product_search
 blaack watch,attribute_search
 ear monitor hwadphones,product_search
 woemns sneakers,attribute_search
-men's watcyes,category_search
+men's watcyes,attribute_search
 shoulder toge,product_search
 kz earbbuds,product_search
 midi dreas,product_search
@@ -5172,7 +5196,7 @@ sennheiswr,brand_search
 shoulder bag undder 25,price_filter
 blak crossbody,attribute_search
 dvoe,brand_search
-fitness equipmemt,category_search
+fitness equipmemt,product_search
 uniqueem camera lens protector,product_search
 womens skitt,attribute_search
 lades leggings,attribute_search
@@ -5198,14 +5222,14 @@ shitr for women,attribute_search
 black headlhones,attribute_search
 hwadphones under 25 dollars,price_filter
 body creaam,product_search
-women's warches,category_search
+women's warches,attribute_search
 jetech camera lns protector,product_search
 trousers unser $30,price_filter
 hooded jackket,product_search
 rlad running shoes,product_search
 black heeadphones,attribute_search
 disney luggzge,product_search
-ktichen,category_search
+ktichen,product_search
 women's sndals,attribute_search
 womens pirse,attribute_search
 mens running sohes under 75,price_filter
@@ -5243,18 +5267,18 @@ women's hamdbag,attribute_search
 blaack headphones,attribute_search
 disnye crossbody,product_search
 bikke below 15,price_filter
-kitchen and dinnig,category_search
+kitchen and dinnig,product_search
 disey luggage,product_search
 melissa & doig puzzle,product_search
 soundcore eatbuds,product_search
-travel luggaage,category_search
+travel luggaage,product_search
 clear earbdus,attribute_search
 faccial serum,product_search
 brown waatch,attribute_search
 westminwter,brand_search
 twmi toy,product_search
 benyar watcch under 40,price_filter
-latop accessories,category_search
+latop accessories,product_search
 tracksuti,product_search
 grrey laptop backpack,attribute_search
 black pznts,attribute_search
@@ -5268,12 +5292,12 @@ noise cancelling headpgones,product_search
 wite watch for women,attribute_search
 wrok boots,product_search
 analog wach,product_search
-kitbhen,category_search
+kitbhen,product_search
 loungefly backpack umder 75,price_filter
 black wqtch for men,attribute_search
 mlntessori toy,product_search
 sbhleich toy,product_search
-tooys,category_search
+tooys,product_search
 siap,product_search
 snrakers,product_search
 supershieldz sceen protector,product_search
@@ -5286,7 +5310,7 @@ method sop,product_search
 pik backpack for women,attribute_search
 women's slorts bra,attribute_search
 blots under 100 dollars,price_filter
-shies for men,category_search
+shies for men,attribute_search
 shouldwr bag,product_search
 swiksuit,product_search
 lovevook laptop baclpack,product_search
@@ -5319,7 +5343,7 @@ loungefly bavkpack,product_search
 lpungefly backpack,product_search
 wmens clutch under 30,price_filter
 womens sandaks under 50,price_filter
-men's sohes,category_search
+men's sohes,attribute_search
 gilf tee,product_search
 slver watch,attribute_search
 fiio hedphones,product_search
@@ -5378,7 +5402,7 @@ nurrse watch,product_search
 shoulder bag uncer 25,price_filter
 earbuds unnder 25,price_filter
 womens wallte,attribute_search
-shoees for men,category_search
+shoees for men,attribute_search
 trackwuit,product_search
 silver wtach,attribute_search
 charger under 15 dpllars,price_filter
@@ -5408,7 +5432,7 @@ boots under 100 dolars,price_filter
 women's walet,attribute_search
 womns clutch,attribute_search
 softside luggge,product_search
-skincare prodjcts,category_search
+skincare prodjcts,product_search
 mens jqcket under 50,price_filter
 clear pruse for women,attribute_search
 womens wtch under 50,price_filter
@@ -5418,7 +5442,7 @@ siundcore earbuds,product_search
 wattch under 40,price_filter
 loyngefly backpack,product_search
 sandaals under 40,price_filter
-handbbags,category_search
+handbbags,attribute_search
 womens crrossbody bag under 30,price_filter
 iorn,product_search
 disnney luggage,product_search
@@ -5481,11 +5505,11 @@ mens sandas,attribute_search
 bentar watch,product_search
 hanbdag,product_search
 sensorry toy,product_search
-women's clotyes,category_search
+women's clotyes,attribute_search
 crraft kit,product_search
 pink grment bag,attribute_search
 wiltn,brand_search
-lgugage,category_search
+lgugage,product_search
 cuisonart oven,product_search
 socks under 20 doklars,price_filter
 ceam,product_search
@@ -5505,7 +5529,7 @@ pouhc under 20,price_filter
 men's jzcket,attribute_search
 uniueme,brand_search
 knee high booys,product_search
-shose for women,category_search
+shose for women,attribute_search
 fkip flops,product_search
 white shoees,attribute_search
 lome peak shoes,product_search
@@ -5533,7 +5557,7 @@ spoft sandals,product_search
 women's handabg,attribute_search
 philips heeadphones,product_search
 slipprs,product_search
-lpatop accessories,category_search
+lpatop accessories,product_search
 blsck ear tip,attribute_search
 ladies watcch,attribute_search
 atywood,brand_search
@@ -5551,7 +5575,7 @@ bluetooth earphonnes,product_search
 mwns running shoes under 75,price_filter
 soundcore earbjds,product_search
 supershieldz screen protecctor,product_search
-women's clothrs,category_search
+women's clothrs,attribute_search
 grey wath for men,attribute_search
 red headphonnes,attribute_search
 underwear leess than 25 dollars,price_filter
@@ -5591,7 +5615,7 @@ loungfly backpack under 75,price_filter
 scaale,product_search
 black backpack for woken,attribute_search
 lapyop sleeve,product_search
-fitness eqquipment,category_search
+fitness eqquipment,product_search
 mirrpr,product_search
 bpack boots,attribute_search
 laides purse,attribute_search
@@ -5619,7 +5643,7 @@ mens watbh under 50,price_filter
 blsck bike,attribute_search
 mens jeanns under 40,price_filter
 fan undr 15,price_filter
-fitness equippment,category_search
+fitness equippment,product_search
 moisso,brand_search
 kz earbuss,product_search
 ladies heeks,attribute_search
@@ -5691,10 +5715,10 @@ pagain design watch,product_search
 women's sstchel,attribute_search
 bone codnuction headphones,product_search
 noise cancelling heeadphones,product_search
-ftness equipment,category_search
+ftness equipment,product_search
 women's toet,attribute_search
 lsdies boots,attribute_search
-woens shoes,category_search
+woens shoes,attribute_search
 analog wathc,product_search
 grdy shoes,attribute_search
 screen protector less thhan 10 dollars,price_filter
@@ -5706,9 +5730,9 @@ iem eaphones,product_search
 leg jeqns,product_search
 metjod soap,product_search
 womens wallet ujder 25,price_filter
-women's clorhes,category_search
+women's clorhes,attribute_search
 disny,brand_search
-heqdphones and earbuds,category_search
+heqdphones and earbuds,product_search
 piink backpack for women,attribute_search
 softside uprihgt luggage set,product_search
 ladies silng bag,attribute_search
@@ -5806,7 +5830,7 @@ blak shoes for women,attribute_search
 nise cancelling headphones,product_search
 tooddler toy,product_search
 ladids bra,attribute_search
-womejs handbags,category_search
+womejs handbags,attribute_search
 charger undwr 20 dollars,price_filter
 womens running shoes unnder 75,price_filter
 black headswt,attribute_search
@@ -5816,7 +5840,7 @@ wfist watch,product_search
 women's shoullder bag,attribute_search
 womesn sandals under 50,price_filter
 womens loafwrs under 75,price_filter
-travrl luggage,category_search
+travrl luggage,product_search
 handmag,product_search
 moistuurizer below 20,price_filter
 sunacreen,product_search
@@ -5834,7 +5858,7 @@ cream unddr 20,price_filter
 earohones,product_search
 wireeless earbuds,product_search
 tak top under 25 dollars,price_filter
-laptop accesslries,category_search
+laptop accesslries,product_search
 nieva body wash,product_search
 esrbuds under 25,price_filter
 mesn tee,attribute_search
@@ -5842,7 +5866,7 @@ jeetch camera lens protector,product_search
 euceirn,brand_search
 golld watch,attribute_search
 womesn skirt,attribute_search
-fitness euipment,category_search
+fitness euipment,product_search
 tte under $40,price_filter
 blzck sling bag,attribute_search
 avantree headphhones,product_search
@@ -5854,7 +5878,7 @@ sooundcore earbuds,product_search
 waych for women,attribute_search
 oveen,product_search
 foottball,product_search
-skincare proeucts,category_search
+skincare proeucts,product_search
 cfossbody for women,attribute_search
 tank top for wpmen,attribute_search
 dayapck,product_search
@@ -5873,7 +5897,7 @@ charger undrr 15 dollars,price_filter
 gry shoes,attribute_search
 serym under 20,price_filter
 mechanucal watch,product_search
-laptop accessofies,category_search
+laptop accessofies,product_search
 mens sweatre under 40,price_filter
 fiio headhones,product_search
 doock,product_search
@@ -5885,7 +5909,7 @@ hamiltno beach,brand_search
 tee under 20 dlolars,price_filter
 tripod less tyan 15 dollars,price_filter
 black wathc,attribute_search
-woomens shoes,category_search
+woomens shoes,attribute_search
 ladise bodysuit,attribute_search
 bllack watch for men,attribute_search
 womens laptop backpack udner 30,price_filter
@@ -5900,9 +5924,9 @@ zip around walelt,product_search
 neutroegna soap,product_search
 claet less than 25 dollars,price_filter
 muelper,brand_search
-men's shes,category_search
+men's shes,attribute_search
 wirred earphones,product_search
-clel phone accessories,category_search
+clel phone accessories,product_search
 crz tak top,product_search
 bracce,product_search
 biofld wallet,product_search
@@ -5920,7 +5944,7 @@ zip around walket,product_search
 ladies handag,attribute_search
 jrtech,brand_search
 straier,product_search
-travdl luggage,category_search
+travdl luggage,product_search
 wallking shoes,product_search
 spigen wattch,product_search
 black waatch for women,attribute_search
@@ -5933,13 +5957,13 @@ laeies pants,attribute_search
 cuisknart pan,product_search
 lerono,brand_search
 ladies puse,attribute_search
-women's cltohes,category_search
+women's cltohes,attribute_search
 unqueme,brand_search
 dockingstation,product_search
 garmentbag under $40,price_filter
 jvcheadphones,product_search
 womensboots,attribute_search
-fitnessequipment,category_search
+fitnessequipment,product_search
 laptopdocking station,product_search
 womensjacket under 50,price_filter
 tanktop under 25 dollars,price_filter
@@ -5999,10 +6023,10 @@ womenscrossbody bag under 30,price_filter
 disneyluggage,product_search
 shoulderbag under 25,price_filter
 new'c screenprotector,product_search
-travelluggage,category_search
+travelluggage,product_search
 preschoolbackpack,product_search
 burgundyluggage set,attribute_search
-womenswatches,category_search
+womenswatches,attribute_search
 supershieldzscreen protector,product_search
 clear screenprotector,attribute_search
 simolioheadphones,product_search
@@ -6011,7 +6035,7 @@ heeledsandals,product_search
 slingbag,product_search
 brownheels,attribute_search
 quartzwatch,product_search
-laptopaccessories,category_search
+laptopaccessories,product_search
 cameralens protector less than 10 dollars,price_filter
 ladieshandbag,attribute_search
 ladieswatch,attribute_search
@@ -6019,7 +6043,7 @@ clearheadphones,attribute_search
 lonepeak shoes,product_search
 kate spadepurse,product_search
 leathershoes,product_search
-womenshandbags,category_search
+womenshandbags,attribute_search
 mens runningshoes under 75,price_filter
 brownwatch,attribute_search
 silverwatch,attribute_search
@@ -6053,11 +6077,11 @@ womenssandals under 50,price_filter
 ladiespurse,attribute_search
 screenprotector less than 10 dollars,price_filter
 lonepeak,brand_search
-skincareproducts,category_search
+skincareproducts,product_search
 blackwatch,attribute_search
 wirelessheadset,product_search
 analogwatch,product_search
-mensclothing,category_search
+mensclothing,attribute_search
 katespade,brand_search
 black canopener,attribute_search
 hempzmoisturizer,product_search
@@ -6104,7 +6128,7 @@ magnavoxheadphones,product_search
 menssneakers,attribute_search
 foodscale,product_search
 spigen screenprotector,product_search
-cellphone accessories,category_search
+cellphone accessories,product_search
 dockingstation less than 50 dollars,price_filter
 silverearphones,attribute_search
 boxerbriefs,product_search
@@ -6112,7 +6136,7 @@ coffeemaker,product_search
 wirelesscharger,product_search
 greenbackpack,attribute_search
 tanktop for women,attribute_search
-cell phoneaccessories,category_search
+cell phoneaccessories,product_search
 compressionsocks,product_search
 pufferjacket,product_search
 zip aroundwallet,product_search
@@ -6142,9 +6166,9 @@ cutsocks,product_search
 knee highboots,product_search
 linsoulearphones,product_search
 silverwatch for men,attribute_search
-menswatches,category_search
+menswatches,attribute_search
 laptop dockingstation,product_search
-womensclothing,category_search
+womensclothing,attribute_search
 twotone watch,product_search
 burt's beeslip balm,product_search
 uniqueme privacyscreen,product_search
@@ -6222,7 +6246,7 @@ huntingboots,product_search
 crossbodybag,product_search
 tennisdress,product_search
 waterbottle,product_search
-computeraccessories,category_search
+computeraccessories,product_search
 facecream,product_search
 daycream,product_search
 pinkbackpack for women,attribute_search
@@ -6230,7 +6254,7 @@ faceserum,product_search
 rhinestonepurse,product_search
 rainjacket,product_search
 rainshoes,product_search
-kitchengadgets,category_search
+kitchengadgets,product_search
 watchstrap under 25 dollars,price_filter
 womensdress,attribute_search
 pocketwatch,product_search

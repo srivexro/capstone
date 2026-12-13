@@ -11,38 +11,38 @@ real store. "Old search found" is how many products the old keyword search retur
 
 | # | Shopper typed | Kind | What they wanted | Old search found |
 |---|---|---|---|---|
-| 1 | `quartz watch` | described product | quartz watch | 583 |
-| 2 | `womens shoes` | category | Women's Shoes | 334 |
-| 3 | `sandals` | product type | sandal | 277 |
-| 4 | `white mask` | colour + product | white mask | 6 |
-| 5 | `fashion watch` | described product | fashion watch | 129 |
-| 6 | `skincare products` | category | Skin Care Products | 31 |
-| 7 | `tennis shoes` | described product | tennis shoe | 34 |
-| 8 | `headphones` | product type | headphone | 1,110 |
-| 9 | `womens pirse` | typo | purse, for women | 0 |
-| 10 | `mens watch under 50` | several conditions | watch, for men, max $50 | 298 |
-| 11 | `pocket watch` | product type | pocket watch | 76 |
-| 12 | `jacket for women` | for men/women | jacket, for women | 37 |
-| 13 | `womens shoes under 75` | several conditions | shoe, for women, max $75 | 276 |
-| 14 | `my account` | help question | help with an order or account | 0 |
-| 15 | `montessori toy` | described product | montessori toy | 82 |
-| 16 | `boxerbriefs` | words run together | boxer brief | 0 |
-| 17 | `headset` | product type | headset | 306 |
-| 18 | `ladies boots` | for men/women | boot, for women | 7 |
-| 19 | `knapsack` | everyday word | backpack | 7 |
-| 20 | `melissa & doug puzzle` | brand + product | Melissa & Doug puzzle | 4 |
-| 21 | `sneakers` | product type | sneaker | 305 |
-| 22 | `sofa` | not sold here | a product the store doesn't sell | 6 |
-| 23 | `shoes under $50` | price limit | shoe, max $50 | 759 |
-| 24 | `gumboots` | everyday word | boot | 0 |
-| 25 | `printer` | not sold here | a product the store doesn't sell | 0 |
-| 26 | `desk lamp` | not sold here | a product the store doesn't sell | 0 |
-| 27 | `popsockets phone grip under 15` | several conditions | PopSockets phone grip, max $15 | 10 |
-| 28 | `wired earphones` | described product | wired earphone | 107 |
-| 29 | `womens watch under 50` | several conditions | watch, for women, max $50 | 297 |
-| 30 | `watch` | product type | watch | 1,986 |
+| 1 | `racket` | product type | racket | 25 |
+| 2 | `washing machine` | not sold here | a product the store doesn't sell | 1 |
+| 3 | `knapsack` | everyday word | backpack | 7 |
+| 4 | `watch strap` | product type | watch strap | 533 |
+| 5 | `gym shoes` | everyday word | sneaker | 16 |
+| 6 | `wrok boots` | typo | work boot | 0 |
+| 7 | `mens shoes` | category | Men's Shoes | 288 |
+| 8 | `work boots` | described product | work boot | 77 |
+| 9 | `return policy` | help question | help with an order or account | 0 |
+| 10 | `track package` | help question | help with an order or account | 0 |
+| 11 | `printer` | not sold here | a product the store doesn't sell | 0 |
+| 12 | `ear tip less than 10 dollars` | price limit | ear tip, max $10 | 11 |
+| 13 | `return policy` | help question | help with an order or account | 0 |
+| 14 | `method soap` | brand + product | Method soap | 3 |
+| 15 | `black crossbody` | colour + product | black crossbody | 33 |
+| 16 | `black erbuds` | typo | black earbud | 0 |
+| 17 | `compressionsocks under $20` | words run together | compression sock, max $20 | 0 |
+| 18 | `knee high boots` | described product | knee high boot | 53 |
+| 19 | `toys and games` | category | Toys & Games | 1,005 |
+| 20 | `bifold wallet` | described product | bifold wallet | 13 |
+| 21 | `socks under 20 dollars` | price limit | sock, max $20 | 185 |
+| 22 | `wellies` | everyday word | boot | 0 |
+| 23 | `mens pajamas` | for men/women | pajama, for men | 10 |
+| 24 | `goldwatch` | words run together | gold watch | 0 |
+| 25 | `black earbuds` | colour + product | black earbud | 264 |
+| 26 | `apply promo code` | help question | help with an order or account | 0 |
+| 27 | `sneakers` | product type | sneaker | 305 |
+| 28 | `watch` | product type | watch | 1,986 |
+| 29 | `mosiso` | brand | anything by MOSISO | 17 |
+| 30 | `billfold` | everyday word | wallet | 0 |
 
-## Synonym list (57 pairs)
+## Synonym list (55 pairs)
 
 Everyday words shoppers use that product titles rarely contain. The new search system uses this list; the old
 one doesn't.
@@ -50,7 +50,6 @@ one doesn't.
 | Shopper says | Catalog word |
 |---|---|
 | trainers | sneaker |
-| kicks | sneaker |
 | tennis shoes | sneaker |
 | gym shoes | sneaker |
 | rucksack | backpack |
@@ -104,7 +103,6 @@ one doesn't.
 | cycle | bike |
 | in ear headphones | earbud |
 | earpods | earbud |
-| cans | headphone |
 | purse for women | purse |
 
 ## Your notes

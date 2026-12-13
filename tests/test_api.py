@@ -9,11 +9,11 @@ def test_health(client):
 
 
 def test_search_get(client):
-    r = client.get("/search", params={"query": "nik shose under 3000", "top_k": 3})
+    r = client.get("/search", params={"query": "lgo under 30", "top_k": 3})
     assert r.status_code == 200
     body = r.json()
-    assert body["original_query"] == "nik shose under 3000"
-    assert body["corrected_query"] == "nike shoes under 3000"
+    assert body["original_query"] == "lgo under 30"
+    assert body["corrected_query"] == "lego under 30"
     assert len(body["products"]) <= 3
     assert body["latency_ms"] >= 0
 
@@ -40,7 +40,7 @@ def test_validation_errors(client):
 
 
 def test_metrics_exposed(client):
-    client.get("/search", params={"query": "washing machine 9kg"})
+    client.get("/search", params={"query": "lawn mower"})
     text = client.get("/metrics").text
     assert "search_requests_total" in text
     assert 'search_zero_result_total{reason="out_of_catalog"}' in text

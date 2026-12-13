@@ -8,3 +8,4 @@ models/*.bin
 # Raw Kaggle download (376 MB): see data/raw/README.md
 data/raw/*
 !data/raw/README.md
+models/embeddings/

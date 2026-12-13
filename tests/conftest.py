@@ -1,5 +1,6 @@
-"""Shared fixtures. The search index is built once per test session (~1 minute with
-Sentence-Transformers; set EMBEDDING_BACKEND=tfidf for a fast run without the model)."""
+"""Shared fixtures. The search index is built once per test session (~20 seconds with cached
+Sentence-Transformers embeddings, a few minutes the first time; set EMBEDDING_BACKEND=tfidf for a
+fast run without the model)."""
 import logging
 import os
 import sys
@@ -16,7 +17,7 @@ logging.disable(logging.WARNING)
 
 @pytest.fixture(scope="session")
 def products():
-    return pd.read_csv(os.path.join(DATA_DIR, "products.csv"))
+    return pd.read_csv(os.path.join(DATA_DIR, "products.csv"), keep_default_na=False)
 
 
 @pytest.fixture(scope="session")
