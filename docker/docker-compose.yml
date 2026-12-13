@@ -8,11 +8,9 @@
 # Bring up with Elasticsearch instead of the BM25 substitute (optional, Phase 9):
 #   docker compose -f docker/docker-compose.yml --profile elasticsearch up --build
 
-version: "3.9"
-
 services:
   qdrant:
-    image: qdrant/qdrant:latest
+    image: qdrant/qdrant:v1.20.2   # matches qdrant-client 1.20.x
     container_name: search-qdrant
     ports:
       - "6333:6333"
@@ -72,8 +70,10 @@ services:
     environment:
       - GF_SECURITY_ADMIN_PASSWORD=admin
       - GF_AUTH_ANONYMOUS_ENABLED=true
+      - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/var/lib/grafana/dashboards/search_dashboard.json
     volumes:
-      - ./grafana_dashboard.json:/var/lib/grafana/dashboards/search_dashboard.json
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
     depends_on:
       - prometheus
 

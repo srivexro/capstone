@@ -6,14 +6,16 @@ numpy==1.26.4
 scikit-learn==1.5.2
 symspellpy==6.7.7
 rank-bm25==0.2.2
-qdrant-client==1.11.3
+qdrant-client==1.20.1
 fasttext-wheel==0.9.2
 prometheus-fastapi-instrumentator==7.0.0
 prometheus-client==0.20.0
 
-# Optional — real Elasticsearch client (Phase 9 production backend, requires an ES server)
-elasticsearch==8.14.0
+# Dense retrieval: HuggingFace Sentence-Transformers (model: multi-qa-MiniLM-L6-cos-v1).
+# For a small CPU-only install, put torch first from the CPU index:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+sentence-transformers>=3.0,<6
 
-# Optional — swap the TF-IDF/SVD embedding substitute for real HuggingFace embeddings
-# (requires internet access to huggingface.co, not needed for the MVP as shipped)
-# sentence-transformers==3.0.1
+# Optional: real Elasticsearch client (app/search_engine_elasticsearch.py, needs an ES server)
+elasticsearch==8.14.0
