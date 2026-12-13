@@ -67,7 +67,7 @@ NOT_BRANDS = {
     "wc", "sst", "dr", "dr.", "mrs.", "peter", "anna", "jason", "lauren", "carmen", "charlotte",
     "betty", "bella", "staci", "majestic", "goldtone", "supplying", "drunk", "sol", "ultimate",
     "upgraded", "new", "the", "for", "compatible", "replacement", "genuine", "premium", "original",
-    "power", "ami", "kpop", "mount-it!", "bluetooth", "wireless", "usb",
+    "power", "ami", "kpop", "mount-it!", "london", "general", "bluetooth", "wireless", "usb",
 }
 # Well-known two-word brands written in full. Checked before the learned list.
 KNOWN_MULTIWORD_BRANDS = [
@@ -77,7 +77,7 @@ KNOWN_MULTIWORD_BRANDS = [
     "Amazon Essentials", "Burt's Bees", "Paula's Choice", "Franklin Sports", "Harley-Davidson",
     "Armani Exchange", "Vera Bradley", "Tory Burch", "Lucky Brand", "Levi's", "The North Face",
     "Lone Peak", "Black+Decker", "Bath & Body Works", "OXO Good Grips", "Peter Thomas Roth",
-    "Taylors of Harrogate", "Joyce Chen", "Park Tool", "Mrs. Anderson's",
+    "Taylors of Harrogate", "Joyce Chen", "Park Tool", "Melissa & Doug", "London Fog", "Mrs. Anderson's",
 ]
 # A first word written in capitals (AGPTEK, BISSELL) is also a brand, unless it is an abbreviation
 # or an everyday English word (TREATMENT, NEW).
@@ -262,7 +262,7 @@ def learn_brands(titles: pd.Series) -> pd.DataFrame:
     for word, n in first.items():
         share = n / anywhere[word]
         if (n < BRAND_MIN_TITLES or share < BRAND_MIN_FIRST_SHARE or word in NOT_BRANDS
-                or not word[0].isalpha()):
+                or not word[0].isalpha() or sum(ch.isdigit() for ch in word) >= 2):   # part numbers
             continue
         name = casing[word].most_common(1)[0][0]
         if not name[0].isupper():

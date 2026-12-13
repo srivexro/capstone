@@ -1,172 +1,147 @@
 """
-Ground-truth relevance oracle, independent of the search system.
+The relevance judge ("oracle"): how well does a product fit what the shopper wanted?
 
-Relevance is decided from the catalog's *structured attributes* (brand, product type, colour,
-category/gender, price), never from the search engine's text processing, embeddings or ranking.
-Every evaluation query carries a structured spec, e.g.
-    {"type": "Running Shoes", "brand": "Nike", "price_max": 3000}
-and the oracle grades each product:
-    2 = exact match (right product type / category, every constraint satisfied)
-    1 = acceptable substitute (same product family, every constraint satisfied),
-        e.g. "Sports Shoes" for a "Running Shoes" query
-    0 = not relevant
+A shopper's need is written as a *spec*, e.g. {"type": "sandal", "gender": "women", "price_max": 40}.
+Each product gets a grade from its catalog attributes, never from any search engine's output:
 
-`parse_log_query` additionally maps free-text *historical* queries to a spec with plain
-substring / difflib matching against the catalog vocabulary. It is used only to simulate
-historical click behaviour (data/generate_click_logs.py) and business KPIs on real traffic mix.
+    2 = exactly right   the right kind of product AND every stated condition holds
+                        (brand, colour, gender, price, extra words such as "waterproof")
+    1 = partly right    the right kind of product but a condition fails (wrong colour, over budget ...),
+                        or a closely related product (earbuds for "headphones")
+    0 = wrong           anything else; everything for help questions and products we don't sell
+
+Because the judge never looks at a search engine, it can grade the old keyword search and the new
+system fairly. Used by data/generate_search_logs.py (who clicks what) and by the evaluation.
+
+Spec keys (all optional): type, category, brand, color, gender, price_max, keywords (list),
+out_of_catalog (bool), service (bool).
 """
-import difflib
 import re
 
 import numpy as np
 import pandas as pd
 
-# Product families: a different type from the same family is an acceptable substitute (grade 1).
-FAMILIES = [
-    {"Running Shoes", "Sneakers", "Sports Shoes", "Casual Shoes", "Formal Shoes"},
-    {"Sandals", "Flip Flops"},
-    {"Ballerinas", "Heels"},
-    {"Smartphone", "5G Smartphone", "Budget Smartphone", "Flagship Phone"},
-    {"Laptop", "Gaming Laptop", "Ultrabook", "2-in-1 Laptop"},
-    {"Bluetooth Earbuds", "Wireless Headphones", "Neckband"},
-    {"Backpack", "Laptop Bag", "Sling Bag"},
-    {"Trolley Bag", "Duffel Bag", "Gym Bag"},
-    {"Moisturizer", "Face Cream"},
-    {"T-Shirt", "Top", "Formal Shirt"},
-    {"Jacket", "Hoodie"},
-    {"Jeans", "Leggings", "Shorts"},
-    {"Kurti", "Dress"},
-    {"Yoga Mat", "Resistance Band", "Skipping Rope"},
+# Different names for the same product type.
+TYPE_ALIASES = {"crossbody": "crossbody bag", "tote": "tote bag", "jeans": "jean", "flip-flop": "flip flop",
+                "tee": "t-shirt", "duffle": "duffel", "flash card": "flashcard", "watch strap": "watch band",
+                "dollhouse": "doll house", "power bank": "portable charger", "building toy set": "building set",
+                "building toy": "building set", "building kit": "building set", "plushie": "plush",
+                "stuffed animal": "plush", "jigsaw puzzle": "puzzle", "dock": "docking station",
+                "bicycle": "bike", "trouser": "pant", "sweatpant": "jogger"}
+
+# Closely related types: a product of a related type is "partly right" (grade 1).
+RELATED_GROUPS = [
+    {"headphone", "earbud", "earphone", "headset"},
+    {"shoe", "sneaker", "running shoe", "walking shoe"},
+    {"handbag", "purse", "bag", "tote bag", "crossbody bag", "shoulder bag", "satchel", "hobo", "clutch"},
+    {"wallet", "wristlet", "clutch"},
+    {"backpack", "laptop backpack", "daypack"},
+    {"luggage", "suitcase", "spinner", "carry-on", "luggage set"},
+    {"laptop sleeve", "laptop bag", "sleeve"},
+    {"charger", "portable charger", "adapter", "power supply"},
+    {"screen protector", "privacy screen"},
+    {"t-shirt", "shirt", "top", "tank top", "polo"},
+    {"sweater", "cardigan", "pullover", "sweatshirt", "hoodie"},
+    {"jacket", "coat", "parka", "vest"},
+    {"pant", "jean", "legging", "jogger"},
+    {"underwear", "boxer brief", "boxer", "brief", "panty"},
+    {"dress", "gown", "romper", "jumpsuit"},
+    {"cream", "moisturizer", "lotion", "body butter"},
+    {"cleanser", "face wash", "soap", "body wash"},
+    {"mask", "face mask"},
+    {"coffee maker", "espresso machine"},
+    {"pan", "skillet", "pot", "cookware set"},
+    {"toy", "playset", "building set", "doll", "plush", "action figure", "figure", "vehicle", "rc car"},
+    {"game", "board game", "card game", "puzzle"},
+    {"ball", "soccer ball", "football", "basketball", "volleyball", "baseball", "golf ball"},
+    {"watch band", "band", "strap"},
 ]
-FAMILY_OF = {t: i for i, fam in enumerate(FAMILIES) for t in fam}
-
-CATEGORY_WORDS = {  # what a shopper calls each category
-    "Footwear-Men": ["footwear", "shoes"], "Footwear-Women": ["footwear", "shoes"],
-    "Apparel-Men": ["clothing", "apparel"], "Apparel-Women": ["clothing", "apparel"],
-    "Electronics-Mobile": ["mobile", "phones"], "Electronics-Laptop": ["laptop", "laptops"],
-    "Electronics-Audio": ["audio"], "Home-Kitchen": ["kitchen appliances", "kitchen"],
-    "Beauty-Skincare": ["skincare"], "Sports-Fitness": ["fitness", "sports"],
-    "Bags-Luggage": ["bags", "luggage"],
-}
 
 
-def catalog_attributes(products: pd.DataFrame) -> pd.DataFrame:
-    """Structured attributes straight from the raw catalog columns and the generator's title
-    format "{Brand} {Type} - {Colour}" (no search-engine code involved)."""
-    p = products.copy()
-    p["category"] = p["category"].astype(str).apply(
-        lambda c: "-".join(w.capitalize() for w in re.split(r"[\s\-]+", c.strip()) if w))
-    head = p["title"].astype(str).str.split(" - ").str[0]
-    brands = sorted(p["brand"].dropna().astype(str).unique(), key=len, reverse=True)
-
-    def brand_of(row, h):
-        if isinstance(row["brand"], str) and row["brand"]:
-            return row["brand"]
-        return next((b for b in brands if h.startswith(b + " ")), "Unknown")
-
-    p["a_brand"] = [brand_of(r, h) for (_, r), h in zip(p.iterrows(), head)]
-    p["a_type"] = [h[len(b) + 1:] if h.startswith(b + " ") else h for h, b in zip(head, p["a_brand"])]
-    title_color = p["title"].astype(str).str.extract(r" - ([A-Za-z]+)$", expand=False)
-    p["a_color"] = p["color"].where(p["color"].notna() & (p["color"] != ""), title_color).fillna("")
-    p["a_gender"] = p["category"].str.extract(r"-(Men|Women)$", expand=False).fillna("")
-    return p
+def canon(t: str) -> str:
+    t = str(t).lower().strip()
+    return TYPE_ALIASES.get(t, t)
 
 
-def grade(attrs: pd.DataFrame, spec: dict) -> np.ndarray:
-    """Graded relevance (0/1/2) of every catalog row for a structured query spec."""
-    a = attrs
-    ok = np.ones(len(a), dtype=bool)
-    if spec.get("brand"):
-        ok &= (a["a_brand"].str.lower() == spec["brand"].lower()).to_numpy()
-    if spec.get("color"):
-        ok &= (a["a_color"].str.lower() == spec["color"].lower()).to_numpy()
-    if spec.get("gender"):
-        ok &= (a["a_gender"].str.lower() == spec["gender"].lower()).to_numpy()
-    if spec.get("price_max") is not None:
-        ok &= (a["price"] <= spec["price_max"]).to_numpy()
-    if spec.get("price_min") is not None:
-        ok &= (a["price"] >= spec["price_min"]).to_numpy()
-    if spec.get("category"):
-        ok &= (a["category"] == spec["category"]).to_numpy()
-
-    if spec.get("types"):           # one of several acceptable exact types
-        exact = a["a_type"].isin(spec["types"]).to_numpy()
-        fams = {FAMILY_OF.get(t) for t in spec["types"]} - {None}
-        family = a["a_type"].map(FAMILY_OF).isin(fams).to_numpy() if fams else np.zeros(len(a), bool)
-        g = np.where(exact, 2, np.where(family, 1, 0))
-    elif spec.get("type"):
-        exact = (a["a_type"] == spec["type"]).to_numpy()
-        fam = FAMILY_OF.get(spec["type"])
-        family = (a["a_type"].map(FAMILY_OF) == fam).to_numpy() if fam is not None else np.zeros(len(a), bool)
-        g = np.where(exact, 2, np.where(family, 1, 0))
-    else:
-        g = np.full(len(a), 2)      # brand / category / colour-only query: every match is exact
-    return np.where(ok, g, 0)
+RELATED = {}
+for _group in RELATED_GROUPS:
+    _g = {canon(x) for x in _group}
+    for _x in _g:
+        RELATED.setdefault(_x, set()).update(_g - {_x})
 
 
-# --------------------------------------------------------------------------- free-text parsing
-class LogQueryParser:
-    """Maps a historical free-text query to a spec using only catalog vocabulary + difflib."""
+def _words(text: str) -> set:
+    toks = re.findall(r"[a-z0-9][a-z0-9'-]*", str(text).lower())
+    return {t[:-1] if len(t) > 3 and t.endswith("s") and not t.endswith("ss") else t for t in toks}
 
-    def __init__(self, attrs: pd.DataFrame):
-        self.brands = sorted({b.lower() for b in attrs["a_brand"] if b != "Unknown"}, key=len, reverse=True)
-        self.types = sorted({t.lower() for t in attrs["a_type"]}, key=len, reverse=True)
-        self.type_canon = {t.lower(): t for t in attrs["a_type"]}
-        self.brand_canon = {b.lower(): b for b in attrs["a_brand"]}
-        self.colors = {c.lower() for c in attrs["a_color"] if c}
-        self.cat_words = {}
-        for cat in attrs["category"].unique():
-            for w in CATEGORY_WORDS.get(cat, []) + [cat.split("-")[-1].lower()]:
-                self.cat_words.setdefault(w, set()).add(cat)
-        self.vocab = sorted(set(self.brands) | {w for t in self.types for w in t.split()} |
-                            self.colors | set(self.cat_words) | {"under"})
 
-    def _fuzzy_tokens(self, q):
-        out = []
-        for tok in q.split():
-            if tok.isdigit() or tok in self.vocab:
-                out.append(tok)
-                continue
-            m = difflib.get_close_matches(tok, self.vocab, n=1, cutoff=0.8)
-            if m:
-                out.append(m[0])
-                continue
-            # glued brand + word, e.g. "nikemen"
-            for b in self.brands:
-                if tok.startswith(b.replace(" ", "")) and len(tok) > len(b):
-                    rest = tok[len(b.replace(" ", "")):]
-                    m2 = difflib.get_close_matches(rest, self.vocab, n=1, cutoff=0.75)
-                    out.extend([b] + (m2 or [rest]))
-                    break
-            else:
-                out.append(tok)
-        return " ".join(out)
+class RelevanceJudge:
+    def __init__(self, products: pd.DataFrame):
+        p = products.reset_index(drop=True)
+        self.products = p
+        self.ptype = p["product_type"].map(canon).to_numpy()
+        self.head = np.array([t.split()[-1] for t in self.ptype])
+        self.category = p["category"].to_numpy()
+        self.brand = p["brand"].str.lower().to_numpy()
+        self.color = p["color"].str.lower().to_numpy()
+        self.gender = p["gender"].to_numpy()
+        self.price = p["price"].to_numpy(dtype=float)
+        self.title_lower = p["title"].str.lower().to_numpy()
+        self.title_words = [_words(t) for t in p["title"]]
 
-    def parse(self, query: str):
-        q = re.sub(r"([a-z])(\d)", r"\1 \2", str(query).lower())
-        q = " " + self._fuzzy_tokens(re.sub(r"[^a-z0-9&\s\-]", " ", q)) + " "
-        spec = {}
-        m = re.search(r"under\s+(\d+)", q)
-        if m:
-            spec["price_max"] = int(m.group(1))
-            q = q.replace(m.group(0), " ")
-        for b in self.brands:
-            if f" {b} " in q:
-                spec["brand"] = self.brand_canon[b]
-                q = q.replace(f" {b} ", " ")
-                break
-        for t in self.types:
-            if f" {t} " in q:
-                spec["type"] = self.type_canon[t]
-                q = q.replace(f" {t} ", " ")
-                break
-        for w in q.split():
-            if w in self.colors and "color" not in spec:
-                spec["color"] = w
-            if w in ("men", "women") and "gender" not in spec:
-                spec["gender"] = w
-            if w in self.cat_words and "type" not in spec and "category" not in spec:
-                cats = self.cat_words[w]
-                if len(cats) == 1:
-                    spec["category"] = next(iter(cats))
-        return spec if spec else None
+    def _has_words(self, rows: np.ndarray, words: set) -> np.ndarray:
+        return np.array([words <= self.title_words[i] for i in rows], dtype=bool)
+
+    def grade(self, spec: dict) -> np.ndarray:
+        n = len(self.products)
+        grades = np.zeros(n, dtype=np.int8)
+        if not spec or spec.get("service") or spec.get("out_of_catalog"):
+            return grades
+
+        # --- what kind of product: exact (can reach 2) and related (at most 1)
+        if spec.get("type"):
+            t = canon(spec["type"])
+            t_words = _words(t)
+            exact = self.ptype == t
+            same_head = (self.head == t.split()[-1]) & ~exact
+            if same_head.any():                            # "running shoes" vs a "shoe" titled "Running ..."
+                rows = np.where(same_head)[0]
+                exact[rows] = self._has_words(rows, t_words)
+            related = np.isin(self.ptype, list(RELATED.get(t, set()))) & ~exact
+        elif spec.get("category"):
+            exact = self.category == spec["category"]
+            related = np.zeros(n, dtype=bool)
+        elif spec.get("brand"):
+            exact = np.ones(n, dtype=bool)                 # brand-only query: the brand check below decides
+            related = np.zeros(n, dtype=bool)
+        else:
+            return grades
+        if spec.get("category") and spec.get("type"):     # "phone case" must be a phone case, not a laptop case
+            in_cat = self.category == spec["category"]
+            exact &= in_cat
+            related &= in_cat
+
+        # --- conditions stated in the query
+        ok = np.ones(n, dtype=bool)
+        if spec.get("brand"):
+            b = spec["brand"].lower()
+            brand_ok = (self.brand == b) | np.char.startswith(self.title_lower.astype(str), b + " ")
+            if not spec.get("type") and not spec.get("category"):
+                exact &= brand_ok                          # brand-only: other brands are simply wrong
+            ok &= brand_ok
+        if spec.get("color"):
+            ok &= self.color == spec["color"].lower()
+        if spec.get("gender"):
+            ok &= np.isin(self.gender, [spec["gender"], "unisex", "any"])
+        if spec.get("price_max") is not None:
+            ok &= self.price <= float(spec["price_max"])
+        if spec.get("keywords"):
+            rows = np.where(exact | related)[0]
+            kw_ok = np.zeros(n, dtype=bool)
+            kw_ok[rows] = self._has_words(rows, _words(" ".join(spec["keywords"])))
+            ok &= kw_ok
+
+        grades[exact & ok] = 2
+        grades[exact & ~ok] = 1
+        grades[related & ok] = 1
+        return grades

@@ -1,6 +1,6 @@
 # Build plan: rebuilding the capstone on the Amazon US 2023 dataset
 
-**Status**: plan v2, approved; Phases 0–1 done (v2 changes: no Power BI, a derived description field to meet the
+**Status**: plan v2, approved; Phases 0–2 done (v2 changes: no Power BI, a derived description field to meet the
 "Title, Description, Category" requirement, the 150-query check labelled by AI, F1 reported explicitly)
 **Goal**: the same system as today (it already meets every requirement of Problem Statement 13), rebuilt on a
 real product catalog. The team ends up with study material so all three members can explain every part in the viva.
@@ -129,6 +129,16 @@ cases), and Laptop Accessories is ~20% stickers (real marketplace noise).
 - Regenerated: `query_intent_labels.csv`, `synonym_dictionary.csv` (~60 curated pairs), and `typo_test_set.csv`
   (realistic typos of catalog words).
 - **(YOU)** Skim 30 random generated queries and the synonym list: "would a shopper type this?"
+  → `docs/review/phase2_queries.md`
+
+**Status: done** (team review pending). Results: 50,000 searches, 4,621 distinct queries, 26,291 sessions
+(1 June – 29 August 2023). The old keyword search returns nothing for **17.9%** of searches; 56% of searches get a
+click and 9.2% end in a purchase. 95% of clicks go to exactly-right products and attention falls from 22% of clicks
+at position 1 to 3% at position 10. Also built: `app/legacy_search.py` (the "before" system, shared with the
+evaluation), `evaluation/oracle.py` (the relevance judge) and `data/simulation_truth/query_specs.csv` (what each
+simulated shopper wanted; used only for evaluation). The old generators (`generate_data.py`,
+`generate_click_logs.py`) are removed. Note: small changes to the generator move the zero-result rate between
+about 15.5% and 18% (random variation), which the report states as a range.
 
 ### Phase 3: Adapting the search pipeline (`app/search_engine.py`)
 - Replace vocabulary hard-coded for the old synthetic catalog (product types, brand aliases) with vocabulary
