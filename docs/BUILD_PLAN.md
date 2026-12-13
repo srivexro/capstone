@@ -101,12 +101,13 @@ replacement filters and parts, while toys have clear brands (LEGO, Fisher-Price,
 | Fashion | Bags & travel | Electronics & watches | Home & personal | Toys & leisure |
 |---|---|---|---|---|
 | Men's Shoes ($75) | Women's Handbags ($34) | Headphones & Earbuds ($26) | Kitchen & Dining ($16) | Toys & Games ($20) |
-| Women's Shoes ($59) | Backpacks ($33) | Cell Phones & Accessories ($13) | Skin Care Products ($16) | Sports & Fitness ($18) |
+| Women's Shoes ($59) | Backpacks ($33) | Phone Accessories ($13) | Skin Care Products ($16) | Sports & Fitness ($18) |
 | Men's Clothing ($32) | Luggage ($65) | Laptop Accessories ($24) | | |
 | Women's Clothing ($30) | | Men's / Women's Watches ($65 / $39) | | |
 
-Kept on purpose as viva talking points: Cell Phones & Accessories has no phones (a search for "iphone 15" finds
-cases), and Laptop Accessories is ~20% stickers (real marketplace noise).
+Kept on purpose as viva talking points: Amazon's "Cell Phones & Accessories" category has no phones (3 refurbished
+phones in 1.4M products, none sampled), so it is shown as **Phone Accessories** and a search for "iphone" gets an
+honest "not sold here"; Laptop Accessories is ~20% stickers (real marketplace noise).
 
 ### Phase 2: Simulated behaviour data
 - **`data/generate_search_logs.py`:** about 50,000 searches over 90 days. Queries are built from the real catalog:
@@ -189,21 +190,37 @@ about 15.5% and 18% (random variation), which the report states as a range.
   0.67. Rule: at most 1% of answerable dev queries may come back empty, then the most honest empty pages.
   Two fixes found on the way: the query's head noun must match what a product *is* (its type or category, so
   "laptop" no longer returns laptop stands), and common English words are no longer "corrected" ("crib" → "rib").
-- Old keyword search → new pipeline: nDCG@10 0.52 → 0.85, Precision@10 0.59 → 0.91, answerable queries with an
-  empty page 24.5% → 1.5%, unsold products with an honest empty page 40% → 80%, help questions routed 0% → 97%,
-  p95 latency 22 ms. Difference significant (paired bootstrap, p < 0.001).
-- Honest findings: dense retrieval adds little nDCG on this attribute-based ground truth; it mainly cuts false
-  empty pages (2.6% → 1.5%) and helps held-out synonyms, which stay the weakest family (nDCG 0.18).
-- Business KPIs on the logged traffic (calibrated click model): CTR 57.1% → 69.3%, bounce 42.9% → 30.8%,
-  conversion 9.5% → 12.1%, zero results on answerable queries 11.8% → 0.5%.
-- Model metrics: intent macro F1 0.96 (accuracy 98.6%), typo accuracy 95.1%.
-- AI label check (Claude, 150 queries, 529 product judgements + 34 empty pages): agreement with the oracle on
-  relevant vs. not 94% (Cohen's κ 0.57), on the three grades 87% (κ 0.39); κ is held down by the high share of
+- Old keyword search → new pipeline: nDCG@10 0.55 → 0.86, Precision@10 0.61 → 0.92, answerable queries with an
+  empty page 24.5% → 1.1%, unsold products with an honest empty page 40% → 80%, help questions routed 0% → 97%.
+  Difference significant (paired bootstrap, nDCG +0.32, 95% CI 0.27–0.37, p < 0.001).
+- Latency p95: 25 ms in-process when the laptop is idle, 31–38 ms when it is busy (the old and the new code measured
+  back to back give the same numbers, so this is the machine, not the code); 28.8 ms in Docker (Phase 5).
+- Honest findings: dense retrieval adds no significant nDCG on this attribute-based ground truth; it mainly cuts
+  false empty pages (2.6% → 1.1%). Sentence-Transformers beat TF-IDF embeddings only slightly (nDCG +0.02,
+  p = 0.04). Held-out synonyms stay the weakest family (nDCG 0.17).
+- Business KPIs on the logged traffic (calibrated click model): CTR 57.8% → 69.0%, bounce 42.2% → 31.0%,
+  conversion 9.6% → 12.0%, zero results on answerable queries 11.6% → 0.4%.
+- Model metrics: intent macro F1 0.93 (accuracy 98.3%), typo accuracy 94.9%. The macro F1 is pulled down by help
+  questions: the model alone recognises 6 of the 11 in its test set ("track package" and "delivery time" are
+  missed); the rule layer catches them, so the pipeline still routes 97% of help questions.
+- AI label check (Claude, 150 queries, 540 product judgements + 33 empty pages): agreement with the oracle on
+  relevant vs. not 94% (Cohen's κ 0.59), on the three grades 81% (κ 0.32); κ is held down by the high share of
   relevant results. Disagreements (`docs/label_check/disagreements.md`) show the oracle's weak spot: word
-  matches with the wrong meaning (golf tees for "tee", a geode kit for "goggles").
-- ROI (USD, average order $29.80, simulated lift 2.65 pp, realisation 10/25/50%): payback 2.3 / 0.5 / 0.2 months,
-  12-month ROI 216% / 1,085% / 2,861% (Conservative / Base / Optimistic). Lead with break-even: the system pays
-  for itself within 12 months with a 0.06 pp conversion lift (Base), against 2.65 pp simulated.
+  matches with the wrong meaning (a VR headset for "blue headset", an AirPods case for "phone case").
+- ROI (USD, average order $29.53, simulated lift 2.36 pp, realisation 10/25/50%): payback 2.6 / 0.6 / 0.2 months,
+  12-month ROI 179% / 945% / 2,513% (Conservative / Base / Optimistic). Lead with break-even: the system pays
+  for itself within 12 months with a 0.06 pp conversion lift (Base), against 2.36 pp simulated.
+
+### Catalog corrections (after Phase 5)
+- Amazon's "Cell Phones & Accessories" holds no phones, so it is shown as **Phone Accessories**
+  (`DISPLAY_NAMES` in `data/prepare_catalog.py`). "iphone" and "galaxy" now get an honest "not sold here";
+  "iphone case" and "apple watch band" find accessories; "apple watch" finds real Apple Watches.
+- Product types: a phrase after "for" / "compatible with" names the device a product fits, not the product
+  ("Designed for Apple Watch … Case" is a case, not a watch). Bike parts are typed as parts (the catalog has no
+  bicycles). 537 of 16,000 products (3.4%) changed type.
+- A query's head noun now matches only a category's head word ("Laptop Accessories" are accessories, not laptops).
+- Everything downstream was regenerated: logs, intent model, test set, threshold (unchanged: 0.55 / 0.67),
+  evaluation, log insights. The label check kept 136 earlier AI labels and added 404 new ones for changed results.
 
 ### Phase 5: Applications and monitoring
 - The API contract stays the same (only examples and docs change); Grafana is unchanged.
@@ -218,8 +235,8 @@ about 15.5% and 18% (random variation), which the report states as a range.
 - Streamlit rewritten for USD and the new outputs: product cards with images and Amazon links; Business impact
   (log baseline + funnel, ROI calculator defaulting to the Base scenario, cautious 10/25/50% team scenarios);
   Search quality (ablation, query families, embeddings, gate tuning, new **Label check** tab); Zero results
-  (new `evaluation/log_insights.py`: of 8,137 zero-result searches in the log, 70% now get relevant products,
-  19% go to the help centre, 8% get an honest "not sold here", 3% still end badly); System (architecture
+  (new `evaluation/log_insights.py`: of 8,090 zero-result searches in the log, 69% now get relevant products,
+  18% go to the help centre, 8% get an honest "not sold here", 5% still end badly); System (architecture
   without Power BI, component metrics, live API counters).
 - Grafana dashboard unchanged (same metric names); `evaluation/replay_traffic.py` feeds it logged searches.
 - Docker: the API container ran at p95 78 ms because the math libraries started one thread per core for each

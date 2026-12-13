@@ -44,6 +44,9 @@ DEPARTMENTS = {
     "Toys & Leisure": ["Toys & Games", "Sports & Fitness"],
 }
 CATEGORY_DEPARTMENT = {c: d for d, cats in DEPARTMENTS.items() for c in cats}
+# Kaggle's "Cell Phones & Accessories" holds no phones (3 refurbished phones in 1.4M products, none of them
+# sampled), only cases, chargers and screen protectors. Shown under an honest name so nobody expects phones.
+DISPLAY_NAMES = {"Cell Phones & Accessories": "Phone Accessories"}
 CATEGORIES = list(CATEGORY_DEPARTMENT)
 
 # ---------------------------------------------------------------------------------------------
@@ -149,7 +152,11 @@ PRODUCT_TYPES = [
     "compression sock", "goggle", "swim cap", "bike light", "lock", "pump", "tracker", "net",
     "ear plug", "dart", "dartboard", "football", "basketball", "soccer ball", "volleyball", "baseball",
     "knee pad", "pad", "brush", "wrench", "tool", "grease", "carrier", "mirror", "cushion", "whistle",
-    "bike", "bicycle", "skateboard", "scooter", "fishing rod", "reel", "lure", "bat", "hammock",
+    "skateboard", "scooter", "fishing rod", "reel", "lure", "bat", "hammock",
+    # bike parts: the catalog has no bicycles (only toddler balance bikes), so "bike" is never a type here
+    "inner tube", "bike tube", "replacement tube", "tire", "chain", "pedal", "toe clip", "horn", "bell", "saddle", "kickstand", "shift kit",
+    "bike rack", "valve", "seat", "handle grip", "handlebar grip", "bar grip", "bike grip", "brake", "tail light", "lube", "lubricant",
+    "ear pad", "earpad", "ear cushion", "wheel", "caster",
     # toys & games
     "toy", "building set", "building toy set", "building toy", "building kit", "doll house",
     "flashcard", "flash card", "airplane", "toy kitchen", "kitchen playset", "building block", "block", "brick", "doll", "dollhouse",
@@ -160,6 +167,10 @@ PRODUCT_TYPES = [
     "bubble machine", "ride-on", "tricycle", "balance bike", "rocking horse", "teether", "rattle",
     "stacking toy", "vehicle", "truck", "robot", "dinosaur", "yo-yo", "card",
 ]
+# Products that accessories are made for. After "for" / "compatible with" these name the device, not the product.
+DEVICE_TYPES = {"watch", "smartwatch", "headphone", "earbud", "earphone", "headset", "laptop", "tablet", "phone",
+                "luggage", "suitcase", "carry-on", "spinner", "backpack", "bag", "tote", "tote bag", "handbag",
+                "purse", "shoe", "sneaker", "boot", "scooter", "coffee maker", "camera", "kayak"}
 # Sticker titles list everything the sticker goes on ("Sticker for Laptop, Water Bottle"), so when one
 # of these words appears in the first phrase it decides the type.
 PRIORITY_TYPES = ["sticker", "decal"]
@@ -167,7 +178,7 @@ TYPE_FALLBACK = {   # used when no vocabulary word is found in the title
     "Men's Shoes": "shoe", "Women's Shoes": "shoe", "Men's Clothing": "clothing",
     "Women's Clothing": "clothing", "Women's Handbags": "handbag", "Backpacks": "backpack",
     "Luggage": "luggage", "Headphones & Earbuds": "headphone",
-    "Cell Phones & Accessories": "phone accessory", "Laptop Accessories": "laptop accessory",
+    "Phone Accessories": "phone accessory", "Laptop Accessories": "laptop accessory",
     "Men's Watches": "watch", "Women's Watches": "watch", "Kitchen & Dining": "kitchen item",
     "Toys & Games": "toy", "Skin Care Products": "skin care product",
     "Sports & Fitness": "fitness item",
@@ -322,6 +333,10 @@ def make_brand_finder(brand_table: pd.DataFrame):
 _TYPE_PATTERNS = [(t, re.compile(r"\b" + re.escape(t).replace(r"\ ", r"[\s-]") + r"(?:s|es)?\b"))
                   for t in PRODUCT_TYPES]
 _SEGMENT_END = re.compile(r"\s(?:for|with|compatible|by|fits?|designed)\s|[,|(\[:–]| - ")
+_MARKERS = r"(?:designed\s+for|compatible\s+(?:with|for)|replacement\s+for|for|fits?|compatible)"
+# the title cut into phrases; "marker" is set when the phrase follows for / compatible with / fits
+_PHRASE = re.compile(r"(?:^|\s(?P<marker>" + _MARKERS + r")\s|\s(?:with|by)\s|[,|(\[\]:–/]| - )"
+                     r"(?P<phrase>[^,|(\[\]:–/]*?)(?=\s(?:" + _MARKERS + r"|with|by)\s|[,|(\[\]:–/]| - |$)")
 
 
 def product_type(title: str, category: str) -> str:
@@ -341,15 +356,28 @@ def product_type(title: str, category: str) -> str:
                 best = cand
     if best:
         return best[2]
-    # 2) otherwise the first product word anywhere in the title
-    best = None                         # (start position, -length, type)
-    for name, pat in _TYPE_PATTERNS:
-        m = pat.search(t)
-        if m:
-            cand = (m.start(), -len(name), name)
-            if best is None or cand < best:
-                best = cand
-    return best[2] if best else TYPE_FALLBACK[category]
+    # 2) otherwise the head noun of the first phrase that has a product word. A phrase that starts with
+    #    "for", "compatible" or "designed for" and ends in a device ("Designed for Apple Watch") names what
+    #    the product fits, not what it is, so it is skipped unless nothing else is found.
+    fits_device = None
+    for m in _PHRASE.finditer(t):
+        phrase, after_marker = m.group("phrase"), bool(m.group("marker"))
+        best = None                     # (end position, length, type): the phrase's head noun
+        for name, pat in _TYPE_PATTERNS:
+            for hit in pat.finditer(phrase):
+                cand = (hit.end(), len(name), name)
+                if best is None or cand > best:
+                    best = cand
+        if best and not (after_marker and best[2] in DEVICE_TYPES):
+            return best[2]
+        if best and fits_device is None:
+            fits_device = best
+    best = fits_device
+    if best:
+        return best[2]
+    if re.search(r"\b(?:bike|bicycle|cycling)s?\b", t):
+        return "bike accessory"
+    return TYPE_FALLBACK[category]
 
 
 _COLOR_PATTERNS = sorted(COLORS, key=len, reverse=True)
@@ -436,7 +464,7 @@ def main():
     df = pd.DataFrame({
         "asin": sample["asin"].values,
         "title": sample["title"].values,
-        "category": sample["category_name"].values,
+        "category": sample["category_name"].replace(DISPLAY_NAMES).values,
         "price": sample["price"].round(2).values,
         "list_price": sample["listPrice"].round(2).values,
         "stars": sample["stars"].values,
@@ -446,7 +474,7 @@ def main():
         "product_url": sample["productURL"].values,
         "image_url": sample["imgUrl"].values,
     })
-    df["department"] = df["category"].map(CATEGORY_DEPARTMENT)
+    df["department"] = df["category"].map({DISPLAY_NAMES.get(c, c): d for c, d in CATEGORY_DEPARTMENT.items()})
     df["brand"] = df["title"].apply(find_brand)
     df["product_type"] = [product_type(t, c) for t, c in zip(df["title"], df["category"])]
     df["color"] = [colour(t, b, c) for t, b, c in zip(df["title"], df["brand"], df["category"])]

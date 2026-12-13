@@ -1,4 +1,4 @@
 scenario,realisation_of_offline_lift,contribution_margin,incremental_orders_per_month,incremental_revenue_usd_per_month,incremental_contribution_usd_per_month,net_benefit_usd_per_month,payback_months,break_even_lift_pp_12m,roi_12_months_pct,npv_36m_usd
-Conservative,0.25,0.08,33125,987125,78970,73970,0.81,0.084,689.7,2246862
-Base,0.5,0.12,66250,1974250,236910,231910,0.26,0.056,2269.1,7172452
-Optimistic,0.5,0.15,66250,1974250,296138,291138,0.21,0.045,2861.4,9019548
+Conservative,0.25,0.08,29500,871135,69691,64691,0.93,0.085,596.9,1957477
+Base,0.5,0.12,59000,1742270,209072,204072,0.29,0.056,1990.7,6304295
+Optimistic,0.5,0.15,59000,1742270,261341,256341,0.23,0.045,2513.4,7934352

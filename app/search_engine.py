@@ -153,6 +153,13 @@ def normalize_text(s) -> str:
 IRREGULAR_FORMS = {"clothes": "clothing", "clothe": "clothing"}   # plural rule can't see these
 
 
+def category_heads(category: str) -> str:
+    """The head word of each part of a category name: "Laptop Accessories" -> "accessories",
+    "Toys & Games" -> "toys games", "Men's Clothing" -> "clothing"."""
+    parts = re.split(r"\s*(?:&|\band\b)\s*", str(category))
+    return " ".join(part.split()[-1] for part in parts if part.split())
+
+
 def stem(token: str) -> str:
     """Plural-insensitive matching: "sandals" and "sandal" are the same word."""
     if token in IRREGULAR_FORMS:
@@ -338,10 +345,11 @@ class SearchEngine:
             for s in set(_stems(text)):
                 self._postings.setdefault(s, []).append(i)
         self._postings = {s: np.array(ix, dtype=np.int32) for s, ix in self._postings.items()}
-        # what each product IS: words of its product type and category ("laptop stand" is a stand,
-        # not a laptop). The query's head noun must match here for a keyword match.
+        # what each product IS: its product type and the head word of its category ("laptop stand" is a
+        # stand; "Laptop Accessories" are accessories, not laptops). The query's head noun must match here
+        # for a keyword match.
         self._type_postings = {}
-        for i, text in enumerate((p["product_type"] + " " + p["category"]).map(normalize_text)):
+        for i, text in enumerate((p["product_type"] + " " + p["category"].map(category_heads)).map(normalize_text)):
             for s in set(_stems(text)):
                 self._type_postings.setdefault(s, []).append(i)
         self._type_postings = {s: np.array(ix, dtype=np.int32) for s, ix in self._type_postings.items()}

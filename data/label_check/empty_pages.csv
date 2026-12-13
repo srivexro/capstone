@@ -1,35 +1,34 @@
 label_set,query_id,query,system_answer,ai_says_empty_is_right
 1,Q0107,audio,no products shown,no
-2,Q0480,serum belw 15,no products shown,no
-2,Q0611,sneaks,no products shown,no
-2,Q0620,power brick,no products shown,no
-3,Q0529,camping stove,no products shown,yes
-3,Q0530,baby stroller,no products shown,yes
-3,Q0560,coffee table,no products shown,yes
-3,Q0534,hair dryer,no products shown,yes
-3,Q0562,washing machine,no products shown,yes
-3,Q0531,office chair,no products shown,yes
-3,Q0559,kindle,no products shown,yes
-3,Q0567,smart tv,no products shown,yes
-3,Q0634,snow blower,no products shown,yes
-3,Q0633,chainsaw,no products shown,yes
-3,Q0628,aquarium,no products shown,yes
-3,Q0538,xbox series x,no products shown,yes
-3,Q0547,printer,no products shown,yes
-3,Q0539,lawn mower,no products shown,yes
-3,Q0550,car tires,no products shown,yes
-3,Q0607,return a damaged item,help page /help/returns,yes
-3,Q0637,how do i track my package,help page /help/orders,yes
-3,Q0604,change shipping address,help page /help/delivery,yes
-3,Q0601,coupon not working,help page /help/payments,yes
-3,Q0603,my order has not arrived,help page /help/orders,yes
-3,Q0583,contact us,help page /help/contact,yes
-3,Q0579,start a return,help page /help/returns,yes
-3,Q0643,payment options,help page /help/payments,yes
-3,Q0585,contact customer service,help page /help/contact,yes
-3,Q0649,my order arrived damaged,help page /help/orders,no (should be returns)
-3,Q0576,order cancellation,help page /help/orders,yes
-3,Q0599,talk to customer support,help page /help/contact,yes
-3,Q0582,how to return an item,help page /help/returns,yes
-3,Q0650,can i change my order,help page /help/orders,yes
-3,Q0608,delivery time,help page /help/delivery,yes
+2,Q0428,bar sop,no products shown,no
+2,Q0610,sneaks,no products shown,no
+3,Q0528,camping stove,no products shown,yes
+3,Q0529,baby stroller,no products shown,yes
+3,Q0559,coffee table,no products shown,yes
+3,Q0533,hair dryer,no products shown,yes
+3,Q0561,washing machine,no products shown,yes
+3,Q0530,office chair,no products shown,yes
+3,Q0558,kindle,no products shown,yes
+3,Q0566,smart tv,no products shown,yes
+3,Q0633,snow blower,no products shown,yes
+3,Q0632,chainsaw,no products shown,yes
+3,Q0627,aquarium,no products shown,yes
+3,Q0537,xbox series x,no products shown,yes
+3,Q0546,printer,no products shown,yes
+3,Q0538,lawn mower,no products shown,yes
+3,Q0549,car tires,no products shown,yes
+3,Q0606,return a damaged item,help page /help/returns,yes
+3,Q0636,how do i track my package,help page /help/orders,yes
+3,Q0603,change shipping address,help page /help/delivery,yes
+3,Q0600,coupon not working,help page /help/payments,yes
+3,Q0602,my order has not arrived,help page /help/orders,yes
+3,Q0582,contact us,help page /help/contact,yes
+3,Q0578,start a return,help page /help/returns,yes
+3,Q0642,payment options,help page /help/payments,yes
+3,Q0584,contact customer service,help page /help/contact,yes
+3,Q0648,my order arrived damaged,help page /help/orders,no (should be returns)
+3,Q0575,order cancellation,help page /help/orders,yes
+3,Q0598,talk to customer support,help page /help/contact,yes
+3,Q0581,how to return an item,help page /help/returns,yes
+3,Q0649,can i change my order,help page /help/orders,yes
+3,Q0607,delivery time,help page /help/delivery,yes

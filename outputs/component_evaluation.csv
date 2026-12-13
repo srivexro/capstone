@@ -1,9 +1,9 @@
 component,metric,value,test_size,business_kpi
-SymSpell typo correction,accuracy,95.07,406,"zero-result rate (typo queries), conversion"
-FastText intent classifier,macro F1,95.54,1246,"help questions answered, filter precision"
-FastText intent classifier,accuracy,98.56,1246,"help questions answered, filter precision"
-Hybrid retrieval + ranking,nDCG@10,85.1,273,"CTR, conversion"
-Hybrid retrieval + ranking,Precision@10,90.9,273,bounce rate
+SymSpell typo correction,accuracy,94.88,410,"zero-result rate (typo queries), conversion"
+FastText intent classifier,macro F1,92.81,1275,"help questions answered, filter precision"
+FastText intent classifier,accuracy,98.27,1275,"help questions answered, filter precision"
+Hybrid retrieval + ranking,nDCG@10,86.4,273,"CTR, conversion"
+Hybrid retrieval + ranking,Precision@10,92.0,273,bounce rate
 Relevance gate,products we don't sell: honest empty page,80.0,25,"trust, demand signal for buyers"
 Help-question routing,routed to a help page,96.55,29,support contacts avoided
-Whole pipeline,latency p95 (ms),24.98,327,sub-30 ms requirement
+Whole pipeline,latency p95 (ms),35.8,327,sub-30 ms requirement

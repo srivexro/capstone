@@ -1,6 +1,6 @@
 judgements,n,queries,exact_agreement_pct,cohen_kappa_3_grades,relevant_or_not_agreement_pct,cohen_kappa_relevant_or_not,ai_precision_at_5_pct,oracle_precision_at_5_pct
-all sets,529,116,86.578,0.393,93.951,0.568,93.195,91.682
-set 1 (business & data),236,49,93.644,0.326,96.61,0.484,95.763,97.458
-set 2 (search intelligence),221,47,78.733,0.299,90.045,0.448,92.308,87.783
-set 3 (system & evaluation),72,20,87.5,0.632,97.222,0.884,87.5,84.722
-empty pages: AI says right,34,34,85.3,,,,,
+all sets,540,117,81.296,0.323,93.704,0.588,92.037,91.296
+set 1 (business & data),231,49,86.147,0.235,96.104,0.507,96.537,95.238
+set 2 (search intelligence),228,48,78.07,0.302,91.228,0.516,89.912,89.912
+set 3 (system & evaluation),81,20,76.543,0.427,93.827,0.764,85.185,83.951
+empty pages: AI says right,33,33,87.9,,,,,

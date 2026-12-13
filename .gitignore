@@ -9,3 +9,6 @@ models/*.bin
 data/raw/*
 !data/raw/README.md
 models/embeddings/
+
+# local preview config (Claude desktop app)
+.claude/

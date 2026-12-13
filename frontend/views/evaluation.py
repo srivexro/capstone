@@ -100,9 +100,12 @@ with tab3:
     st.plotly_chart(style_fig(fig, 340), use_container_width=True)
     st.dataframe(sig, hide_index=True, use_container_width=True,
                  column_config={"p_value": st.column_config.NumberColumn(format="%.4f")})
-    st.caption(f"Paired bootstrap, 2,000 resamples. Sentence-Transformers beat TF-IDF embeddings on every ranking "
-               f"measure (p < 0.01) and are faster at p95 ({new.P95_latency_ms:.0f} ms vs "
-               f"{summ.loc[TFIDF, 'P95_latency_ms']:.0f} ms).")
+    vs_tfidf = sig[sig.baseline == TFIDF].set_index("metric")
+    st.caption(f"Paired bootstrap, 2,000 resamples. Sentence-Transformers vs TF-IDF embeddings: nDCG "
+               f"{vs_tfidf.loc['ndcg_at_10', 'diff']:+.3f} (p = {vs_tfidf.loc['ndcg_at_10', 'p_value']:.3f}), "
+               f"precision {vs_tfidf.loc['precision_at_10', 'diff']:+.3f} "
+               f"(p = {vs_tfidf.loc['precision_at_10', 'p_value']:.3f}); p95 latency {new.P95_latency_ms:.0f} ms vs "
+               f"{summ.loc[TFIDF, 'P95_latency_ms']:.0f} ms. A small but real gain on this test set.")
 
 with tab4:
     tune = load_csv("threshold_tuning_dev.csv")

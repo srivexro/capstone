@@ -1,6 +1,6 @@
 ,attribute_search,brand_search,non_product_service_query,price_filter,product_search
-attribute_search,353,0,0,0,2
-brand_search,0,82,0,0,7
-non_product_service_query,0,0,6,0,2
-price_filter,0,0,0,293,0
-product_search,4,2,0,1,494
+attribute_search,335,0,0,0,5
+brand_search,0,84,0,0,3
+non_product_service_query,0,0,6,0,5
+price_filter,0,0,0,257,0
+product_search,7,2,0,0,571

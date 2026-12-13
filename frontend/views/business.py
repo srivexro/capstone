@@ -120,8 +120,10 @@ with st.expander("Team scenarios and sensitivity (from `evaluation/run_evaluatio
                                 "contribution_margin": st.column_config.NumberColumn(format="percent"),
                                 "net_benefit_usd_per_month": st.column_config.NumberColumn(format="$%d"),
                                 "npv_36m_usd": st.column_config.NumberColumn(format="$%d")})
-    st.caption("Realisation 10% / 25% / 50% (the team's cautious set). The simulated relative sales lift (+28%) "
-               "is above the 15% loss the problem statement describes, so only part of it is assumed to be real.")
+    rel_lift = 100 * (new.conversion_rate_pct / old.conversion_rate_pct - 1)
+    st.caption(f"Realisation 10% / 25% / 50% (the team's cautious set). The simulated relative sales lift "
+               f"(+{rel_lift:.0f}%) is above the 15% loss the problem statement describes, so only part of it is "
+               "assumed to be real.")
     sens = load_csv("roi_sensitivity.csv")
     base_roi = float(roi.loc[roi.scenario == "Base", "roi_12_months_pct"].iloc[0])
     t = go.Figure()

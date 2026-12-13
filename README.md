@@ -7,7 +7,7 @@ Shoppers type "lgo under 30", "jblheadphones", "rucksack" or "track my order". A
 nothing for a quarter of answerable queries and loses the sale. This project builds a search pipeline that
 corrects, understands and answers those queries in under 30 ms, and measures what that is worth in US dollars.
 
-**Data.** 16,000 real products in 16 categories from the *Amazon Products Dataset 2023* (Kaggle, asaniczka,
+**Data.** 16,000 real products in 16 categories (Amazon's phone category holds only accessories, so it is shown as *Phone Accessories*) from the *Amazon Products Dataset 2023* (Kaggle, asaniczka,
 ODC-By licence). Search and click logs are **simulated** on that catalog (no retailer publishes its logs), so
 every KPI and ROI figure is an offline estimate, labelled as such everywhere.
 
@@ -101,22 +101,22 @@ python -m evaluation.label_check score     # AI label agreement
 | Intent classification (FastText) | `fasttext`, quantized model (brands replaced by a placeholder so it generalises) + rules for help questions |
 | Dense (DPR-style) vector search, HuggingFace | Sentence-Transformers `multi-qa-MiniLM-L6-cos-v1` (384-d), hybrid with BM25 and synonyms |
 | Qdrant / Pinecone | Qdrant server in Docker (`QDRANT_HOST`); exact NumPy search locally |
-| FastAPI, sub-30 ms | FastAPI; p95 ≈ 25 ms in-process on the test queries |
+| FastAPI, sub-30 ms | FastAPI; p95 28.8 ms in Docker with the Qdrant server, ≈ 25 ms in-process on an idle laptop |
 | Docker, Grafana | Compose stack with Prometheus + Grafana (provisioned dashboard); Streamlit is the business dashboard |
 
 ## Results (OFFLINE, 327 held-out test queries)
 
 | | Old keyword search | New pipeline |
 |---|---|---|
-| nDCG@10 | 0.52 | **0.85** (+0.33, 95% CI 0.28–0.38) |
-| Precision@10 | 0.59 | **0.91** |
-| Answerable queries returning nothing | 24.5% | **1.5%** |
+| nDCG@10 | 0.55 | **0.86** (+0.32, 95% CI 0.27–0.37) |
+| Precision@10 | 0.61 | **0.92** |
+| Answerable queries returning nothing | 24.5% | **1.1%** |
 | Unsold products given an honest empty page | 40% | **80%** |
 | Help questions routed to a help page | 0% | **97%** |
 
-Replaying all 50,000 logged searches through a click model calibrated to the log: CTR 57.1% → 69.3%,
-conversion 9.5% → 12.1% (SIMULATED). With only 10% / 25% / 50% of that lift assumed to survive a live test,
-payback is 2.3 / 0.5 / 0.2 months; break-even needs a 0.06 pp conversion lift. Details: `docs/BUILD_PLAN.md`.
+Replaying all 50,000 logged searches through a click model calibrated to the log: CTR 57.8% → 69.0%,
+conversion 9.6% → 12.0% (SIMULATED). With only 10% / 25% / 50% of that lift assumed to survive a live test,
+payback is 2.6 / 0.6 / 0.2 months; break-even needs a 0.06 pp conversion lift. Details: `docs/BUILD_PLAN.md`.
 
 ## Data and AI disclosure
 

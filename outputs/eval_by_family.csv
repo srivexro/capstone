@@ -1,17 +1,17 @@
 family,measure,n_queries,Old keyword search (every word must match),New pipeline with TF-IDF instead of Sentence-Transformers,Full without dense retrieval,New pipeline (full)
-type,nDCG@10,20,0.664,0.885,0.998,0.959
-phrase,nDCG@10,20,0.871,0.916,0.849,0.848
-category,nDCG@10,19,0.893,0.753,0.858,0.888
-gender_type,nDCG@10,20,0.593,0.865,0.952,0.955
-color_type,nDCG@10,20,0.7,0.852,0.855,0.836
+type,nDCG@10,20,0.84,0.92,0.998,0.974
+phrase,nDCG@10,20,0.874,0.927,0.883,0.87
+category,nDCG@10,19,0.888,0.751,0.865,0.888
+gender_type,nDCG@10,20,0.615,0.875,0.994,0.973
+color_type,nDCG@10,20,0.785,0.869,0.834,0.845
 brand,nDCG@10,20,1.0,1.0,1.0,1.0
-brand_type,nDCG@10,20,0.727,0.777,0.743,0.754
-price,nDCG@10,20,0.783,0.859,0.932,0.894
-combo,nDCG@10,20,0.58,0.801,0.808,0.797
-typo,nDCG@10,40,0.0,0.869,0.856,0.874
-glued,nDCG@10,20,0.0,0.912,0.9,0.891
-synonym,nDCG@10,26,0.228,0.581,0.843,0.788
-synonym_heldout,nDCG@10,8,0.144,0.317,0.049,0.183
+brand_type,nDCG@10,20,0.769,0.786,0.776,0.785
+price,nDCG@10,20,0.71,0.835,0.937,0.896
+combo,nDCG@10,20,0.582,0.815,0.826,0.803
+typo,nDCG@10,40,0.0,0.942,0.89,0.908
+glued,nDCG@10,20,0.0,0.94,0.933,0.918
+synonym,nDCG@10,26,0.296,0.647,0.834,0.772
+synonym_heldout,nDCG@10,8,0.166,0.288,0.047,0.173
 out_of_catalog,share answered correctly,20,0.35,0.05,1.0,0.75
 ooc_heldout,share answered correctly,5,0.6,0.2,1.0,1.0
 service,share answered correctly,21,0.0,1.0,1.0,1.0
