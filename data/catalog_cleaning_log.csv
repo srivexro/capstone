@@ -1,0 +1,9 @@
+step,rows_before,rows_after,rows_removed,reason
+all products,1426337,1426337,0,"Kaggle file, all 248 categories"
+keep 16 categories,1426337,182234,1244103,focus on everyday categories that are easy to demo
+drop price 0,182234,178248,3986,no price shown on Amazon (often unavailable)
+drop short titles,178248,175706,2542,fewer than 3 words: too little to search on
+drop non-English titles,175706,175669,37,mostly non-Latin characters
+drop duplicate titles,175669,169511,6158,same title listed more than once (colour/size variants); kept the most reviewed
+drop extreme prices,169511,168661,850,"above the 99.5th price percentile of its category (luxury outliers, bulk lots)"
+random sample of 1000 per category,168661,16000,152661,keeps the index small enough for sub-30 ms search on a laptop
