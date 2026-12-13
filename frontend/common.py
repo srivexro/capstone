@@ -21,9 +21,10 @@ SEARCH_MODE = os.getenv("SEARCH_MODE", "auto")
 if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
-LEGACY = "Legacy keyword search (BM25, any word)"
-FULL = "Full pipeline (Sentence-Transformers)"
-TFIDF = "Full pipeline (TF-IDF/LSA embeddings)"
+# System names exactly as evaluation/run_evaluation.py writes them
+LEGACY = "Old keyword search (every word must match)"
+FULL = "New pipeline (full)"
+TFIDF = "New pipeline with TF-IDF instead of Sentence-Transformers"
 
 # One muted grey for the legacy system, one accent for the new pipeline, one secondary for variants.
 C_LEGACY = "#9aa0a6"
@@ -54,13 +55,13 @@ def style_fig(fig, height=360):
     return fig
 
 
-def inr(x: float) -> str:
-    """Indian-style money: ₹12.3 L / ₹4.5 Cr."""
-    if abs(x) >= 1e7:
-        return f"₹{x / 1e7:,.2f} Cr"
-    if abs(x) >= 1e5:
-        return f"₹{x / 1e5:,.1f} L"
-    return f"₹{x:,.0f}"
+def usd(x: float) -> str:
+    """US dollars, short form: $950, $26.6k, $3.48M."""
+    if abs(x) >= 1e6:
+        return f"${x / 1e6:,.2f}M"
+    if abs(x) >= 1e4:
+        return f"${x / 1e3:,.1f}k"
+    return f"${x:,.0f}"
 
 
 # ----------------------------------------------------------------------------- search client
@@ -69,7 +70,8 @@ def _local_engine():
     import logging
     logging.disable(logging.WARNING)
     from app.search_engine import SearchEngine
-    eng = SearchEngine(pd.read_csv(os.path.join(DATA_DIR, "products.csv")), data_dir=DATA_DIR)
+    eng = SearchEngine(pd.read_csv(os.path.join(DATA_DIR, "products.csv"), keep_default_na=False),
+                       data_dir=DATA_DIR)
     eng.build_index()
     return eng
 

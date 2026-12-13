@@ -26,5 +26,6 @@ pages = {
 nav = st.navigation(pages)
 with st.sidebar:
     st.caption("Problem Statement 13: dynamic e-commerce search and zero-result query resolution. "
-               "All data is synthetic; dashboard numbers are simulated/offline.")
+               "Catalog: 16,000 real products from the Amazon US 2023 dataset (ODC-By). Search and click "
+               "logs are simulated, so dashboard KPIs are offline estimates, not live results.")
 nav.run()

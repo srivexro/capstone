@@ -1,2 +1,9 @@
-request_count,error_rate_%,zero_result_rate_%,zero_out_of_catalog_%,zero_service_redirect_%,recovered_share_%,latency_p50_ms,latency_p95_ms
-300,0.0,8.67,5.0,3.67,23.67,15.9,17.46
+measure,value
+searches sent,600.0
+products returned (%),92.3
+sent to help centre (%),3.7
+honest 'not sold here' (%),4.0
+recovered by the pipeline (%),11.0
+pipeline latency p50 (ms),22.3
+pipeline latency p95 (ms),28.8
+client round trip p95 (ms),33.3

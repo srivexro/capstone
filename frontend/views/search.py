@@ -8,19 +8,20 @@ import streamlit as st
 from common import API_URL, search
 
 EXAMPLES = [
-    "nik shose under 3000", "nikemen", "black backpack for men", "phone between 10k and 20k",
-    "iphone", "jogging shoes", "pondsdskincare", "track my order", "washing machine 9kg",
+    "lgo under 30", "jblheadphones", "black backpack for men", "running shoes between 50 and 100",
+    "rucksack", "sneakers for women", "skincare", "track my order", "lawn mower",
 ]
 
 HELP_PAGES = {
     "/help/orders": "Track or cancel an order", "/help/refunds": "Refund status",
-    "/help/returns": "Returns & return policy", "/help/payments": "Payments, EMI & cash on delivery",
-    "/help/delivery": "Delivery & shipping charges", "/help/exchange": "Exchanges",
-    "/help/contact": "Contact customer care",
+    "/help/returns": "Returns & return policy", "/help/payments": "Payments, cards & gift cards",
+    "/help/delivery": "Shipping & delivery", "/help/exchange": "Exchanges",
+    "/help/account": "Account & sign-in", "/help/contact": "Contact customer service",
 }
 
 st.title("Product search")
-st.caption("Type the way shoppers do: typos, words stuck together, prices in words, brand nicknames.")
+st.caption("Type the way shoppers do: typos, words stuck together, everyday words, price limits. "
+           "Catalog: 16,000 Amazon US products in 16 categories.")
 
 if "q" not in st.session_state:
     st.session_state.q = EXAMPLES[0]
@@ -66,8 +67,8 @@ with right:
     if res["constraints"]:
         chips = []
         for k, v in res["constraints"].items():
-            label = {"price_max": "max ₹", "price_min": "min ₹"}.get(k, f"{k}: ")
-            v = f"{v:,.0f}" if isinstance(v, (int, float)) else v
+            label = {"price_max": "max $", "price_min": "min $"}.get(k, f"{k}: ")
+            v = f"{v:,.2f}".rstrip("0").rstrip(".") if isinstance(v, (int, float)) else v
             chips.append(f":blue-badge[{label}{v}]")
         st.markdown("**Filters**: " + " ".join(chips))
     if res["relaxed_constraints"]:
@@ -108,12 +109,19 @@ with left:
     for i in range(0, len(products), per_row):
         row = st.columns(per_row)
         for col, p in zip(row, products[i:i + per_row]):
-            with col.container(border=True, height=225):
-                st.markdown(f"**{html.escape(p['title'])}**")
-                st.caption(f"{p['brand']} · {p['category']} · {p['color']}")
-                st.markdown(f"### ₹{p['price']:,.0f}")
+            with col.container(border=True, height=400):
+                if p.get("image_url"):
+                    st.markdown(f'<div style="height:150px;display:flex;justify-content:center">'
+                                f'<img src="{html.escape(p["image_url"])}" style="max-height:150px;'
+                                f'max-width:100%;object-fit:contain"></div>', unsafe_allow_html=True)
+                title = html.escape(p["title"][:110] + ("…" if len(p["title"]) > 110 else ""))
+                if p.get("product_url"):
+                    title = f'<a href="{html.escape(p["product_url"])}" target="_blank">{title}</a>'
+                st.markdown(f'<div style="font-weight:600;font-size:0.9rem">{title}</div>', unsafe_allow_html=True)
+                details = " · ".join(x for x in (p["brand"], p["category"], p["color"]) if x and x != "Unknown")
+                st.caption(details)
                 stock = ":green[In stock]" if p["in_stock"] else ":red[Out of stock]"
-                st.markdown(f"{stock} · match {p['relevance']:.2f}")
+                st.markdown(f"**${p['price']:,.2f}** · {stock} · match {p['relevance']:.2f}")
 
     with st.expander("Ranking details"):
         df = pd.DataFrame(products)[["title", "price", "in_stock", "relevance", "score"]]
@@ -121,5 +129,6 @@ with left:
         st.dataframe(df, use_container_width=True,
                      column_config={"relevance": st.column_config.ProgressColumn(min_value=0, max_value=1, format="%.2f"),
                                     "score": st.column_config.NumberColumn(format="%.3f"),
-                                    "price": st.column_config.NumberColumn(format="₹%d")})
-        st.caption("score = 0.70 × relevance + 0.15 × in stock + 0.15 × smoothed purchase rate")
+                                    "price": st.column_config.NumberColumn(format="$%.2f")})
+        st.caption("score = 0.70 × relevance + 0.15 × in stock + 0.15 × popularity "
+                   "(units bought last month, reviews and stars from the catalog)")

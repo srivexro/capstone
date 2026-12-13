@@ -15,25 +15,29 @@ digraph G {
   node [shape=box style="rounded,filled" fillcolor="#f6f8fa" color="#d0d7de" fontname="Helvetica" fontsize=11];
   edge [color="#8b949e"];
   subgraph cluster_i { label="Ingestion"; color="#d0d7de"; fontname="Helvetica";
-    cat [label="Product catalog"]; logs [label="Search & click logs"]; }
+    cat [label="Amazon US catalog\\n(16,000 products)"]; logs [label="Search & click logs\\n(simulated)"]; }
   subgraph cluster_p { label="Processing & modeling"; color="#d0d7de"; fontname="Helvetica";
     clean [label="Catalog cleaning"]; sym [label="SymSpell dictionary"]; ft [label="FastText intent"];
-    emb [label="Sentence-Transformers\\nembeddings"]; beh [label="Purchase-rate signal"]; }
+    emb [label="Sentence-Transformers\\nembeddings"]; bm [label="BM25 keyword index\\n+ synonyms"];
+    beh [label="Popularity signal"]; }
   subgraph cluster_s { label="Serving"; color="#d0d7de"; fontname="Helvetica";
     qd [label="Qdrant" fillcolor="#ddf4ff"]; api [label="FastAPI /search" fillcolor="#ddf4ff"]; }
   subgraph cluster_f { label="Frontend & monitoring"; color="#d0d7de"; fontname="Helvetica";
-    ui [label="Streamlit app"]; prom [label="Prometheus"]; graf [label="Grafana"]; bi [label="Power BI CSVs"]; }
-  cat -> clean -> emb -> qd; logs -> sym; logs -> ft; logs -> beh; clean -> sym;
-  qd -> api; sym -> api; ft -> api; beh -> api;
-  api -> ui; api -> prom -> graf; api -> bi [style=dashed label=" evaluation" fontsize=9];
+    ui [label="Streamlit app\\n(search + business dashboard)"]; prom [label="Prometheus"];
+    graf [label="Grafana\\n(monitoring)"]; }
+  ev [label="Offline evaluation\\n(oracle, click model, ROI)" fillcolor="#fff8c5"];
+  cat -> clean -> emb -> qd; clean -> bm; logs -> sym; logs -> ft; clean -> beh; clean -> sym;
+  qd -> api; bm -> api; sym -> api; ft -> api; beh -> api;
+  api -> ui; api -> prom -> graf; logs -> ev [style=dashed]; ev -> ui [style=dashed label=" outputs/*.csv" fontsize=9];
 }
 """)
 
 st.markdown("""
 **Request path** (`app/search_engine.py`): normalize → SymSpell correction & word segmentation →
 intent (FastText + rules; help questions → redirect) → brand / colour / gender / price filters →
-hybrid retrieval (Qdrant dense + BM25 with synonyms) → relevance gate → relax filters or answer
-*out of catalog* → rank `0.7·relevance + 0.15·in stock + 0.15·purchase rate`.
+hybrid retrieval (Qdrant dense + BM25 with synonyms) → relevance gate (meaning similarity ≥ 0.55, or most query
+words matched and the main noun matches the product type) → relax filters or answer *out of catalog* →
+rank `0.7·relevance + 0.15·in stock + 0.15·popularity`.
 """)
 
 st.subheader("Live status", divider="gray")
@@ -66,9 +70,18 @@ else:
             "Start the full stack with `docker compose -f docker/docker-compose.yml --profile monitoring up`.")
 
 st.subheader("Component checks (offline)", divider="gray")
-if output_exists("powerbi_component_evaluation.csv"):
-    st.dataframe(load_csv("powerbi_component_evaluation.csv"), hide_index=True, use_container_width=True)
+if output_exists("component_evaluation.csv"):
+    st.caption("Each model checked on its own test data, and the business KPI it drives:")
+    st.dataframe(load_csv("component_evaluation.csv"), hide_index=True, use_container_width=True)
+if output_exists("intent_metrics.csv"):
+    with st.expander("Intent classifier per class (FastText)"):
+        st.dataframe(load_csv("intent_metrics.csv"), hide_index=True, use_container_width=True)
+p95 = load_csv("eval_summary.csv").set_index("system").loc["New pipeline (full)", "P95_latency_ms"]
+docker_note = ""
 if output_exists("monitoring_snapshot.csv"):
-    st.caption("Replay of 300 logged searches through the API (notebook Phase 14):")
-    st.dataframe(load_csv("monitoring_snapshot.csv"), hide_index=True, use_container_width=True)
-st.caption("Latency target: under 30 ms. Measured p95: 17.8 ms in-process, 29.4 ms on the Docker stack.")
+    snap = load_csv("monitoring_snapshot.csv").set_index("measure")["value"]
+    docker_note = (f" Replaying {snap['searches sent']:.0f} logged searches through the Docker stack "
+                   f"(`evaluation/replay_traffic.py`): p95 {snap['pipeline latency p95 (ms)']:.1f} ms in the "
+                   f"pipeline, {snap['client round trip p95 (ms)']:.1f} ms round trip.")
+st.caption(f"Latency target: under 30 ms. Measured p95 on the test queries: {p95:.1f} ms in-process."
+           + docker_note + " Live latency is in Grafana (`search_engine_latency_seconds`).")

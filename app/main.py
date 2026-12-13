@@ -55,7 +55,7 @@ async def lifespan(_app: FastAPI):
     if not os.path.exists(products_path):
         raise RuntimeError(f"products.csv not found at {products_path}. Set DATA_DIR correctly.")
     t0 = time.time()
-    engine = SearchEngine(pd.read_csv(products_path), data_dir=DATA_DIR)
+    engine = SearchEngine(pd.read_csv(products_path, keep_default_na=False), data_dir=DATA_DIR)
     engine.build_index()
     engine.search("warm up")   # first inference is slower; keep it out of user latency
     logger.info("Search engine ready: %d products, embeddings=%s, intent model=%s, %.1fs",
@@ -76,7 +76,7 @@ filter relaxation or an `out_of_catalog` answer → ranking.
 Every response explains what happened: `corrections`, `intent`, `constraints`,
 `relaxed_constraints`, `recovery_steps`, `zero_result_reason`, `redirect`.
 
-All data is synthetic (MBA capstone, Problem Statement 13).
+Catalog: 16,000 real products from the Amazon US 2023 dataset (16 categories, ODC-By licence); search and click logs are simulated (MBA capstone, Problem Statement 13).
 """
 
 TAGS = [
@@ -87,7 +87,7 @@ TAGS = [
 app = FastAPI(
     title="Dynamic E-Commerce Search & Zero-Result Query Resolution API",
     description=API_DESCRIPTION,
-    version="2.1.0",
+    version="3.0.0",
     openapi_tags=TAGS,
     lifespan=lifespan,
 )
@@ -104,15 +104,18 @@ class ProductOut(BaseModel):
     price: float
     in_stock: int
     relevance: float = Field(description="Hybrid semantic + keyword relevance (0-1)")
-    score: float = Field(description="Final ranking score (relevance + availability + purchase rate)")
+    score: float = Field(description="Final ranking score: 0.70 relevance + 0.15 in stock + 0.15 popularity")
+    image_url: Optional[str] = Field(None, description="Product image (Amazon CDN)")
+    product_url: Optional[str] = Field(None, description="Product page on amazon.com")
 
 
 QUERY_EXAMPLES = {
-    "typo": {"summary": "Typo + price", "value": "nik shose under 3000"},
-    "glued": {"summary": "Glued words", "value": "nikemen"},
+    "typo": {"summary": "Typo + price", "value": "lgo under 30"},
+    "glued": {"summary": "Glued words", "value": "jblheadphones"},
     "filters": {"summary": "Colour + gender", "value": "black backpack for men"},
+    "synonym": {"summary": "Everyday word", "value": "rucksack"},
     "service": {"summary": "Help question", "value": "track my order"},
-    "out_of_catalog": {"summary": "Not sold here", "value": "washing machine 9kg"},
+    "out_of_catalog": {"summary": "Not sold here", "value": "lawn mower"},
 }
 
 
@@ -120,7 +123,7 @@ class SearchRequest(BaseModel):
     query: str = Field(min_length=1, max_length=200, description="Raw query as the shopper typed it")
     top_k: int = Field(10, ge=1, le=50, description="Maximum number of products to return")
 
-    model_config = {"json_schema_extra": {"examples": [{"query": "nik shose under 3000", "top_k": 5}]}}
+    model_config = {"json_schema_extra": {"examples": [{"query": "lgo under 30", "top_k": 5}]}}
 
 
 class SearchResponse(BaseModel):

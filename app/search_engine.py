@@ -906,6 +906,7 @@ class SearchEngine:
                 "product_id": str(r.product_id), "title": r.title, "category": r.category,
                 "brand": r.brand, "color": r.color, "price": float(r.price), "in_stock": int(r.in_stock),
                 "relevance": round(float(rel), 4), "score": round(float(sc), 4),
+                "image_url": getattr(r, "image_url", "") or None, "product_url": getattr(r, "product_url", "") or None,
             } for r, rel, sc in zip(rows.itertuples(index=False), results["relevance"][:k],
                                     results["final"][:k])],
         )

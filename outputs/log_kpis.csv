@@ -1,0 +1,10 @@
+kpi,value
+searches,50000
+sessions,26292
+distinct_queries,4673
+first_day,2023-06-01
+last_day,2023-08-30
+zero_result_rate_pct,16.27
+ctr_pct,57.12
+conversion_rate_pct,9.49
+purchases_per_click_pct,16.61

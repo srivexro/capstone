@@ -1,6 +1,6 @@
 # Build plan: rebuilding the capstone on the Amazon US 2023 dataset
 
-**Status**: plan v2, approved; Phases 0–4 done (v2 changes: no Power BI, a derived description field to meet the
+**Status**: plan v2, approved; Phases 0–5 done (v2 changes: no Power BI, a derived description field to meet the
 "Title, Description, Category" requirement, the 150-query check labelled by AI, F1 reported explicitly)
 **Goal**: the same system as today (it already meets every requirement of Problem Statement 13), rebuilt on a
 real product catalog. The team ends up with study material so all three members can explain every part in the viva.
@@ -211,6 +211,23 @@ about 15.5% and 18% (random variation), which the report states as a range.
   Executive overview / Business impact with the ROI what-if calculator, Search quality, Zero results & unmet demand,
   and System.
 - The `powerbi_*.csv` exports are dropped; the dashboard reads the evaluation outputs directly.
+
+**Done.** Results:
+- API v3.0.0: same contract plus `image_url` and `product_url` per product; examples, `docs/API.md` and
+  `docs/openapi.json` regenerated from real responses ("lgo under 30", "lawn mower").
+- Streamlit rewritten for USD and the new outputs: product cards with images and Amazon links; Business impact
+  (log baseline + funnel, ROI calculator defaulting to the Base scenario, cautious 10/25/50% team scenarios);
+  Search quality (ablation, query families, embeddings, gate tuning, new **Label check** tab); Zero results
+  (new `evaluation/log_insights.py`: of 8,137 zero-result searches in the log, 70% now get relevant products,
+  19% go to the help centre, 8% get an honest "not sold here", 3% still end badly); System (architecture
+  without Power BI, component metrics, live API counters).
+- Grafana dashboard unchanged (same metric names); `evaluation/replay_traffic.py` feeds it logged searches.
+- Docker: the API container ran at p95 78 ms because the math libraries started one thread per core for each
+  tiny operation. With `OMP/OPENBLAS/MKL_NUM_THREADS=1` in the image: **p95 28.8 ms** in the pipeline, 33 ms
+  round trip, on 600 replayed searches with the Qdrant server.
+- Removed: the 10 `powerbi_*.csv` exports and the outputs of the old dataset (perturbation charts, old EDA
+  charts, old embeddings, cleaned copies). The notebook regenerates what it still needs in Phase 6.
+- README rewritten for the Amazon catalog, USD results and the AI/data disclosure.
 
 ### Phase 6: Notebook and reports
 - Re-execute the notebook on the new data. Every phase gets four short labels: **What · Why the business cares ·

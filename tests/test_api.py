@@ -14,8 +14,10 @@ def test_search_get(client):
     body = r.json()
     assert body["original_query"] == "lgo under 30"
     assert body["corrected_query"] == "lego under 30"
-    assert len(body["products"]) <= 3
+    assert 0 < len(body["products"]) <= 3
     assert body["latency_ms"] >= 0
+    p = body["products"][0]
+    assert p["price"] <= 30 and p["product_url"].startswith("https://www.amazon.com/")
 
 
 def test_search_post_json_body(client):

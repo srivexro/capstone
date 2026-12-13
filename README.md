@@ -3,152 +3,123 @@
 
 [![tests](https://github.com/srivexro/capstone/actions/workflows/tests.yml/badge.svg)](https://github.com/srivexro/capstone/actions/workflows/tests.yml)
 
+Shoppers type "lgo under 30", "jblheadphones", "rucksack" or "track my order". A strict keyword search returns
+nothing for a quarter of answerable queries and loses the sale. This project builds a search pipeline that
+corrects, understands and answers those queries in under 30 ms, and measures what that is worth in US dollars.
+
+**Data.** 16,000 real products in 16 categories from the *Amazon Products Dataset 2023* (Kaggle, asaniczka,
+ODC-By licence). Search and click logs are **simulated** on that catalog (no retailer publishes its logs), so
+every KPI and ROI figure is an offline estimate, labelled as such everywhere.
+
 ## What's in this project
 
 ```
 capstone/
-├── README.md                          <- you are here
-├── requirements.txt                   <- Python dependencies for the API
-├── requirements-dev.txt               <- + pytest (tests)
-├── pytest.ini
 ├── data/
-│   ├── generate_data.py               <- synthetic data generator (seeded, reproducible)
-│   ├── generate_click_logs.py         <- query-aware click logs (v2, position-based click model)
-│   ├── products.csv, search_logs.csv, click_logs.csv
-│   ├── query_intent_labels.csv, synonym_dictionary.csv, typo_test_set.csv
-│   └── eval_queries.csv               <- 971 labelled evaluation queries (dev/test split)
-├── notebooks/
-│   └── Capstone_Full_Pipeline.ipynb   <- MAIN DELIVERABLE: Phases 1-16, fully executed, zero errors
+│   ├── prepare_catalog.py             <- Phase 1: Kaggle file -> 16,000-product catalog (data/raw/README.md)
+│   ├── generate_search_logs.py        <- Phase 2: simulated searches, clicks, intent labels, synonyms
+│   ├── products.csv, search_logs.csv, click_logs.csv, catalog_cleaning_log.csv
+│   ├── query_intent_labels.csv, synonym_dictionary.csv, typo_test_set.csv, brand_vocabulary.csv
+│   ├── eval_queries.csv               <- 651 evaluation queries, dev 324 / test 327
+│   ├── label_check/                   <- AI (Claude) relevance labels for 150 test queries
+│   └── simulation_truth/              <- what each simulated query really asked for (used only to evaluate)
 ├── app/
-│   ├── main.py                        <- FastAPI service (Phase 12)
-│   ├── search_engine.py               <- core pipeline logic (Phases 4-11), production-shaped
-│   └── search_engine_elasticsearch.py <- reference Elasticsearch backend (optional, Phase 9)
-├── frontend/                          <- Streamlit app: search demo + business/quality dashboard
-│   ├── streamlit_app.py               <- entry point (pages in frontend/views/)
-│   └── views/                         <- search, business impact + ROI calculator, search quality,
-│                                         zero results & unmet demand, system status
-├── evaluation/                        <- independent evaluation (Phase 16)
+│   ├── main.py                        <- FastAPI service
+│   ├── search_engine.py               <- the search pipeline
+│   ├── legacy_search.py               <- the old keyword search, as a baseline
+│   ├── train_intent.py                <- trains the FastText intent model
+│   └── search_engine_elasticsearch.py <- optional Elasticsearch backend
+├── evaluation/
 │   ├── oracle.py                      <- relevance grades from catalog attributes (not from the engine)
-│   ├── build_test_set.py              <- query families x perturbations + negatives
-│   ├── tune_threshold.py              <- relevance-gate threshold, tuned on dev only
-│   ├── run_evaluation.py              <- ablations, bootstrap CIs, business KPIs, ROI (test split)
-│   ├── metrics.py, business.py        <- IR metrics; click model + ROI scenarios
-├── tests/                             <- pytest: query understanding, search behaviour, API contract,
-│                                         evaluation metrics/oracle/ROI model
+│   ├── build_test_set.py              <- evaluation queries per query family, dev/test split
+│   ├── tune_threshold.py              <- relevance-gate settings, tuned on dev only
+│   ├── run_evaluation.py              <- ablation, significance, business KPIs, ROI (test split)
+│   ├── log_insights.py                <- log baseline, funnel, zero-result recovery for the dashboard
+│   ├── label_check.py                 <- AI label check: export and agreement (Cohen's kappa)
+│   ├── replay_traffic.py              <- sends logged searches to the API so Grafana shows live traffic
+│   └── common.py, metrics.py, business.py
+├── frontend/                          <- Streamlit: search demo + business dashboard (5 pages)
+├── docker/                            <- API + Qdrant + Streamlit (+ Prometheus + Grafana)
+├── tests/                             <- 86 pytest tests, run by GitHub Actions on every push
 ├── docs/
-│   ├── API.md                         <- API reference: endpoints, fields, errors, metrics, config
-│   └── openapi.json                   <- generated OpenAPI spec
-├── .github/workflows/tests.yml        <- CI: runs the test suite on every push and pull request
-├── docker/
-│   ├── Dockerfile                     <- search API image
-│   ├── Dockerfile.frontend            <- Streamlit image (no ML dependencies)
-│   ├── docker-compose.yml             <- API + Qdrant + frontend (+ optional Elasticsearch/Prometheus/Grafana)
-│   ├── prometheus.yml
-│   └── grafana/                       <- provisioning + dashboard JSON (Phase 14 monitoring)
-├── models/
-│   └── fasttext_intent.ftz            <- quantized FastText intent model used by the API (1.7 MB);
-│                                          the full ~400 MB .bin from notebook Phase 5 is git-ignored
-├── outputs/                           <- every chart/CSV the notebook and evaluation produce, incl. Power BI exports
-└── reports/
-    ├── Final_Report.md                <- Phase 18: full 19-section written report
-    ├── MBA_Business_Analysis.md       <- Phase 17: business case, ROI framework, risk matrix
-    └── DATA_DICTIONARY.md             <- field-level data dictionary
+│   ├── API.md, openapi.json           <- API reference
+│   ├── BUILD_PLAN.md                  <- rebuild plan and results per phase
+│   └── label_check/disagreements.md   <- where the AI labels and the oracle disagree
+├── models/fasttext_intent.ftz         <- quantized intent model (the .bin is git-ignored)
+├── notebooks/, reports/               <- being rebuilt on the new data (Phase 6)
+└── outputs/                           <- every CSV and chart the scripts produce
 ```
 
 ## How to run it
 
-### 1. The notebook (everything, Phases 1-16)
-```bash
-cd notebooks
-jupyter notebook Capstone_Full_Pipeline.ipynb
-# or, to re-run headless:
-jupyter nbconvert --to notebook --execute --inplace Capstone_Full_Pipeline.ipynb
-```
-
-### 2. The API, locally (no Docker)
+### 1. Install
 ```bash
 pip install torch --index-url https://download.pytorch.org/whl/cpu   # small CPU-only torch
-pip install -r requirements.txt
-DATA_DIR=data uvicorn app.main:app --reload --port 8000             # first start downloads the model
-# then:
-curl "http://localhost:8000/search?query=nik%20shose%20under%203000&top_k=5"
-curl "http://localhost:8000/health"
+pip install -r requirements-dev.txt                                 # API + tests
 ```
+The prepared catalog and logs are in git. To rebuild them from the Kaggle download, see `data/raw/README.md`.
 
-API reference: [`docs/API.md`](docs/API.md), or the interactive docs at `http://localhost:8000/docs`.
-
-### 3. Tests
+### 2. The API
 ```bash
-pip install -r requirements-dev.txt
-pytest                      # ~2 minutes; most of it is building the index once
+uvicorn app.main:app --port 8000          # first start embeds the catalog (a few minutes), then ~20 s
+curl "http://localhost:8000/search?query=lgo%20under%2030&top_k=5"
 ```
-64 tests cover spelling correction (including words that must *not* be corrected), constraint
-extraction, help-question routing, search behaviour (filters, relaxation, out-of-catalog answers),
-the API contract (validation, metrics, the dev-only rebuild endpoint) and the evaluation/ROI maths.
-GitHub Actions runs them on every push.
+Reference: [`docs/API.md`](docs/API.md), interactive docs at `http://localhost:8000/docs`.
 
-### 4. The frontend (search demo + dashboard)
+### 3. The frontend (search demo + business dashboard)
 ```bash
 pip install -r frontend/requirements.txt
-streamlit run frontend/streamlit_app.py          # http://localhost:8501
+streamlit run frontend/streamlit_app.py   # http://localhost:8501
 ```
-It calls the API at `SEARCH_API_URL` (default `http://localhost:8000`). If no API is running it builds the
-search engine in-process, so the demo also works on its own. Dashboard pages read the CSVs in `outputs/`.
+It calls the API at `SEARCH_API_URL` (default `http://localhost:8000`); without a running API it builds the
+engine in-process. Pages: Search · Business impact (with an ROI what-if calculator) · Search quality ·
+Zero results & demand · System.
 
-### 5. Evaluation only (~4 minutes)
+### 4. Everything in Docker, with monitoring
 ```bash
-python -m evaluation.build_test_set     # data/eval_queries.csv
-python -m evaluation.tune_threshold     # dev split only
-python -m evaluation.run_evaluation     # test split -> outputs/eval_*, business_kpi_*, roi_*, powerbi_*
-```
-
-### 6. Everything, via Docker (API + Qdrant server)
-```bash
-docker compose -f docker/docker-compose.yml up --build
-# frontend http://localhost:8501 · API docs http://localhost:8000/docs
-# add monitoring (Prometheus :9090, Grafana :3000 with the dashboard pre-loaded):
 docker compose -f docker/docker-compose.yml --profile monitoring up --build
+# frontend :8501 · API docs :8000/docs · Grafana :3000 (dashboard pre-loaded) · Prometheus :9090
+python -m evaluation.replay_traffic --n 600 --rate 10    # live traffic for the Grafana dashboard
+```
+
+### 5. Tests and evaluation
+```bash
+pytest                                     # 86 tests, ~2 minutes
+python -m app.train_intent                 # FastText intent model
+python -m evaluation.build_test_set        # data/eval_queries.csv
+python -m evaluation.tune_threshold        # dev split only
+python -m evaluation.run_evaluation        # test split -> outputs/eval_*, business_kpi_*, roi_* (~4 min)
+python -m evaluation.log_insights          # outputs/log_kpis, search_funnel, zero_result_recovery_log
+python -m evaluation.label_check score     # AI label agreement
 ```
 
 ## Tech stack: brief vs. implementation
 
-| Problem Statement 13 asks for | Implemented with | Notes |
+| Problem Statement 13 asks for | Implemented with |
+|---|---|
+| Typo correction (SymSpell) | `symspellpy` with a catalog + query-log dictionary and word segmentation ("jblheadphones"); common English words are never "corrected" |
+| Intent classification (FastText) | `fasttext`, quantized model (brands replaced by a placeholder so it generalises) + rules for help questions |
+| Dense (DPR-style) vector search, HuggingFace | Sentence-Transformers `multi-qa-MiniLM-L6-cos-v1` (384-d), hybrid with BM25 and synonyms |
+| Qdrant / Pinecone | Qdrant server in Docker (`QDRANT_HOST`); exact NumPy search locally |
+| FastAPI, sub-30 ms | FastAPI; p95 ≈ 25 ms in-process on the test queries |
+| Docker, Grafana | Compose stack with Prometheus + Grafana (provisioned dashboard); Streamlit is the business dashboard |
+
+## Results (OFFLINE, 327 held-out test queries)
+
+| | Old keyword search | New pipeline |
 |---|---|---|
-| Typo correction (SymSpell) | `symspellpy`, catalog + cleaned query-log dictionary, word segmentation for glued queries ("nikemen") | 96.3% on `data/typo_test_set.csv` |
-| Intent classification (FastText) | `fasttext`, quantized model `models/fasttext_intent.ftz` (1.7 MB) + rule overrides for service queries | Service queries are routed to help pages |
-| Dense (DPR-style) vector search with HuggingFace Sentence-Transformers | `sentence-transformers/multi-qa-MiniLM-L6-cos-v1` bi-encoder (384-d) | Set `EMBEDDING_BACKEND=tfidf` for an offline fallback |
-| Qdrant / Pinecone | Qdrant: embedded `:memory:` locally, real server via docker-compose (`QDRANT_HOST`) | Brand/colour/price/gender filters pushed down as payload filters in server mode |
-| FastAPI + Elasticsearch/Pinecone, sub-30 ms | FastAPI; in-process BM25 for the keyword side (`app/search_engine_elasticsearch.py` is an optional ES backend) | p95 ~18 ms in-process; 29.4 ms on the Docker stack with a Qdrant server |
-| Docker, Grafana | `docker/` compose stack: API + Qdrant + Streamlit frontend (+ Prometheus + Grafana with an auto-provisioned dashboard) | |
-| Frontend / dashboard (architecture: … → API → Frontend/Dashboard) | Streamlit (`frontend/`): shopper search page showing what the pipeline did, plus business-impact, ROI-calculator, search-quality and unmet-demand dashboards | Power BI CSV exports in `outputs/powerbi_*.csv` as well |
+| nDCG@10 | 0.52 | **0.85** (+0.33, 95% CI 0.28–0.38) |
+| Precision@10 | 0.59 | **0.91** |
+| Answerable queries returning nothing | 24.5% | **1.5%** |
+| Unsold products given an honest empty page | 40% | **80%** |
+| Help questions routed to a help page | 0% | **97%** |
 
-### Search pipeline (`app/search_engine.py`)
-normalize → SymSpell correction / segmentation → FastText intent (service queries → `redirect`) →
-constraint extraction (brand, colour, gender, price range; brand aliases like "iphone") →
-hybrid retrieval (Qdrant dense + BM25/coverage with synonym expansion) → relevance gate →
-recovery chain (relax price → colour → brand → gender; otherwise `zero_result_reason="out_of_catalog"`) →
-ranking `0.7·relevance + 0.15·in_stock + 0.15·smoothed purchase rate`.
+Replaying all 50,000 logged searches through a click model calibrated to the log: CTR 57.1% → 69.3%,
+conversion 9.5% → 12.1% (SIMULATED). With only 10% / 25% / 50% of that lift assumed to survive a live test,
+payback is 2.3 / 0.5 / 0.2 months; break-even needs a 0.06 pp conversion lift. Details: `docs/BUILD_PLAN.md`.
 
-Every response explains itself: `corrections`, `intent`, `constraints`, `relaxed_constraints`,
-`recovery_applied`, `recovery_steps`, `zero_result_reason`, `redirect`. Interactive docs: `/docs`.
+## Data and AI disclosure
 
-## Results (SIMULATED / OFFLINE, test split of 495 queries)
-
-| | Legacy keyword search | New pipeline |
-|---|---|---|
-| nDCG@10 | 0.585 | **0.879** (+0.29, 95% CI 0.26–0.33) |
-| Precision@10 / MRR | 0.40 / 0.64 | **0.80 / 0.93** |
-| Answerable queries returning nothing | 21.1% | **3.4%** |
-| Help questions routed to help pages | 0% | **100%** |
-| Out-of-catalog queries given an honest empty page | 64.7% | 64.7% (82% on dev; below target, see report) |
-| Simulated conversion per search (calibrated click model) | 11.8% | **14.0%** |
-
-Break-even needs a live conversion lift of only ~0.05–0.08 pp. Details: `reports/Final_Report.md` §12–13,
-`reports/MBA_Business_Analysis.md` §4.
-
-## Data & results disclaimer
-
-All data is synthetic (see `data/generate_data.py`, `data/generate_click_logs.py` and `reports/DATA_DICTIONARY.md`). All reported
-metrics are computed from that synthetic data by the notebook and `evaluation/` and are explicitly labeled
-**SIMULATED / EXAMPLE RESULTS** throughout — they demonstrate the method, not a real business outcome. No
-revenue or conversion-lift claim is made anywhere without a specific, reproducible number from the notebook.
+Catalog: real Amazon US product listings (September 2023), credited above under ODC-By. Search and click logs:
+simulated by `data/generate_search_logs.py`. Relevance for evaluation: an attribute-based oracle, checked against
+relevance labels written by an AI model (Claude) on 150 test queries, disclosed as AI labels, not human ones.

@@ -2,8 +2,8 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Dynamic E-Commerce Search & Zero-Result Query Resolution API",
-    "description": "\nProduct search that turns misspelled, glued, colloquial or constraint-laden queries into relevant\nresults, and answers honestly when it can't.\n\n**Pipeline**: normalize → SymSpell spelling correction and word segmentation → intent\n(FastText + rules; help questions get a `redirect`) → brand / colour / gender / price filters →\nhybrid retrieval (Sentence-Transformers in Qdrant + BM25 with synonyms) → relevance gate →\nfilter relaxation or an `out_of_catalog` answer → ranking.\n\nEvery response explains what happened: `corrections`, `intent`, `constraints`,\n`relaxed_constraints`, `recovery_steps`, `zero_result_reason`, `redirect`.\n\nAll data is synthetic (MBA capstone, Problem Statement 13).\n",
-    "version": "2.1.0"
+    "description": "\nProduct search that turns misspelled, glued, colloquial or constraint-laden queries into relevant\nresults, and answers honestly when it can't.\n\n**Pipeline**: normalize \u2192 SymSpell spelling correction and word segmentation \u2192 intent\n(FastText + rules; help questions get a `redirect`) \u2192 brand / colour / gender / price filters \u2192\nhybrid retrieval (Sentence-Transformers in Qdrant + BM25 with synonyms) \u2192 relevance gate \u2192\nfilter relaxation or an `out_of_catalog` answer \u2192 ranking.\n\nEvery response explains what happened: `corrections`, `intent`, `constraints`,\n`relaxed_constraints`, `recovery_steps`, `zero_result_reason`, `redirect`.\n\nCatalog: 16,000 real products from the Amazon US 2023 dataset (16 categories, ODC-By licence); search and click logs are simulated (MBA capstone, Problem Statement 13).\n",
+    "version": "3.0.0"
   },
   "paths": {
     "/metrics": {
@@ -69,15 +69,19 @@
             "examples": {
               "typo": {
                 "summary": "Typo + price",
-                "value": "nik shose under 3000"
+                "value": "lgo under 30"
               },
               "glued": {
                 "summary": "Glued words",
-                "value": "nikemen"
+                "value": "jblheadphones"
               },
               "filters": {
                 "summary": "Colour + gender",
                 "value": "black backpack for men"
+              },
+              "synonym": {
+                "summary": "Everyday word",
+                "value": "rucksack"
               },
               "service": {
                 "summary": "Help question",
@@ -85,7 +89,7 @@
               },
               "out_of_catalog": {
                 "summary": "Not sold here",
-                "value": "washing machine 9kg"
+                "value": "lawn mower"
               }
             }
           },
@@ -224,7 +228,31 @@
           "score": {
             "type": "number",
             "title": "Score",
-            "description": "Final ranking score (relevance + availability + purchase rate)"
+            "description": "Final ranking score: 0.70 relevance + 0.15 in stock + 0.15 popularity"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url",
+            "description": "Product image (Amazon CDN)"
+          },
+          "product_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Url",
+            "description": "Product page on amazon.com"
           }
         },
         "type": "object",
@@ -266,7 +294,7 @@
         "title": "SearchRequest",
         "examples": [
           {
-            "query": "nik shose under 3000",
+            "query": "lgo under 30",
             "top_k": 5
           }
         ]

@@ -7,3 +7,5 @@ notebooks/
 outputs/
 reports/
 models/*.bin
+data/raw/
+data/__pycache__/
