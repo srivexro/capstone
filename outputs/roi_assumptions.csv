@@ -1,0 +1,14 @@
+assumption,value
+monthly_searches,2000000.0
+build_cost_inr,2500000.0
+monthly_run_cost_inr,250000.0
+discount_rate_annual,0.12
+horizon_months,36.0
+"average_order_value_inr (median purchased price, click logs)",3680.0
+simulated_conversion_lift_pp,2.21
+Conservative: realisation,0.1
+Conservative: contribution_margin,0.08
+Base: realisation,0.25
+Base: contribution_margin,0.12
+Optimistic: realisation,0.5
+Optimistic: contribution_margin,0.15

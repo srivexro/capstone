@@ -1,5 +1,5 @@
 component,metric,value_%,test_set_size
-SymSpell Typo Correction,Accuracy,91.46,82
-FastText Intent Classifier,Accuracy,96.81,94
-Zero-Result Recovery,Recovery Rate,13.04,23
-End-to-End API (Phase 14 monitoring sample),Error Rate,0.0,300
+SymSpell typo correction,Accuracy,96.34,82
+FastText intent classifier (quantized),Accuracy,96.81,94
+Service-query routing,Routed correctly,100.0,9
+Out-of-catalog detection,Correct zero results,64.706,17

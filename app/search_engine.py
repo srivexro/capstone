@@ -51,8 +51,10 @@ COLLECTION = os.getenv("QDRANT_COLLECTION", "products")
 
 MAX_VALID_PRICE = 300_000
 # Minimum cosine similarity for a dense-only hit to count as relevant. Below this the query is
-# treated as out-of-catalog demand instead of returning unrelated products.
-SEMANTIC_THRESHOLD = float(os.getenv("SEMANTIC_THRESHOLD", "0.45"))
+# treated as out-of-catalog demand instead of returning unrelated products. Tuned on the dev split
+# of data/eval_queries.csv (evaluation/tune_threshold.py): best dev nDCG@10 while still answering
+# >= 80% of out-of-catalog queries with an honest empty result.
+SEMANTIC_THRESHOLD = float(os.getenv("SEMANTIC_THRESHOLD", "0.35"))
 MIN_KEYWORD_COVERAGE = 0.5
 CANDIDATE_POOL = 100
 
@@ -79,8 +81,8 @@ SERVICE_ROUTES = [
     ({"track", "tracking", "order", "orders", "cancel", "cancellation"}, "/help/orders"),
     ({"refund", "refunds"}, "/help/refunds"),
     ({"return", "returns", "policy"}, "/help/returns"),
+    ({"emi", "payment", "payments", "cod", "cash"}, "/help/payments"),
     ({"delivery", "shipping", "charges"}, "/help/delivery"),
-    ({"emi", "payment", "payments", "cod"}, "/help/payments"),
     ({"exchange"}, "/help/exchange"),
     ({"customer", "care", "support", "helpline", "contact"}, "/help/contact"),
 ]
@@ -107,6 +109,22 @@ def _tokens(s: str):
 
 def _human_category(cat: str) -> str:
     return cat.replace("-", " ").lower()
+
+
+@dataclass(frozen=True)
+class Features:
+    """Pipeline switches, used for ablation studies (all on in production)."""
+    spelling: bool = True          # SymSpell correction + word segmentation
+    intent_routing: bool = True    # service queries -> help-centre redirect
+    filters: bool = True           # brand/colour/gender/price constraints as hard filters
+    synonyms: bool = True          # controlled synonym expansion (lexical side)
+    dense: bool = True             # Sentence-Transformers / Qdrant semantic retrieval
+    relevance_gate: bool = True    # refuse weak matches -> "out_of_catalog" instead of junk
+    relaxation: bool = True        # drop filters one by one when nothing matches
+    behavior: bool = True          # purchase-rate signal in the final ranking
+
+
+ALL_FEATURES = Features()
 
 
 @dataclass
@@ -148,6 +166,7 @@ class SearchEngine:
         self.embedding_backend = embedding_backend
         self.products = self._clean_products(products)
         self.n_products = len(self.products)
+        self.semantic_threshold = SEMANTIC_THRESHOLD
         self.qdrant_server_mode = bool(QDRANT_HOST)
         self.qdrant = (QdrantClient(host=QDRANT_HOST, port=QDRANT_PORT, grpc_port=QDRANT_GRPC_PORT,
                                     prefer_grpc=QDRANT_PREFER_GRPC) if QDRANT_HOST
@@ -217,7 +236,9 @@ class SearchEngine:
         # single-letter brands (e.g. "W") are too ambiguous to detect inside free text
         self.detectable_brands = sorted((b for b in self.brand_canonical if len(b) > 1),
                                         key=len, reverse=True)
-        self.glued_brands = [b for b in self.detectable_brands if " " not in b and len(b) >= 2]
+        # brand as typed without spaces -> canonical brand ("uspolo" -> "us polo")
+        self.glued_brands = {b.replace(" ", ""): b for b in self.detectable_brands if len(b) >= 2}
+        self.title_vocab = set(_tokens(" ".join(p["match_text"])))
         self.catalog_vocab = set(_tokens(" ".join(p["product_text"])))
         self.match_token_sets = [set(_tokens(t)) for t in p["match_text"]]
         return p
@@ -295,7 +316,10 @@ class SearchEngine:
 
     def _load_intent_model(self):
         self.intent_model = None
-        candidates = [INTENT_MODEL_PATH, os.path.join("models", "fasttext_intent.bin")]
+        project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        candidates = [INTENT_MODEL_PATH,
+                      os.path.join(project_root, "models", "fasttext_intent.ftz"),
+                      os.path.join(project_root, "models", "fasttext_intent.bin")]
         for path in candidates:
             if os.path.exists(path):
                 try:
@@ -397,11 +421,13 @@ class SearchEngine:
         hits = self.sym_spell.lookup(tok, Verbosity.TOP, max_edit_distance=self._max_ed(tok))
         if hits and hits[0].distance <= 1:
             return hits[0].term, "spelling"
+        if tok in self.glued_brands:                 # multi-word brand typed without spaces
+            return self.glued_brands[tok], "segmentation"
         # brand glued to the next word: "nikemen", "h&mjwomen", "pondsdskincare"
         if _depth == 0:
-            for b in self.glued_brands:
-                if tok.startswith(b) and len(tok) - len(b) >= 3:
-                    rest, _ = self._correct_token(tok[len(b):], _depth=1)
+            for glued, b in sorted(self.glued_brands.items(), key=lambda kv: -len(kv[0])):
+                if tok.startswith(glued) and len(tok) - len(glued) >= 3:
+                    rest, _ = self._correct_token(tok[len(glued):], _depth=1)
                     if all(w in self.known_vocab for w in rest.split()):
                         return f"{b} {rest}", "segmentation"
         # other glued words: "metroosandals" -> "metro sandals"
@@ -476,7 +502,7 @@ class SearchEngine:
         if not toks & SERVICE_TOKENS:
             return None
         # Only a service query if it has no product-ish content (brand / product word).
-        product_words = {t for t in toks if t in self.catalog_vocab and t not in SERVICE_TOKENS
+        product_words = {t for t in toks if t in self.title_vocab and t not in SERVICE_TOKENS
                          and t not in STOPWORDS and t not in {"care", "offer", "status", "number",
                                                                "options", "charges", "how"}}
         if product_words:
@@ -517,11 +543,18 @@ class SearchEngine:
             conf = conf if source == "fasttext" else 1.0
         return label, conf, source, None
 
-    def parse(self, raw_query: str) -> ParsedQuery:
+    def parse(self, raw_query: str, f: Features = ALL_FEATURES) -> ParsedQuery:
         normalized = normalize_text(raw_query)
-        corrected, corrections = self.correct_query(normalized)
+        corrected, corrections = self.correct_query(normalized) if f.spelling else (normalized, {})
         constraints, core = self.extract_constraints(corrected)
         intent, conf, source, route = self.predict_intent(corrected, constraints, core)
+        if not f.intent_routing and route:
+            intent, route = "product_search", None
+        if not f.filters:
+            # no query understanding: every word is just a keyword
+            constraints = Constraints()
+            core = [t for t in corrected.split() if t not in STOPWORDS and t not in PRICE_WORDS
+                    and not t.isdigit()]
         pq = ParsedQuery(raw=raw_query, normalized=normalized, corrected=corrected,
                          corrections=corrections, constraints=constraints, core_tokens=core,
                          intent=intent, intent_confidence=round(conf, 3), intent_source=source,
@@ -587,20 +620,26 @@ class SearchEngine:
         return groups
 
     def keyword_scores(self, core_tokens, use_synonyms: bool = True):
-        """Returns (coverage, bm25) arrays. coverage = share of query terms found in a product's
-        title/brand/type/category/colour; a term matches via any of its synonyms if enabled."""
+        """Returns (coverage, bm25, head_hit) arrays. coverage = share of query terms found in a
+        product's title/brand/type/category/colour (a term also matches via its synonyms);
+        head_hit = the query's head noun (last non-numeric term) matched."""
         n = self.n_products
         if not core_tokens:
-            return np.ones(n), np.zeros(n)
+            return np.ones(n), np.zeros(n), np.ones(n, dtype=bool)
         groups = self._expand(core_tokens) if use_synonyms else [{t} for t in core_tokens]
         coverage = np.zeros(n)
-        for g in groups:
+        head_hit = np.ones(n, dtype=bool)
+        head_idx = max((i for i, g in enumerate(groups) if not any(t.isdigit() for t in g)), default=None)
+        for i, g in enumerate(groups):
             g_tokens = [set(_tokens(term)) for term in g]
-            coverage += np.array([any(gt <= toks for gt in g_tokens) for toks in self.match_token_sets])
+            hit = np.array([any(gt <= toks for gt in g_tokens) for toks in self.match_token_sets])
+            coverage += hit
+            if i == head_idx:
+                head_hit = hit
         coverage /= len(groups)
         bm25_terms = sorted({t for g in groups for term in g for t in _tokens(term)})
         bm25 = self.bm25.get_scores(bm25_terms)
-        return coverage, bm25
+        return coverage, bm25, head_hit
 
     def keyword_search(self, query: str, top_k: int = 10) -> pd.DataFrame:
         """Legacy-style lexical baseline: BM25 on the raw normalized query, no understanding."""
@@ -614,26 +653,34 @@ class SearchEngine:
         """How many products a strict keyword engine (all words must match, no typo fixing, no
         synonyms) would return for the raw query. 0 here = a classic zero-result search."""
         c, core = self.extract_constraints(normalize_text(raw_query))
-        coverage, _ = self.keyword_scores(core, use_synonyms=False)
+        coverage, _, _ = self.keyword_scores(core, use_synonyms=False)
         return int(((coverage >= 1.0) & self._filter_mask(c)).sum())
 
-    def _retrieve(self, pq: ParsedQuery, constraints: Constraints, query_vec, price_target=None):
+    def _retrieve(self, pq: ParsedQuery, constraints: Constraints, query_vec, price_target=None,
+                  f: Features = ALL_FEATURES):
         mask = self._filter_mask(constraints)
         if not mask.any():
             return None
-        coverage, bm25 = self.keyword_scores(pq.core_tokens)
-        sem = np.full(self.n_products, np.nan)
-        for pid, score in self.vector_search(query_vec, constraints).items():
-            sem[pid] = score
-        # exact cosine for every candidate not returned by the ANN call (cheap: vectors in memory)
-        missing = np.isnan(sem)
-        sem[missing] = self.product_embeddings[missing] @ query_vec
-        sem = np.clip(sem, 0, 1)
+        coverage, bm25, head_hit = self.keyword_scores(pq.core_tokens, use_synonyms=f.synonyms)
+        if f.dense:
+            sem = np.full(self.n_products, np.nan)
+            for pid, score in self.vector_search(query_vec, constraints).items():
+                sem[pid] = score
+            # exact cosine for every candidate not returned by the ANN call (vectors are in memory)
+            missing = np.isnan(sem)
+            sem[missing] = self.product_embeddings[missing] @ query_vec
+            sem = np.clip(sem, 0, 1)
+        else:
+            sem = np.zeros(self.n_products)
 
-        if pq.core_tokens:
-            lexical_ok = coverage >= MIN_KEYWORD_COVERAGE
-            semantic_ok = sem >= SEMANTIC_THRESHOLD
+        if pq.core_tokens and f.relevance_gate:
+            # the head noun (last word: "electric *scooter*") must match, not just a modifier
+            lexical_ok = (coverage >= MIN_KEYWORD_COVERAGE) & head_hit
+            semantic_ok = (sem >= self.semantic_threshold) if f.dense else np.zeros(self.n_products, bool)
             candidates = mask & (lexical_ok | semantic_ok)
+        elif pq.core_tokens:
+            # no gate: anything with any lexical or semantic signal is shown (legacy behaviour)
+            candidates = mask & ((bm25 > 0) | (sem > 0))
         else:
             candidates = mask.copy()       # pure filter query: "nike", "red", "under 3000"
         if not candidates.any():
@@ -641,9 +688,10 @@ class SearchEngine:
 
         bm25_max = bm25[candidates].max() if bm25[candidates].max() > 0 else 1.0
         keyword = coverage * (0.5 + 0.5 * bm25 / bm25_max)
-        relevance = W_SEMANTIC * sem + W_KEYWORD * keyword
-        final = (W_RELEVANCE * relevance + W_AVAILABILITY * self.products["in_stock"].to_numpy()
-                 + W_BEHAVIOR * self.behavior)
+        relevance = W_SEMANTIC * sem + W_KEYWORD * keyword if f.dense else keyword
+        final = W_RELEVANCE * relevance + W_AVAILABILITY * self.products["in_stock"].to_numpy()
+        if f.behavior:
+            final = final + W_BEHAVIOR * self.behavior
         if price_target is not None:
             # price filter was relaxed: prefer items closest to the requested range
             lo, hi = price_target
@@ -658,14 +706,15 @@ class SearchEngine:
         df["keyword_score"] = keyword[idx]
         df["relevance"] = relevance[idx]
         df["final_score"] = final[idx]
-        df["_semantic_only"] = ~(coverage[idx] >= MIN_KEYWORD_COVERAGE)
+        df["_semantic_only"] = ~((coverage[idx] >= MIN_KEYWORD_COVERAGE) & head_hit[idx])
         return df.sort_values("final_score", ascending=False)
 
     # ======================================================================= main entry point
-    def search(self, raw_query: str, top_k: int = 10) -> dict:
+    def search(self, raw_query: str, top_k: int = 10, features: Optional[Features] = None) -> dict:
         if not self._indexed:
             raise RuntimeError("Call build_index() first")
-        pq = self.parse(raw_query)
+        f = features or ALL_FEATURES
+        pq = self.parse(raw_query, f)
         base = {
             "normalized_query": pq.normalized, "corrected_query": pq.corrected,
             "corrections": pq.corrections, "intent": pq.intent,
@@ -681,14 +730,14 @@ class SearchEngine:
         # Constraints are enforced as filters, so the dense model only has to match the *product*
         # part of the query ("red saree" -> "saree"); otherwise colour/brand words inflate similarity.
         semantic_text = " ".join(pq.core_tokens) or pq.corrected or pq.normalized
-        query_vec = self.embed(semantic_text)[0]
+        query_vec = self.embed(semantic_text)[0] if f.dense else None
         steps = list(pq.steps)
 
         # Recovery chain: strict constraints -> relax price -> colour -> brand -> gender
         constraints = Constraints(**pq.constraints.__dict__)
-        results = self._retrieve(pq, constraints, query_vec)
+        results = self._retrieve(pq, constraints, query_vec, f=f)
         relaxed, price_target = [], None
-        for attr in ("price", "color", "brand", "gender"):
+        for attr in ("price", "color", "brand", "gender") if f.relaxation else ():
             if results is not None and len(results):
                 break
             if attr == "price":
@@ -701,7 +750,7 @@ class SearchEngine:
                     continue
                 setattr(constraints, attr, None)
             relaxed.append(attr)
-            results = self._retrieve(pq, constraints, query_vec, price_target)
+            results = self._retrieve(pq, constraints, query_vec, price_target, f=f)
         if relaxed:
             steps.append("constraint_relaxation")
 
@@ -733,5 +782,5 @@ class SearchEngine:
         return base
 
     # convenience for notebooks/evaluation: ranked product_id list
-    def search_ids(self, raw_query: str, top_k: int = 10):
-        return [p["product_id"] for p in self.search(raw_query, top_k=top_k)["products"]]
+    def search_ids(self, raw_query: str, top_k: int = 10, features: Optional[Features] = None):
+        return [p["product_id"] for p in self.search(raw_query, top_k=top_k, features=features)["products"]]

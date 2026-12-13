@@ -1,0 +1,4 @@
+system,ctr_pct,bounce_rate_pct,conversion_rate_pct,zero_result_rate_pct,zero_result_answerable_pct,zero_result_honest_pct,irrelevant_results_shown_pct,service_queries_routed_pct,calibration
+"Legacy keyword search (BM25, any word)",66.11,33.89,11.77,8.46,2.7,5.76,4.9,0.0,"alpha=0.472, beta=0.110; legacy matched to observed CTR 66.1% and conversion 11.8%"
+Full pipeline (TF-IDF/LSA embeddings),71.55,28.45,13.91,6.91,2.07,4.84,5.82,3.58,"alpha=0.472, beta=0.110; legacy matched to observed CTR 66.1% and conversion 11.8%"
+Full pipeline (Sentence-Transformers),72.1,27.9,13.98,9.56,2.07,7.49,3.17,3.58,"alpha=0.472, beta=0.110; legacy matched to observed CTR 66.1% and conversion 11.8%"

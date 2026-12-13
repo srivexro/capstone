@@ -1,24 +1,24 @@
-query,failure_cause,recovery_applied,result_count_after_recovery
-delivery charges,non_product_service_query,False,0
-return policy,non_product_service_query,False,0
-washing machine 9kg,out_of_catalog_demand,False,0
-vr headset pro max,out_of_catalog_demand,True,10
-iphone 20,other_zero_result,False,0
-graphics card rtx 6090,likely_typo_or_vocab_gap,False,0
-drone with 8k camera,out_of_catalog_demand,True,10
-track my order,non_product_service_query,False,0
-ps7 console,out_of_catalog_demand,False,0
-smartwatch series 12,likely_typo_or_vocab_gap,False,0
-exchange offer,non_product_service_query,False,0
-macbook m5,out_of_catalog_demand,False,0
-emi options,non_product_service_query,False,0
-refund status,non_product_service_query,False,0
-pondsdskincare under 1560,likely_typo_or_vocab_gap,False,0
-h mjwomen,other_zero_result,True,9
-laptot under 207576,likely_typo_or_vocab_gap,False,0
-lgugage under 792,likely_typo_or_vocab_gap,False,0
-laptp under 224412,likely_typo_or_vocab_gap,False,0
-audiio under 13788,likely_typo_or_vocab_gap,False,0
-nikemen,out_of_catalog_demand,False,0
-metroosandals,out_of_catalog_demand,False,0
-lapmop under 79992,likely_typo_or_vocab_gap,False,0
+query,frequency,failure_cause,corrected_query,outcome,top_result
+delivery charges,38,non_product_service_query,delivery charges,redirected to help,
+return policy,37,non_product_service_query,return policy,redirected to help,
+washing machine 9kg,36,out_of_catalog_demand,washing machine 9kg,honest out-of-catalog,
+vr headset pro max,34,out_of_catalog_demand,vr headset pro max,honest out-of-catalog,
+iphone 20,34,other_zero_result,iphone 20,answered with products,Apple Flagship Phone - Green
+graphics card rtx 6090,29,likely_typo_or_vocab_gap,graphics car rtx 6090,honest out-of-catalog,
+drone with 8k camera,29,out_of_catalog_demand,drone with 8k camera,honest out-of-catalog,
+track my order,25,non_product_service_query,track my order,redirected to help,
+ps7 console,24,out_of_catalog_demand,ps7 console,honest out-of-catalog,
+smartwatch series 12,24,likely_typo_or_vocab_gap,smartwatch series 12,answered with products,Apple Ultrabook - Silver
+exchange offer,24,non_product_service_query,exchange offer,redirected to help,
+macbook m5,24,out_of_catalog_demand,macbook m5,answered with products,Acer Laptop - Silver
+emi options,23,non_product_service_query,emi options,redirected to help,
+refund status,20,non_product_service_query,refund status,redirected to help,
+pondsdskincare under 1560,13,likely_typo_or_vocab_gap,ponds skincare under 1560,answered with products,Ponds Face Cream
+h mjwomen,11,other_zero_result,h women,answered with products,H&M Jacket - Yellow
+laptot under 207576,10,likely_typo_or_vocab_gap,laptop under 207576,answered with products,Acer Laptop - Silver
+lgugage under 792,10,likely_typo_or_vocab_gap,luggage under 792,answered with products,American Tourister Trolley Bag - Red
+laptp under 224412,9,likely_typo_or_vocab_gap,laptop under 224412,answered with products,Acer Laptop - Silver
+audiio under 13788,9,likely_typo_or_vocab_gap,audio under 13788,answered with products,Noise Bluetooth Speaker - Black
+nikemen,8,out_of_catalog_demand,nike men,answered with products,Nike Sandals - White
+metroosandals,8,out_of_catalog_demand,metro sandals,answered with products,Metro Sandals - Pink
+lapmop under 79992,8,likely_typo_or_vocab_gap,laptop under 79992,answered with products,Apple Gaming Laptop - Grey

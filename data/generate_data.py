@@ -11,7 +11,8 @@ from datetime import datetime, timedelta
 random.seed(42)
 np.random.seed(42)
 
-OUT = "/home/claude/capstone/data"
+import os
+OUT = os.path.dirname(os.path.abspath(__file__))   # writes next to this script (data/)
 
 # ---------------------------------------------------------------------------
 # 1. CATALOG DEFINITION
@@ -231,6 +232,10 @@ print("search_logs.csv:", search_logs.shape, "| zero-result rate:",
 
 # ---------------------------------------------------------------------------
 # 4. CLICK LOGS (only for searches with clicked == 1)
+# NOTE: v1 below picks clicked products at random (unrelated to the query). It is kept so the random
+# stream for sections 5-7 stays identical; data/generate_click_logs.py then overwrites click_logs.csv
+# with a query-aware position-based click model (v2). Run both:
+#     python data/generate_data.py && python data/generate_click_logs.py
 # ---------------------------------------------------------------------------
 click_rows = []
 cid = 1

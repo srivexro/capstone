@@ -1,125 +1,138 @@
 # Phase 17 — MBA Business Analysis
 ## Dynamic E-Commerce Search & Zero-Result Query Resolution System
 
-> All figures in this document are drawn from the synthetic dataset and offline experiments in
-> `notebooks/Capstone_Full_Pipeline.ipynb`. They are **illustrative of the method**, not a claim about
-> any real company's revenue. No business improvement is asserted without a corresponding measured
-> number from that notebook, and every such number is a **simulated/offline result**, not a live A/B test.
+> All figures come from the synthetic dataset and offline experiments in `notebooks/Capstone_Full_Pipeline.ipynb`
+> and `evaluation/`. They are **simulated / offline results**, not live A/B-test outcomes. Every assumption behind
+> a rupee figure is listed in `outputs/roi_assumptions.csv` and in Section 4.
 
 ---
 
 ## 1. Business Problem
 
-Search is the primary demand-capture mechanism on an e-commerce platform: a customer who cannot find
-what they are looking for either buys nothing or buys from a competitor. Our baseline analysis
-(Phase 3 EDA) found:
+Search is the primary demand-capture surface of an e-commerce platform: a shopper who searches has already
+decided what they want. If search fails, they buy nothing or buy elsewhere. Phase 3 EDA of the historical log found:
 
-- **Zero-Result Rate: 7.75%** of all cleaned historical searches returned nothing.
-- Of the *unique* zero-result queries, roughly a third were attributable to **spelling/vocabulary
-  mismatches** (fixable by search technology), a third to **non-product/service intents** (customers
-  looking for order-tracking or policy help, not a product — a routing problem, not a search-quality
-  problem), and the remainder to **out-of-catalog demand** (the platform genuinely does not sell what
-  was searched for — a merchandising signal, not an engineering one).
+- **Zero-result rate 7.75%** of 6,285 cleaned searches.
+- **Bounce rate 33.9%**: a third of searches end without a single click, even when results are shown.
+- **Conversion 11.8%** of searches end in a purchase.
 
-## 2. Root Causes (by segment)
+## 2. Root Causes and Owners
 
-| Root cause | Evidence | Who owns the fix |
-|---|---|---|
-| Spelling errors / typos | `likely_typo_or_vocab_gap` share of zero-result volume (Phase 3.5) | Search/NLP team (Phase 4: SymSpell) |
-| Vocabulary mismatch (customer word ≠ catalog word) | Same segment; confirmed via embedding nearest-neighbor test (Phase 7) | Search/NLP team (Phases 6–9) |
-| Query misclassified as product search when it is a service question | `non_product_service_query` segment | Search/NLP team (Phase 5) + CX/Support (routing target) |
-| Genuine assortment gap | `out_of_catalog_demand` segment — recovery pipeline correctly returns nothing | Merchandising / category management |
+| Root cause | Example | Share of historical zero-result volume* | Owner | Fix |
+|---|---|---|---|---|
+| Typos, glued words, vocabulary gaps | "nikemen", "laptot", "audiio" | ~35% | Search / NLP | SymSpell, segmentation, synonyms, dense retrieval |
+| Help questions typed into product search | "track my order", "return policy" | ~34% | CX + Search | Intent routing → help pages |
+| Products the store does not sell | "washing machine 9kg", "ps7 console" | ~31% | Merchandising | Honest empty page + demand log |
+
+\*Outcome of replaying every historical zero-result query through the new pipeline (`outputs/zero_result_recovery_log.csv`).
+
+Only the first row is a search-quality problem. Showing products for the second and third rows would be a *false*
+recovery that hurts trust. The new pipeline routes the second row and reports the third to merchandising.
 
 ## 3. Customer Impact
 
-A failed search is a moment of friction at the top of the funnel. In the synthetic funnel (Phase 3.6):
-searches → non-zero results → clicks → purchases. Every stage loses volume; a **higher Bounce Rate**
-(33.9% in the baseline snapshot) signals that even when results are shown, a third of the time nothing
-gets a click — a mix of ranking-quality and result-relevance issues that Phases 9–11 (hybrid ranking)
-directly target.
+A failed search is friction at the top of the funnel. On a calibrated replay of the historical traffic
+(Section 4), the new pipeline changes the customer experience as follows (SIMULATED):
 
-## 4. Revenue Opportunity (Framework, Not a Claim)
+| KPI | Legacy | New pipeline | Change |
+|---|---|---|---|
+| CTR | 66.1% | 72.1% | +6.0 pp |
+| **Bounce rate** | 33.9% | **27.9%** | **−6.0 pp** |
+| **Conversion per search** | 11.77% | **13.98%** | **+2.21 pp (+18.8% relative)** |
+| Zero results on answerable queries | 2.70% | 2.07% | −0.6 pp |
+| Irrelevant products shown for unanswerable queries | 4.90% | 3.17% | −1.7 pp |
+| Help questions sent to help pages | 0% | 3.58% of traffic | new capability |
 
-We deliberately do **not** state a rupee/dollar revenue figure — that requires real traffic, real average
-order value, and a live experiment, none of which exist in this synthetic project. Instead, here is the
-**framework** a real team would populate with production numbers:
+Ranking quality on the independent test set explains *why*: nDCG@10 rises from 0.585 to 0.879, precision@10 from
+0.40 to 0.81, and queries whose best result is an exact match from 55% to 89% (`reports/Final_Report.md` §12).
 
-```
-Recoverable Zero-Result Searches (per period)
-  = Total Searches x Zero-Result Rate x Recovery Rate (Phase 10, measured)
+## 4. Revenue Opportunity
 
-Incremental Purchases (upper bound, assuming recovered searches convert at the platform's
-existing average Search Conversion Rate)
-  = Recoverable Zero-Result Searches x Search Conversion Rate
+### 4.1 How offline ranking quality becomes conversion
+A position-based click model (shoppers examine rank *r* with probability 0.85^(r−1); click and purchase
+probabilities rise with relevance) is **calibrated** so the legacy engine, replayed on the historical log,
+reproduces the CTR and conversion actually observed there. The same calibrated model then scores the new
+pipeline's results for the same queries. This gives a conversion lift of **+2.21 percentage points per search**.
 
-Incremental Revenue (upper bound)
-  = Incremental Purchases x Average Order Value
-```
+### 4.2 Assumptions (illustrative mid-size Indian marketplace)
+| Input | Value | Source / rationale |
+|---|---|---|
+| Monthly searches | 2,000,000 | ~65k/day; illustrative |
+| Average order value | ₹3,680 | median price of purchased products in the click logs |
+| Build cost (one-time) | ₹25,00,000 | 3 engineers × 4 months + integration, QA, A/B test |
+| Run cost | ₹2,50,000 / month | API + Qdrant + monitoring (~₹90k) + 0.5 FTE upkeep |
+| Discount rate | 12% / year | for NPV |
 
-On our synthetic data: Total Searches (cleaned) = 6,285; Zero-Result Rate = 7.75%; historical-log
-Recovery Rate (Phase 10.1, measured on the actual zero-result queries in the log) = 13.0%; Search
-Conversion Rate = 11.77%. Plugging in: 6,285 x 0.0775 x 0.130 = **~63 recoverable searches** ->
-63 x 0.1177 = **~7 incremental purchases** over the logged period — a small absolute number *because the
-synthetic dataset is small*, but the formula is what scales to real traffic volume. A production team
-should re-run this exact formula with real search volume and a real, experimentally-measured recovery
-rate (not the offline number here) before sizing an investment case.
+### 4.3 Scenarios
+Offline click simulations overstate live lift, and some "recovered" shoppers would have found the product by
+browsing anyway. Each scenario therefore assumes only a **fraction** of the simulated lift is realised.
 
-**Note on the two different "recovery rate" numbers in this project**: Phase 10.1 reports recovery rate
-computed on the *actual distribution* of historical zero-result queries (13.0%, dominated by
-non-recoverable non-product/out-of-catalog queries by design). Phase 16 reports retrieval-quality metrics
-on a *held-out, ground-truth-labeled* query sample, where the treatment system reaches 0% zero-result
-rate. Both are correct — they answer different questions ("how much of our actual failure backlog gets
-fixed" vs. "how good is the retrieval algorithm on answerable queries") — and both should be quoted with
-their scope stated, to avoid an inflated business claim.
+| Scenario | Lift realised | Contribution margin | Incremental orders / month | Net benefit / month | Payback | 12-month ROI | 36-month NPV |
+|---|---|---|---|---|---|---|---|
+| Conservative | 10% | 8% | 4,420 | ₹10.5 L | 2.4 months | 184% | ₹2.9 Cr |
+| Base | 25% | 12% | 11,050 | ₹46.3 L | 0.5 months | 965% | ₹13.8 Cr |
+| Optimistic | 50% | 15% | 22,100 | ₹1.19 Cr | 0.2 months | 2,562% | ₹36.0 Cr |
+
+### 4.4 The figure leadership should focus on: break-even lift
+The project recovers all build and first-year run costs if the **live** conversion lift is at least
+**0.05–0.08 percentage points**, about **3% of the simulated +2.21 pp**. The investment case therefore holds even
+if the offline simulation is wrong by more than an order of magnitude. The live A/B test (Section 8) only needs
+to show that the real lift clears this bar.
+
+Sensitivity (base scenario, `outputs/roi_sensitivity.csv`): halving traffic, the lift, the order value or the
+margin still leaves a 12-month ROI of 432% and a payback of about 1.1 months. Costs move the result far less
+than demand-side drivers.
 
 ## 5. Implementation Cost Considerations
 
-| Cost category | Driver | Notes |
+| Cost category | Driver | Nature |
 |---|---|---|
-| Engineering build | NLP pipeline (Phases 4–11) + API (Phase 12) | One-time; largest cost is integrating with existing catalog/search infra |
-| Infrastructure | Vector DB hosting (Qdrant), compute for embeddings, Elasticsearch cluster (optional) | Recurring; scales with catalog size and query volume |
-| Model maintenance | Retraining FastText intent model, refreshing SymSpell/synonym dictionaries, re-embedding catalog on updates | Recurring; needs an owner and a cadence (e.g. weekly re-index) |
-| Monitoring | Prometheus/Grafana hosting | Small, but essential — Phase 14 |
-| Human relevance labeling | To validate the rule-based relevance judgments used in Phase 16 | One-time + periodic refresh; currently a stated limitation |
+| Engineering build | Pipeline (Phases 4–11), API (12), integration with catalog feed and storefront | One-time (₹25 L assumed) |
+| Infrastructure | API pods (CPU), Qdrant, Prometheus/Grafana; optional Elasticsearch | Recurring, scales with catalog and traffic |
+| Model upkeep | Re-embed catalog on updates, refresh SymSpell/synonym vocab from new logs, retrain FastText | Recurring: needs an owner and a weekly cadence |
+| Relevance labelling | Human judgments to validate the attribute-based labels and tune the gate | One-time + periodic |
+| A/B testing | Experiment platform time and analyst effort | One-time per major change |
 
 ## 6. Risk Matrix
 
-| Risk | Likelihood | Impact | Mitigation |
-|---|---|---|---|
-| Over-aggressive query expansion returns irrelevant products | Medium | High (erodes trust) | Controlled expansion only (Phase 6): exact-dictionary match + similarity threshold, never free-form |
-| Intent misclassification routes a real product query to "no results" | Low-Medium | High | Class-level precision/recall monitored (Phase 5.1/16.3), not just aggregate accuracy |
-| Zero-result recovery masks a real assortment gap (looks "fixed" but isn't) | Medium | Medium | Recovery events are logged (Phase 10) and reviewed by merchandising, not silently declared success |
-| Latency regression from the extra NLP steps | Low | Medium | p95 latency tracked continuously (Phase 14); Phase 16 shows treatment adds single-digit ms in this prototype |
-| Offline eval doesn't hold up in a live A/B test | Medium | High | Explicitly flagged as the required next step before rollout (Section 8) |
-| Synthetic-data-tuned thresholds (e.g. hybrid weights, relevance floor) don't transfer to real data | Medium | Medium | Treated as starting defaults; re-tune on a real, human-labeled sample before production |
+| Risk | Likelihood | Impact | Mitigation | Evidence from this project |
+|---|---|---|---|---|
+| Semantic search returns plausible-looking but wrong products | Medium | High (trust) | Relevance gate + head-noun rule; out-of-catalog logged, not hidden | Without the gate, 100% of out-of-catalog test queries showed products; with it, 35% did |
+| Gate too strict: answerable queries get empty pages | Medium | Medium | Threshold tuned on dev, monitored via `zero_result_total{reason}` | 3.4% of answerable test queries return empty |
+| Spelling "corrects" real words into wrong products | Low-Medium | High | Length-aware edit distance; clean log vocabulary learned | "saree", "drone" no longer corrected; typo accuracy 96.3% |
+| Help question misrouted / product query routed to help | Low | High | Rules + FastText, product-word check | 100% of test help questions routed; no product query routed in test |
+| Latency regression | Medium | Medium | 1 PyTorch thread, gRPC to Qdrant, p95 SLO panel | Docker p95 29.4 ms vs 30 ms target: little headroom |
+| Offline lift does not hold live | Medium | High | Staged A/B test against the break-even bar | Break-even is ~3% of the offline estimate |
+| Synthetic-data thresholds/weights do not transfer | High | Medium | Re-tune gate and weights on human-labelled real data before full rollout | Stated limitation |
+| Purchase-rate signal amplifies popularity bias | Medium | Low-Medium | Bayesian smoothing, modest 15% weight, A/B test it separately | No measurable offline gain (−0.006 nDCG) |
 
 ## 7. ROI Framework
 
 ```
-ROI = (Incremental Revenue - Total Implementation & Running Cost) / Total Implementation & Running Cost
+Incremental orders / month   = monthly searches × Δconversion (live) × realisation
+Incremental contribution     = incremental orders × AOV × contribution margin
+Net benefit / month          = incremental contribution − run cost
+Payback (months)             = build cost / net benefit per month
+12-month ROI                 = (12 × contribution − (build + 12 × run cost)) / (build + 12 × run cost)
+Break-even lift (12 months)  = (build + 12 × run cost) / (12 × monthly searches × AOV × margin)
 ```
-
-A defensible business case requires, at minimum:
-1. Real search volume and real Zero-Result Rate (Phase 3-style measurement on production logs).
-2. A live A/B test measuring the *actual* recovery rate and conversion lift of the treatment vs. control
-   group (not the offline numbers in this notebook).
-3. A fully loaded cost estimate (engineering time, infra, ongoing maintenance) from Section 5.
-4. Average Order Value from finance/product analytics.
-
-This project supplies the **method and the formula**, not the inputs — those must come from the real
-business before an ROI number is quoted to leadership.
+Implemented in `evaluation/business.py`; every input is in `outputs/roi_assumptions.csv`, so finance can replace
+the illustrative values with real ones and re-run `python -m evaluation.run_evaluation`.
 
 ## 8. Recommendations
 
-1. **Ship as a staged rollout, not a big-bang launch**: start with typo correction + intent routing
-   (Phases 4–5, lowest risk, immediately measurable) before enabling semantic recovery (Phases 7–10,
-   higher complexity).
-2. **Run a live A/B test** before claiming any conversion lift — offline Precision@K/NDCG improvements
-   (Phase 16) are necessary but not sufficient evidence.
-3. **Route `non_product_service_query` traffic to a help/FAQ surface**, not product search — this is a
-   customer-experience win independent of search-algorithm quality.
-4. **Feed `out_of_catalog_demand` queries to merchandising** as a standing report (already exported in
-   Phase 15's Power BI CSVs) — this is free demand-signal the search team is uniquely positioned to surface.
-5. **Invest in human relevance labeling** before trusting Phase 16's rule-based ground truth at scale.
-6. **Monitor continuously** (Phase 14) — Zero-Result Rate and Recovery Rate should be dashboarded, not
-   just measured once at launch.
+1. **Staged rollout, highest value first.** Spelling correction and constraint filters deliver most of the
+   offline gain (+0.25 nDCG) at ~4 ms latency and low risk. Ship them first, then dense retrieval with the gate.
+2. **Live A/B test against the break-even bar.** Primary metric: conversion per search. Success criterion: lift above
+   0.08 pp (the conservative break-even). Guardrails: p95 latency < 30 ms, zero results on answerable queries.
+3. **Route help questions to the help centre.** This is a CX win independent of ranking quality: 3.6% of
+   historical traffic was help questions that previously ended on an empty product page.
+4. **Turn out-of-catalog searches into a merchandising report.** "washing machine 9kg", "iphone 20" and "ps7 console"
+   are recurring, unmet demand. Ship the out-of-catalog query log (`out_of_catalog_query` API log line) as a weekly
+   report to category managers.
+5. **Fix the vocabulary gap with data, not more rules.** Held-out colloquial words ("trainers", "chappals",
+   "frock") are the weakest segment (0.48 nDCG). Mine real query logs for synonyms and fine-tune the embedding
+   model on click pairs once live traffic exists.
+6. **Invest in human relevance labels** (a few thousand judgments) to validate the attribute-based labels and
+   re-tune the gate threshold on real data.
+7. **Monitor continuously** with the Grafana dashboard: zero-result rate *by reason*, recovered share, p95 latency, intent mix.

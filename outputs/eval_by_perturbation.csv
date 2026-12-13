@@ -1,0 +1,7 @@
+perturbation,"Legacy keyword search (BM25, any word)",Full pipeline (TF-IDF/LSA embeddings),Full - dense retrieval,Full pipeline (Sentence-Transformers),n_queries
+brand_alias,0.223,0.961,0.961,0.988,4
+clean,0.885,0.925,0.898,0.946,171
+glued,0.101,0.825,0.824,0.89,67
+synonym_dict,0.529,0.915,0.933,0.929,20
+synonym_heldout,0.435,0.29,0.197,0.48,43
+typo,0.526,0.891,0.858,0.901,164

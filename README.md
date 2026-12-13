@@ -9,14 +9,22 @@ capstone/
 ├── requirements.txt                   <- Python dependencies for the API
 ├── data/
 │   ├── generate_data.py               <- synthetic data generator (seeded, reproducible)
+│   ├── generate_click_logs.py         <- query-aware click logs (v2, position-based click model)
 │   ├── products.csv, search_logs.csv, click_logs.csv
 │   ├── query_intent_labels.csv, synonym_dictionary.csv, typo_test_set.csv
+│   └── eval_queries.csv               <- 971 labelled evaluation queries (dev/test split)
 ├── notebooks/
 │   └── Capstone_Full_Pipeline.ipynb   <- MAIN DELIVERABLE: Phases 1-16, fully executed, zero errors
 ├── app/
 │   ├── main.py                        <- FastAPI service (Phase 12)
 │   ├── search_engine.py               <- core pipeline logic (Phases 4-11), production-shaped
 │   └── search_engine_elasticsearch.py <- reference Elasticsearch backend (optional, Phase 9)
+├── evaluation/                        <- independent evaluation (Phase 16)
+│   ├── oracle.py                      <- relevance grades from catalog attributes (not from the engine)
+│   ├── build_test_set.py              <- query families x perturbations + negatives
+│   ├── tune_threshold.py              <- relevance-gate threshold, tuned on dev only
+│   ├── run_evaluation.py              <- ablations, bootstrap CIs, business KPIs, ROI (test split)
+│   ├── metrics.py, business.py        <- IR metrics; click model + ROI scenarios
 ├── docker/
 │   ├── Dockerfile
 │   ├── docker-compose.yml             <- FastAPI + Qdrant (+ optional Elasticsearch/Prometheus/Grafana)
@@ -25,7 +33,7 @@ capstone/
 ├── models/
 │   └── fasttext_intent.ftz            <- quantized FastText intent model used by the API (1.7 MB);
 │                                          the full ~400 MB .bin from notebook Phase 5 is git-ignored
-├── outputs/                           <- every chart/CSV the notebook produced, incl. 6 Power BI exports
+├── outputs/                           <- every chart/CSV the notebook and evaluation produce, incl. Power BI exports
 └── reports/
     ├── Final_Report.md                <- Phase 18: full 19-section written report
     ├── MBA_Business_Analysis.md       <- Phase 17: business case, ROI framework, risk matrix
@@ -52,7 +60,14 @@ curl "http://localhost:8000/search?query=nik%20shose%20under%203000&top_k=5"
 curl "http://localhost:8000/health"
 ```
 
-### 3. The API, via Docker (API + Qdrant server)
+### 3. Evaluation only (~4 minutes)
+```bash
+python -m evaluation.build_test_set     # data/eval_queries.csv
+python -m evaluation.tune_threshold     # dev split only
+python -m evaluation.run_evaluation     # test split -> outputs/eval_*, business_kpi_*, roi_*, powerbi_*
+```
+
+### 4. The API, via Docker (API + Qdrant server)
 ```bash
 docker compose -f docker/docker-compose.yml up --build
 # add monitoring (Prometheus :9090, Grafana :3000 with the dashboard pre-loaded):
@@ -67,7 +82,7 @@ docker compose -f docker/docker-compose.yml --profile monitoring up --build
 | Intent classification (FastText) | `fasttext`, quantized model `models/fasttext_intent.ftz` (1.7 MB) + rule overrides for service queries | Service queries are routed to help pages |
 | Dense (DPR-style) vector search with HuggingFace Sentence-Transformers | `sentence-transformers/multi-qa-MiniLM-L6-cos-v1` bi-encoder (384-d) | Set `EMBEDDING_BACKEND=tfidf` for an offline fallback |
 | Qdrant / Pinecone | Qdrant: embedded `:memory:` locally, real server via docker-compose (`QDRANT_HOST`) | Brand/colour/price/gender filters pushed down as payload filters in server mode |
-| FastAPI + Elasticsearch/Pinecone, sub-30 ms | FastAPI; in-process BM25 for the keyword side (`app/search_engine_elasticsearch.py` is an optional ES backend) | Pipeline p95 = 22.6 ms on 500 logged queries (CPU laptop) |
+| FastAPI + Elasticsearch/Pinecone, sub-30 ms | FastAPI; in-process BM25 for the keyword side (`app/search_engine_elasticsearch.py` is an optional ES backend) | p95 17.8 ms in-process; 29.4 ms on the Docker stack with a Qdrant server |
 | Docker, Grafana | `docker/` compose stack: API + Qdrant (+ Prometheus + Grafana with an auto-provisioned dashboard) | |
 
 ### Search pipeline (`app/search_engine.py`)
@@ -80,9 +95,23 @@ ranking `0.7·relevance + 0.15·in_stock + 0.15·smoothed purchase rate`.
 Every response explains itself: `corrections`, `intent`, `constraints`, `relaxed_constraints`,
 `recovery_applied`, `recovery_steps`, `zero_result_reason`, `redirect`. Interactive docs: `/docs`.
 
+## Results (SIMULATED / OFFLINE, test split of 495 queries)
+
+| | Legacy keyword search | New pipeline |
+|---|---|---|
+| nDCG@10 | 0.585 | **0.879** (+0.29, 95% CI 0.26–0.33) |
+| Precision@10 / MRR | 0.40 / 0.64 | **0.81 / 0.93** |
+| Answerable queries returning nothing | 21.1% | **3.4%** |
+| Help questions routed to help pages | 0% | **100%** |
+| Out-of-catalog queries given an honest empty page | 64.7% | 64.7% (82% on dev; below target, see report) |
+| Simulated conversion per search (calibrated click model) | 11.8% | **14.0%** |
+
+Break-even needs a live conversion lift of only ~0.05–0.08 pp. Details: `reports/Final_Report.md` §12–13,
+`reports/MBA_Business_Analysis.md` §4.
+
 ## Data & results disclaimer
 
-All data is synthetic (see `data/generate_data.py` and `reports/DATA_DICTIONARY.md`). All reported
-metrics are computed from that synthetic data inside the notebook and are explicitly labeled
+All data is synthetic (see `data/generate_data.py`, `data/generate_click_logs.py` and `reports/DATA_DICTIONARY.md`). All reported
+metrics are computed from that synthetic data by the notebook and `evaluation/` and are explicitly labeled
 **SIMULATED / EXAMPLE RESULTS** throughout — they demonstrate the method, not a real business outcome. No
 revenue or conversion-lift claim is made anywhere without a specific, reproducible number from the notebook.

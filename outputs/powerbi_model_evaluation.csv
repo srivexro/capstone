@@ -1,3 +1,5 @@
 model,metric,value
-SymSpell Typo Correction,accuracy,91.46
-FastText Intent Classifier,accuracy,96.81
+SymSpell typo correction,Accuracy,96.34
+FastText intent classifier (quantized),Accuracy,96.81
+Service-query routing,Routed correctly,100.0
+Out-of-catalog detection,Correct zero results,64.706
