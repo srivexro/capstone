@@ -58,9 +58,12 @@ COLLECTION = os.getenv("QDRANT_COLLECTION", "products")
 MAX_VALID_PRICE = 10_000
 # Minimum cosine similarity for a dense-only hit to count as relevant. Below this the query is
 # treated as out-of-catalog demand instead of returning unrelated products. Tuned on the dev split
-# of the evaluation set (evaluation/tune_threshold.py). 0.45 is provisional until Phase 4 tunes it.
-SEMANTIC_THRESHOLD = float(os.getenv("SEMANTIC_THRESHOLD", "0.45"))
-MIN_KEYWORD_COVERAGE = 0.5
+# of the evaluation set (evaluation/tune_threshold.py). Rule: at most 1% of answerable dev queries
+# may come back empty; within that, the most honest empty pages for products we do not sell.
+SEMANTIC_THRESHOLD = float(os.getenv("SEMANTIC_THRESHOLD", "0.55"))
+# Share of the query's words a product must contain to count as a keyword match (the head noun is
+# always required). Tuned together with SEMANTIC_THRESHOLD.
+MIN_KEYWORD_COVERAGE = float(os.getenv("MIN_KEYWORD_COVERAGE", "0.67"))
 CANDIDATE_POOL = 100
 
 W_SEMANTIC, W_KEYWORD = 0.6, 0.4                            # hybrid relevance fusion
@@ -95,10 +98,15 @@ SERVICE_FILLER = {"how", "to", "is", "where", "what", "when", "can", "an", "item
                   "change", "gift", "card", "failed", "number", "options", "charges", "check", "help", "get",
                   "has", "not", "does", "long", "take", "time", "start", "window", "damaged", "wrong",
                   "received", "phone", "talk", "late", "update", "method", "apply", "code", "working",
-                  "different", "size", "reset", "problem", "claim"}
+                  "different", "size", "reset", "problem", "claim", "do", "does", "did", "i", "my", "me",
+                  "you", "your", "the", "a", "on", "for"}
 BRAND_PLACEHOLDER = "brandname"   # what the intent classifier sees instead of a specific brand
 
-COMMON_ENGLISH_MIN_COUNT = 100_000_000   # corpus count in symspellpy's bundled English frequency list
+# Corpus count in symspellpy's bundled English frequency list. A word at least this common ("crib",
+# "blower", "router") is a real word: the shopper meant it, so it is never "corrected" into a catalog
+# word one letter away ("rib", "flower", "outer"). Costs 0.5 points of typo accuracy, because a few
+# typos happen to be real words, but stops unsold products from being turned into unrelated ones.
+COMMON_ENGLISH_MIN_COUNT = 1_000_000
 # A word shoppers search for often (10+ times in the logs) that is also a real English word ("mower")
 # is real demand, not a typo, even when it is one letter away from a catalog word ("power").
 LOG_WORD_ENGLISH_MIN_COUNT = 100_000
@@ -119,8 +127,8 @@ def _english_counts() -> dict:
 
 @lru_cache(maxsize=1)
 def common_english_words() -> frozenset:
-    """Very frequent English words ("card", "machine", "camera"). A shopper who types one of these
-    meant it, so it is never "corrected" into a catalog word one edit away ("card" -> "car")."""
+    """Common English words ("card", "crib", "router"). A shopper who types one of these meant it,
+    so it is never "corrected" into a catalog word one edit away ("card" -> "car")."""
     return frozenset(w for w, c in _english_counts().items() if c >= COMMON_ENGLISH_MIN_COUNT)
 
 
@@ -142,8 +150,13 @@ def normalize_text(s) -> str:
     return s.strip()
 
 
+IRREGULAR_FORMS = {"clothes": "clothing", "clothe": "clothing"}   # plural rule can't see these
+
+
 def stem(token: str) -> str:
     """Plural-insensitive matching: "sandals" and "sandal" are the same word."""
+    if token in IRREGULAR_FORMS:
+        return IRREGULAR_FORMS[token]
     if len(token) > 3 and token.endswith("s") and not token.endswith("ss"):
         return token[:-1]
     return token
@@ -241,6 +254,7 @@ class SearchEngine:
         self.products = self._clean_products(products)
         self.n_products = len(self.products)
         self.semantic_threshold = SEMANTIC_THRESHOLD
+        self.min_keyword_coverage = MIN_KEYWORD_COVERAGE
         # With QDRANT_HOST set (docker-compose) dense retrieval runs in the Qdrant server. Without it
         # (laptop, notebook, tests) the same exact cosine search runs in NumPy: qdrant-client's
         # embedded mode is a pure-Python loop (~25 ms per query at 16,000 products) with identical results.
@@ -324,6 +338,13 @@ class SearchEngine:
             for s in set(_stems(text)):
                 self._postings.setdefault(s, []).append(i)
         self._postings = {s: np.array(ix, dtype=np.int32) for s, ix in self._postings.items()}
+        # what each product IS: words of its product type and category ("laptop stand" is a stand,
+        # not a laptop). The query's head noun must match here for a keyword match.
+        self._type_postings = {}
+        for i, text in enumerate((p["product_type"] + " " + p["category"]).map(normalize_text)):
+            for s in set(_stems(text)):
+                self._type_postings.setdefault(s, []).append(i)
+        self._type_postings = {s: np.array(ix, dtype=np.int32) for s, ix in self._type_postings.items()}
         return p
 
     # ======================================================================= index building
@@ -733,7 +754,8 @@ class SearchEngine:
     def keyword_scores(self, core_tokens, use_synonyms: bool = True):
         """Returns (coverage, bm25, head_hit) arrays. coverage = share of query terms found in a
         product's title/brand/type/category/colour (a term also matches via its synonyms);
-        head_hit = the query's head noun (last non-numeric term) matched."""
+        head_hit = the query's head noun (last non-numeric word) is what the product IS: its product
+        type or category. "laptop" matches laptops, not a "Laptop Stand" (a stand)."""
         n = self.n_products
         if not core_tokens:
             return np.ones(n), np.zeros(n), np.ones(n, dtype=bool)
@@ -747,7 +769,12 @@ class SearchEngine:
                 hit[self._term_hits(term)] = True
             coverage += hit
             if i == head_idx:
-                head_hit = hit
+                head_hit = np.zeros(n, dtype=bool)
+                for term in g:
+                    ix = self._type_postings.get(stem(term.split()[-1]))
+                    if ix is not None:
+                        head_hit[ix] = True
+                head_hit &= hit
         coverage /= len(groups)
         bm25 = self.bm25.scores([s for g in groups for term in g for s in _stems(term)])
         return coverage, bm25, head_hit
@@ -779,7 +806,7 @@ class SearchEngine:
             sem = np.zeros(self.n_products)
 
         # the head noun (last word: "running *shoes*") must match, not just a modifier
-        lexical_ok = (coverage >= MIN_KEYWORD_COVERAGE) & head_hit
+        lexical_ok = (coverage >= self.min_keyword_coverage - 1e-9) & head_hit
         if pq.core_tokens and f.relevance_gate:
             # a product found only by meaning must be among the nearest and clear the threshold
             semantic_ok = dense_hit & (sem >= self.semantic_threshold)

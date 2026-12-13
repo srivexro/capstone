@@ -1,6 +1,6 @@
 # Build plan: rebuilding the capstone on the Amazon US 2023 dataset
 
-**Status**: plan v2, approved; Phases 0–3 done (v2 changes: no Power BI, a derived description field to meet the
+**Status**: plan v2, approved; Phases 0–4 done (v2 changes: no Power BI, a derived description field to meet the
 "Title, Description, Category" requirement, the 150-query check labelled by AI, F1 reported explicitly)
 **Goal**: the same system as today (it already meets every requirement of Problem Statement 13), rebuilt on a
 real product catalog. The team ends up with study material so all three members can explain every part in the viva.
@@ -156,8 +156,7 @@ about 15.5% and 18% (random variation), which the report states as a range.
   Test accuracy 98.3 %, macro F1 0.94; help questions are also caught by rules before the model.
 - Latency in-process, 16,000 products, 2,000 logged queries: p50 19 ms, **p95 22 ms**. Typo test set 95.6 %.
 - Dense retrieval: Qdrant server under Docker; without a server the same exact cosine search runs in NumPy.
-- Open for Phase 4: the relevance gate lets most out-of-catalog queries through (3 of 40 return an honest empty
-  page; e.g. "washing machine" shows juicers). Threshold 0.45 and keyword coverage are tuned on the dev split.
+- The relevance gate let most out-of-catalog queries through; fixed in Phase 4.
 
 ### Phase 4: Evaluation and business case
 - Rebuild the test set (query families × variations, out-of-catalog, help questions) with the same dev/test split
@@ -180,8 +179,31 @@ about 15.5% and 18% (random variation), which the report states as a range.
 - ROI in USD. Agreed assumptions: 5M searches/month, build cost $60k, run cost $5k/month, contribution margin
   scenarios 8/12/15%, average order value from the simulated purchases.
   - **Realisation factor:** only part of the improvement measured offline is assumed to show up in real use (live A/B
-    tests usually show smaller gains than offline tests): **50%** in the Base and Optimistic scenarios, **25%** in the
-    Conservative one. This keeps the ROI credible instead of an implausibly large multiple.
+    tests usually show smaller gains than offline tests): **10%** Conservative, **25%** Base, **50%** Optimistic
+    (the team chose this cautious set in Phase 4 over 25/50/50%, which is still reported for comparison).
+
+**Done.** Results (test split, 327 queries; `python -m evaluation.run_evaluation`):
+- Test set: 651 queries from every logged query family plus held-out synonyms, unsold products and help
+  questions that appear in no log or dictionary; 50/50 dev/test split within each family.
+- Relevance gate tuned on dev only (`evaluation/tune_threshold.py`): semantic threshold 0.55, keyword coverage
+  0.67. Rule: at most 1% of answerable dev queries may come back empty, then the most honest empty pages.
+  Two fixes found on the way: the query's head noun must match what a product *is* (its type or category, so
+  "laptop" no longer returns laptop stands), and common English words are no longer "corrected" ("crib" → "rib").
+- Old keyword search → new pipeline: nDCG@10 0.52 → 0.85, Precision@10 0.59 → 0.91, answerable queries with an
+  empty page 24.5% → 1.5%, unsold products with an honest empty page 40% → 80%, help questions routed 0% → 97%,
+  p95 latency 22 ms. Difference significant (paired bootstrap, p < 0.001).
+- Honest findings: dense retrieval adds little nDCG on this attribute-based ground truth; it mainly cuts false
+  empty pages (2.6% → 1.5%) and helps held-out synonyms, which stay the weakest family (nDCG 0.18).
+- Business KPIs on the logged traffic (calibrated click model): CTR 57.1% → 69.3%, bounce 42.9% → 30.8%,
+  conversion 9.5% → 12.1%, zero results on answerable queries 11.8% → 0.5%.
+- Model metrics: intent macro F1 0.96 (accuracy 98.6%), typo accuracy 95.1%.
+- AI label check (Claude, 150 queries, 529 product judgements + 34 empty pages): agreement with the oracle on
+  relevant vs. not 94% (Cohen's κ 0.57), on the three grades 87% (κ 0.39); κ is held down by the high share of
+  relevant results. Disagreements (`docs/label_check/disagreements.md`) show the oracle's weak spot: word
+  matches with the wrong meaning (golf tees for "tee", a geode kit for "goggles").
+- ROI (USD, average order $29.80, simulated lift 2.65 pp, realisation 10/25/50%): payback 2.3 / 0.5 / 0.2 months,
+  12-month ROI 216% / 1,085% / 2,861% (Conservative / Base / Optimistic). Lead with break-even: the system pays
+  for itself within 12 months with a 0.06 pp conversion lift (Base), against 2.65 pp simulated.
 
 ### Phase 5: Applications and monitoring
 - The API contract stays the same (only examples and docs change); Grafana is unchanged.

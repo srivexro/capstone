@@ -1,4 +1,4 @@
-scenario,realisation_of_offline_lift,contribution_margin,incremental_orders_per_month,incremental_revenue_inr_per_month,incremental_contribution_inr_per_month,net_benefit_inr_per_month,payback_months,break_even_lift_pp_12m,roi_12_months_pct,npv_36m_inr
-Conservative,0.1,0.08,4420,16265600,1301248,1051248,2.38,0.078,183.9,29431400
-Base,0.25,0.12,11050,40664000,4879680,4629680,0.54,0.052,964.7,138125392
-Optimistic,0.5,0.15,22100,81328000,12199200,11949200,0.21,0.042,2561.6,360454012
+scenario,realisation_of_offline_lift,contribution_margin,incremental_orders_per_month,incremental_revenue_usd_per_month,incremental_contribution_usd_per_month,net_benefit_usd_per_month,payback_months,break_even_lift_pp_12m,roi_12_months_pct,npv_36m_usd
+Conservative,0.1,0.08,13250,394850,31588,26588,2.26,0.084,215.9,769186
+Base,0.25,0.12,33125,987125,118455,113455,0.53,0.056,1084.6,3478260
+Optimistic,0.5,0.15,66250,1974250,296138,291138,0.21,0.045,2861.4,9019548

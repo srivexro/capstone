@@ -1,972 +1,652 @@
-query_id,query,family,perturbation,expected,spec,split
-Q0000,2-in-1 laptop,type,clean,results,"{""type"": ""2-in-1 Laptop""}",dev
-Q0001,2-in-1 lapotp,type,typo,results,"{""type"": ""2-in-1 Laptop""}",test
-Q0002,laptop,type,clean,results,"{""type"": ""Laptop""}",test
-Q0003,laptzp,type,typo,results,"{""type"": ""Laptop""}",dev
-Q0004,notebook computer,type,synonym_heldout,results,"{""type"": ""Laptop""}",test
-Q0005,duffel bag,type,clean,results,"{""type"": ""Duffel Bag""}",dev
-Q0006,dfufel bag,type,typo,results,"{""type"": ""Duffel Bag""}",test
-Q0007,gym bag,type,synonym_dict,results,"{""type"": ""Duffel Bag""}",test
-Q0008,face wash,type,clean,results,"{""type"": ""Face Wash""}",dev
-Q0009,face wbsh,type,typo,results,"{""type"": ""Face Wash""}",dev
-Q0010,face cleanser,type,synonym_heldout,results,"{""type"": ""Face Wash""}",dev
-Q0011,hoodie,type,clean,results,"{""type"": ""Hoodie""}",test
-Q0012,hoidie,type,typo,results,"{""type"": ""Hoodie""}",dev
-Q0013,sweatshirt,type,synonym_heldout,results,"{""type"": ""Hoodie""}",dev
-Q0014,dress,type,clean,results,"{""type"": ""Dress""}",test
-Q0015,drses,type,typo,results,"{""type"": ""Dress""}",test
-Q0016,frock,type,synonym_heldout,results,"{""type"": ""Dress""}",test
-Q0017,moisturizer,type,clean,results,"{""type"": ""Moisturizer""}",dev
-Q0018,moisturizeer,type,typo,results,"{""type"": ""Moisturizer""}",test
-Q0019,moisturiser,type,synonym_dict,results,"{""type"": ""Moisturizer""}",test
-Q0020,sandals,type,clean,results,"{""type"": ""Sandals""}",dev
-Q0021,sanndals,type,typo,results,"{""type"": ""Sandals""}",dev
-Q0022,t-shirt,type,clean,results,"{""type"": ""T-Shirt""}",dev
-Q0023,tshirt,type,synonym_dict,results,"{""type"": ""T-Shirt""}",test
-Q0024,laptop bag,type,clean,results,"{""type"": ""Laptop Bag""}",test
-Q0025,lapnop bag,type,typo,results,"{""type"": ""Laptop Bag""}",test
-Q0026,resistance band,type,clean,results,"{""type"": ""Resistance Band""}",dev
-Q0027,resistadce band,type,typo,results,"{""type"": ""Resistance Band""}",dev
-Q0028,formal shirt,type,clean,results,"{""type"": ""Formal Shirt""}",dev
-Q0029,formal shimt,type,typo,results,"{""type"": ""Formal Shirt""}",test
-Q0030,office shirt,type,synonym_heldout,results,"{""type"": ""Formal Shirt""}",test
-Q0031,jeans,type,clean,results,"{""type"": ""Jeans""}",dev
-Q0032,jears,type,typo,results,"{""type"": ""Jeans""}",dev
-Q0033,denims,type,synonym_heldout,results,"{""type"": ""Jeans""}",dev
-Q0034,top,type,clean,results,"{""type"": ""Top""}",dev
-Q0035,sunscreen,type,clean,results,"{""type"": ""Sunscreen""}",test
-Q0036,sunscren,type,typo,results,"{""type"": ""Sunscreen""}",dev
-Q0037,sunblock,type,synonym_dict,results,"{""type"": ""Sunscreen""}",test
-Q0038,sun cream,type,synonym_heldout,results,"{""type"": ""Sunscreen""}",dev
-Q0039,face cream,type,clean,results,"{""type"": ""Face Cream""}",dev
-Q0040,face cram,type,typo,results,"{""type"": ""Face Cream""}",dev
-Q0041,rice cooker,type,clean,results,"{""type"": ""Rice Cooker""}",test
-Q0042,rice cokoer,type,typo,results,"{""type"": ""Rice Cooker""}",test
-Q0043,running shoes,type,clean,results,"{""type"": ""Running Shoes""}",dev
-Q0044,running shoxs,type,typo,results,"{""type"": ""Running Shoes""}",dev
-Q0045,jogging shoes,type,synonym_heldout,results,"{""type"": ""Running Shoes""}",dev
-Q0046,5g smartphone,type,clean,results,"{""type"": ""5G Smartphone""}",test
-Q0047,5g smartmhone,type,typo,results,"{""type"": ""5G Smartphone""}",test
-Q0048,5g phone,type,synonym_dict,results,"{""type"": ""5G Smartphone""}",dev
-Q0049,sports shoes,type,clean,results,"{""type"": ""Sports Shoes""}",test
-Q0050,sporrts shoes,type,typo,results,"{""type"": ""Sports Shoes""}",dev
-Q0051,dumbbells,type,clean,results,"{""type"": ""Dumbbells""}",test
-Q0052,dmbbells,type,typo,results,"{""type"": ""Dumbbells""}",test
-Q0053,hand weights,type,synonym_heldout,results,"{""type"": ""Dumbbells""}",test
-Q0054,sling bag,type,clean,results,"{""type"": ""Sling Bag""}",dev
-Q0055,slng bag,type,typo,results,"{""type"": ""Sling Bag""}",test
-Q0056,flip flops,type,clean,results,"{""type"": ""Flip Flops""}",dev
-Q0057,flip floos,type,typo,results,"{""type"": ""Flip Flops""}",dev
-Q0058,chappals,type,synonym_heldout,results,"{""type"": ""Flip Flops""}",dev
-Q0059,neckband,type,clean,results,"{""type"": ""Neckband""}",test
-Q0060,neckbnad,type,typo,results,"{""type"": ""Neckband""}",test
-Q0061,neckband earphones,type,synonym_heldout,results,"{""type"": ""Neckband""}",test
-Q0062,leggings,type,clean,results,"{""type"": ""Leggings""}",dev
-Q0063,leggnigs,type,typo,results,"{""type"": ""Leggings""}",dev
-Q0064,mixer grinder,type,clean,results,"{""type"": ""Mixer Grinder""}",test
-Q0065,mixer grindeer,type,typo,results,"{""type"": ""Mixer Grinder""}",test
-Q0066,mixer,type,synonym_dict,results,"{""type"": ""Mixer Grinder""}",dev
-Q0067,flagship phone,type,clean,results,"{""type"": ""Flagship Phone""}",dev
-Q0068,flagchip phone,type,typo,results,"{""type"": ""Flagship Phone""}",dev
-Q0069,ballerinas,type,clean,results,"{""type"": ""Ballerinas""}",test
-Q0070,ballerinaas,type,typo,results,"{""type"": ""Ballerinas""}",dev
-Q0071,flats,type,synonym_heldout,results,"{""type"": ""Ballerinas""}",test
-Q0072,sneakers,type,clean,results,"{""type"": ""Sneakers""}",dev
-Q0073,sneakees,type,typo,results,"{""type"": ""Sneakers""}",dev
-Q0074,trainers,type,synonym_heldout,results,"{""type"": ""Sneakers""}",test
-Q0075,cricket bat,type,clean,results,"{""type"": ""Cricket Bat""}",test
-Q0076,circket bat,type,typo,results,"{""type"": ""Cricket Bat""}",dev
-Q0077,shorts,type,clean,results,"{""type"": ""Shorts""}",test
-Q0078,sorts,type,typo,results,"{""type"": ""Shorts""}",test
-Q0079,kurti,type,clean,results,"{""type"": ""Kurti""}",test
-Q0080,kruti,type,typo,results,"{""type"": ""Kurti""}",test
-Q0081,kurta,type,synonym_dict,results,"{""type"": ""Kurti""}",dev
-Q0082,jacket,type,clean,results,"{""type"": ""Jacket""}",test
-Q0083,jakcet,type,typo,results,"{""type"": ""Jacket""}",dev
-Q0084,ultrabook,type,clean,results,"{""type"": ""Ultrabook""}",test
-Q0085,ultrabxok,type,typo,results,"{""type"": ""Ultrabook""}",test
-Q0086,bluetooth speaker,type,clean,results,"{""type"": ""Bluetooth Speaker""}",dev
-Q0087,bluetoth speaker,type,typo,results,"{""type"": ""Bluetooth Speaker""}",dev
-Q0088,speaker,type,synonym_dict,results,"{""type"": ""Bluetooth Speaker""}",test
-Q0089,portable speaker,type,synonym_heldout,results,"{""type"": ""Bluetooth Speaker""}",dev
-Q0090,yoga mat,type,clean,results,"{""type"": ""Yoga Mat""}",dev
-Q0091,ywga mat,type,typo,results,"{""type"": ""Yoga Mat""}",test
-Q0092,workout mat,type,synonym_heldout,results,"{""type"": ""Yoga Mat""}",dev
-Q0093,electric kettle,type,clean,results,"{""type"": ""Electric Kettle""}",test
-Q0094,electrric kettle,type,typo,results,"{""type"": ""Electric Kettle""}",dev
-Q0095,water boiler,type,synonym_heldout,results,"{""type"": ""Electric Kettle""}",test
-Q0096,wireless headphones,type,clean,results,"{""type"": ""Wireless Headphones""}",test
-Q0097,wireless heaphones,type,typo,results,"{""type"": ""Wireless Headphones""}",dev
-Q0098,wireless headset,type,synonym_dict,results,"{""type"": ""Wireless Headphones""}",dev
-Q0099,bluetooth earbuds,type,clean,results,"{""type"": ""Bluetooth Earbuds""}",dev
-Q0100,bcuetooth earbuds,type,typo,results,"{""type"": ""Bluetooth Earbuds""}",dev
-Q0101,wireless earbuds,type,synonym_dict,results,"{""type"": ""Bluetooth Earbuds""}",dev
-Q0102,tws earbuds,type,synonym_heldout,results,"{""type"": ""Bluetooth Earbuds""}",dev
-Q0103,backpack,type,clean,results,"{""type"": ""Backpack""}",dev
-Q0104,bcakpack,type,typo,results,"{""type"": ""Backpack""}",test
-Q0105,rucksack,type,synonym_heldout,results,"{""type"": ""Backpack""}",dev
-Q0106,serum,type,clean,results,"{""type"": ""Serum""}",test
-Q0107,seruum,type,typo,results,"{""type"": ""Serum""}",test
-Q0108,trolley bag,type,clean,results,"{""type"": ""Trolley Bag""}",test
-Q0109,suitcase,type,synonym_heldout,results,"{""type"": ""Trolley Bag""}",test
-Q0110,gaming laptop,type,clean,results,"{""type"": ""Gaming Laptop""}",test
-Q0111,gaming latop,type,typo,results,"{""type"": ""Gaming Laptop""}",test
-Q0112,gaming notebook,type,synonym_heldout,results,"{""type"": ""Gaming Laptop""}",test
-Q0113,budget smartphone,type,clean,results,"{""type"": ""Budget Smartphone""}",test
-Q0114,budget smartpuone,type,typo,results,"{""type"": ""Budget Smartphone""}",test
-Q0115,budget phone,type,synonym_dict,results,"{""type"": ""Budget Smartphone""}",dev
-Q0116,induction cooktop,type,clean,results,"{""type"": ""Induction Cooktop""}",dev
-Q0117,inducbion cooktop,type,typo,results,"{""type"": ""Induction Cooktop""}",test
-Q0118,cooktop,type,synonym_dict,results,"{""type"": ""Induction Cooktop""}",test
-Q0119,apple 2-in-1 laptop,brand_type,clean,results,"{""brand"": ""Apple"", ""type"": ""2-in-1 Laptop""}",test
-Q0120,apple2-in-1 laptop,brand_type,glued,results,"{""brand"": ""Apple"", ""type"": ""2-in-1 Laptop""}",test
-Q0121,hp laptop,brand_type,clean,results,"{""brand"": ""HP"", ""type"": ""Laptop""}",dev
-Q0122,hp laxtop,brand_type,typo,results,"{""brand"": ""HP"", ""type"": ""Laptop""}",dev
-Q0123,hplaptop,brand_type,glued,results,"{""brand"": ""HP"", ""type"": ""Laptop""}",test
-Q0124,hp notebook computer,brand_type,synonym_heldout,results,"{""brand"": ""HP"", ""type"": ""Laptop""}",dev
-Q0125,skybags duffel bag,brand_type,clean,results,"{""brand"": ""Skybags"", ""type"": ""Duffel Bag""}",dev
-Q0126,skybas duffel bag,brand_type,typo,results,"{""brand"": ""Skybags"", ""type"": ""Duffel Bag""}",test
-Q0127,skybagsduffel bag,brand_type,glued,results,"{""brand"": ""Skybags"", ""type"": ""Duffel Bag""}",dev
-Q0128,skybags gym bag,brand_type,synonym_dict,results,"{""brand"": ""Skybags"", ""type"": ""Duffel Bag""}",dev
-Q0129,the ordinary face wash,brand_type,clean,results,"{""brand"": ""The Ordinary"", ""type"": ""Face Wash""}",dev
-Q0130,the ordinay face wash,brand_type,typo,results,"{""brand"": ""The Ordinary"", ""type"": ""Face Wash""}",dev
-Q0131,theordinaryface wash,brand_type,glued,results,"{""brand"": ""The Ordinary"", ""type"": ""Face Wash""}",dev
-Q0132,the ordinary face cleanser,brand_type,synonym_heldout,results,"{""brand"": ""The Ordinary"", ""type"": ""Face Wash""}",test
-Q0133,roadster hoodie,brand_type,clean,results,"{""brand"": ""Roadster"", ""type"": ""Hoodie""}",dev
-Q0134,roadster hoodce,brand_type,typo,results,"{""brand"": ""Roadster"", ""type"": ""Hoodie""}",dev
-Q0135,roadsterhoodie,brand_type,glued,results,"{""brand"": ""Roadster"", ""type"": ""Hoodie""}",test
-Q0136,roadster sweatshirt,brand_type,synonym_heldout,results,"{""brand"": ""Roadster"", ""type"": ""Hoodie""}",test
-Q0137,w dress,brand_type,clean,results,"{""brand"": ""W"", ""type"": ""Dress""}",test
-Q0138,w drress,brand_type,typo,results,"{""brand"": ""W"", ""type"": ""Dress""}",test
-Q0139,wdress,brand_type,glued,results,"{""brand"": ""W"", ""type"": ""Dress""}",dev
-Q0140,w frock,brand_type,synonym_heldout,results,"{""brand"": ""W"", ""type"": ""Dress""}",test
-Q0141,lakme moisturizer,brand_type,clean,results,"{""brand"": ""Lakme"", ""type"": ""Moisturizer""}",test
-Q0142,lakme moisturiyer,brand_type,typo,results,"{""brand"": ""Lakme"", ""type"": ""Moisturizer""}",test
-Q0143,lakmemoisturizer,brand_type,glued,results,"{""brand"": ""Lakme"", ""type"": ""Moisturizer""}",dev
-Q0144,lakme moisturiser,brand_type,synonym_dict,results,"{""brand"": ""Lakme"", ""type"": ""Moisturizer""}",test
-Q0145,nike sandals,brand_type,clean,results,"{""brand"": ""Nike"", ""type"": ""Sandals""}",test
-Q0146,nike sandls,brand_type,typo,results,"{""brand"": ""Nike"", ""type"": ""Sandals""}",dev
-Q0147,nikesandals,brand_type,glued,results,"{""brand"": ""Nike"", ""type"": ""Sandals""}",test
-Q0148,h&m t-shirt,brand_type,clean,results,"{""brand"": ""H&M"", ""type"": ""T-Shirt""}",test
-Q0149,h&mt-shirt,brand_type,glued,results,"{""brand"": ""H&M"", ""type"": ""T-Shirt""}",dev
-Q0150,h&m tee,brand_type,synonym_dict,results,"{""brand"": ""H&M"", ""type"": ""T-Shirt""}",dev
-Q0151,asus laptop,brand_type,clean,results,"{""brand"": ""Asus"", ""type"": ""Laptop""}",test
-Q0152,asus laptpo,brand_type,typo,results,"{""brand"": ""Asus"", ""type"": ""Laptop""}",dev
-Q0153,asuslaptop,brand_type,glued,results,"{""brand"": ""Asus"", ""type"": ""Laptop""}",test
-Q0154,asus notebook computer,brand_type,synonym_heldout,results,"{""brand"": ""Asus"", ""type"": ""Laptop""}",dev
-Q0155,garnier face wash,brand_type,clean,results,"{""brand"": ""Garnier"", ""type"": ""Face Wash""}",dev
-Q0156,ganier face wash,brand_type,typo,results,"{""brand"": ""Garnier"", ""type"": ""Face Wash""}",dev
-Q0157,garnierface wash,brand_type,glued,results,"{""brand"": ""Garnier"", ""type"": ""Face Wash""}",test
-Q0158,garnier face cleanser,brand_type,synonym_heldout,results,"{""brand"": ""Garnier"", ""type"": ""Face Wash""}",dev
-Q0159,safari laptop bag,brand_type,clean,results,"{""brand"": ""Safari"", ""type"": ""Laptop Bag""}",dev
-Q0160,safarri laptop bag,brand_type,typo,results,"{""brand"": ""Safari"", ""type"": ""Laptop Bag""}",test
-Q0161,safarilaptop bag,brand_type,glued,results,"{""brand"": ""Safari"", ""type"": ""Laptop Bag""}",dev
-Q0162,nike resistance band,brand_type,clean,results,"{""brand"": ""Nike"", ""type"": ""Resistance Band""}",dev
-Q0163,nike ressitance band,brand_type,typo,results,"{""brand"": ""Nike"", ""type"": ""Resistance Band""}",dev
-Q0164,nikeresistance band,brand_type,glued,results,"{""brand"": ""Nike"", ""type"": ""Resistance Band""}",test
-Q0165,zara formal shirt,brand_type,clean,results,"{""brand"": ""Zara"", ""type"": ""Formal Shirt""}",test
-Q0166,zara forrmal shirt,brand_type,typo,results,"{""brand"": ""Zara"", ""type"": ""Formal Shirt""}",dev
-Q0167,zaraformal shirt,brand_type,glued,results,"{""brand"": ""Zara"", ""type"": ""Formal Shirt""}",dev
-Q0168,zara office shirt,brand_type,synonym_heldout,results,"{""brand"": ""Zara"", ""type"": ""Formal Shirt""}",test
-Q0169,allen solly jeans,brand_type,clean,results,"{""brand"": ""Allen Solly"", ""type"": ""Jeans""}",dev
-Q0170,alleen solly jeans,brand_type,typo,results,"{""brand"": ""Allen Solly"", ""type"": ""Jeans""}",dev
-Q0171,allensollyjeans,brand_type,glued,results,"{""brand"": ""Allen Solly"", ""type"": ""Jeans""}",dev
-Q0172,allen solly denims,brand_type,synonym_heldout,results,"{""brand"": ""Allen Solly"", ""type"": ""Jeans""}",dev
-Q0173,us polo formal shirt,brand_type,clean,results,"{""brand"": ""US Polo"", ""type"": ""Formal Shirt""}",test
-Q0174,us polo formal shiirt,brand_type,typo,results,"{""brand"": ""US Polo"", ""type"": ""Formal Shirt""}",test
-Q0175,uspoloformal shirt,brand_type,glued,results,"{""brand"": ""US Polo"", ""type"": ""Formal Shirt""}",test
-Q0176,us polo office shirt,brand_type,synonym_heldout,results,"{""brand"": ""US Polo"", ""type"": ""Formal Shirt""}",test
-Q0177,h&m top,brand_type,clean,results,"{""brand"": ""H&M"", ""type"": ""Top""}",test
-Q0178,h&mtop,brand_type,glued,results,"{""brand"": ""H&M"", ""type"": ""Top""}",dev
-Q0179,mamaearth sunscreen,brand_type,clean,results,"{""brand"": ""Mamaearth"", ""type"": ""Sunscreen""}",dev
-Q0180,mamaeartth sunscreen,brand_type,typo,results,"{""brand"": ""Mamaearth"", ""type"": ""Sunscreen""}",dev
-Q0181,mamaearthsunscreen,brand_type,glued,results,"{""brand"": ""Mamaearth"", ""type"": ""Sunscreen""}",dev
-Q0182,mamaearth sunblock,brand_type,synonym_dict,results,"{""brand"": ""Mamaearth"", ""type"": ""Sunscreen""}",test
-Q0183,mamaearth sun cream,brand_type,synonym_heldout,results,"{""brand"": ""Mamaearth"", ""type"": ""Sunscreen""}",dev
-Q0184,skybags laptop bag,brand_type,clean,results,"{""brand"": ""Skybags"", ""type"": ""Laptop Bag""}",test
-Q0185,sykbags laptop bag,brand_type,typo,results,"{""brand"": ""Skybags"", ""type"": ""Laptop Bag""}",test
-Q0186,skybagslaptop bag,brand_type,glued,results,"{""brand"": ""Skybags"", ""type"": ""Laptop Bag""}",test
-Q0187,garnier face cream,brand_type,clean,results,"{""brand"": ""Garnier"", ""type"": ""Face Cream""}",test
-Q0188,garnier fcae cream,brand_type,typo,results,"{""brand"": ""Garnier"", ""type"": ""Face Cream""}",dev
-Q0189,garnierface cream,brand_type,glued,results,"{""brand"": ""Garnier"", ""type"": ""Face Cream""}",dev
-Q0190,butterfly rice cooker,brand_type,clean,results,"{""brand"": ""Butterfly"", ""type"": ""Rice Cooker""}",test
-Q0191,butterfly rice cookker,brand_type,typo,results,"{""brand"": ""Butterfly"", ""type"": ""Rice Cooker""}",dev
-Q0192,butterflyrice cooker,brand_type,glued,results,"{""brand"": ""Butterfly"", ""type"": ""Rice Cooker""}",dev
-Q0193,metro running shoes,brand_type,clean,results,"{""brand"": ""Metro"", ""type"": ""Running Shoes""}",dev
-Q0194,metro running shhoes,brand_type,typo,results,"{""brand"": ""Metro"", ""type"": ""Running Shoes""}",test
-Q0195,metrorunning shoes,brand_type,glued,results,"{""brand"": ""Metro"", ""type"": ""Running Shoes""}",dev
-Q0196,metro jogging shoes,brand_type,synonym_heldout,results,"{""brand"": ""Metro"", ""type"": ""Running Shoes""}",test
-Q0197,apple 5g smartphone,brand_type,clean,results,"{""brand"": ""Apple"", ""type"": ""5G Smartphone""}",test
-Q0198,appple 5g smartphone,brand_type,typo,results,"{""brand"": ""Apple"", ""type"": ""5G Smartphone""}",dev
-Q0199,apple5g smartphone,brand_type,glued,results,"{""brand"": ""Apple"", ""type"": ""5G Smartphone""}",dev
-Q0200,apple 5g phone,brand_type,synonym_dict,results,"{""brand"": ""Apple"", ""type"": ""5G Smartphone""}",test
-Q0201,reebok sports shoes,brand_type,clean,results,"{""brand"": ""Reebok"", ""type"": ""Sports Shoes""}",test
-Q0202,reebook sports shoes,brand_type,typo,results,"{""brand"": ""Reebok"", ""type"": ""Sports Shoes""}",test
-Q0203,reeboksports shoes,brand_type,glued,results,"{""brand"": ""Reebok"", ""type"": ""Sports Shoes""}",test
-Q0204,nivia dumbbells,brand_type,clean,results,"{""brand"": ""Nivia"", ""type"": ""Dumbbells""}",test
-Q0205,nivia dmubbells,brand_type,typo,results,"{""brand"": ""Nivia"", ""type"": ""Dumbbells""}",dev
-Q0206,niviadumbbells,brand_type,glued,results,"{""brand"": ""Nivia"", ""type"": ""Dumbbells""}",test
-Q0207,nivia hand weights,brand_type,synonym_heldout,results,"{""brand"": ""Nivia"", ""type"": ""Dumbbells""}",test
-Q0208,wildcraft sling bag,brand_type,clean,results,"{""brand"": ""Wildcraft"", ""type"": ""Sling Bag""}",dev
-Q0209,wiildcraft sling bag,brand_type,typo,results,"{""brand"": ""Wildcraft"", ""type"": ""Sling Bag""}",test
-Q0210,wildcraftsling bag,brand_type,glued,results,"{""brand"": ""Wildcraft"", ""type"": ""Sling Bag""}",dev
-Q0211,bata flip flops,brand_type,clean,results,"{""brand"": ""Bata"", ""type"": ""Flip Flops""}",dev
-Q0212,baata flip flops,brand_type,typo,results,"{""brand"": ""Bata"", ""type"": ""Flip Flops""}",test
-Q0213,bataflip flops,brand_type,glued,results,"{""brand"": ""Bata"", ""type"": ""Flip Flops""}",test
-Q0214,bata chappals,brand_type,synonym_heldout,results,"{""brand"": ""Bata"", ""type"": ""Flip Flops""}",dev
-Q0215,bose neckband,brand_type,clean,results,"{""brand"": ""Bose"", ""type"": ""Neckband""}",dev
-Q0216,bose neckbnad,brand_type,typo,results,"{""brand"": ""Bose"", ""type"": ""Neckband""}",dev
-Q0217,boseneckband,brand_type,glued,results,"{""brand"": ""Bose"", ""type"": ""Neckband""}",dev
-Q0218,bose neckband earphones,brand_type,synonym_heldout,results,"{""brand"": ""Bose"", ""type"": ""Neckband""}",test
-Q0219,puma sports shoes,brand_type,clean,results,"{""brand"": ""Puma"", ""type"": ""Sports Shoes""}",test
-Q0220,puma spnrts shoes,brand_type,typo,results,"{""brand"": ""Puma"", ""type"": ""Sports Shoes""}",test
-Q0221,pumasports shoes,brand_type,glued,results,"{""brand"": ""Puma"", ""type"": ""Sports Shoes""}",dev
-Q0222,philips rice cooker,brand_type,clean,results,"{""brand"": ""Philips"", ""type"": ""Rice Cooker""}",dev
-Q0223,philips rice coooker,brand_type,typo,results,"{""brand"": ""Philips"", ""type"": ""Rice Cooker""}",test
-Q0224,philipsrice cooker,brand_type,glued,results,"{""brand"": ""Philips"", ""type"": ""Rice Cooker""}",test
-Q0225,w leggings,brand_type,clean,results,"{""brand"": ""W"", ""type"": ""Leggings""}",test
-Q0226,w leggiings,brand_type,typo,results,"{""brand"": ""W"", ""type"": ""Leggings""}",test
-Q0227,wleggings,brand_type,glued,results,"{""brand"": ""W"", ""type"": ""Leggings""}",test
-Q0228,lenovo 2-in-1 laptop,brand_type,clean,results,"{""brand"": ""Lenovo"", ""type"": ""2-in-1 Laptop""}",test
-Q0229,lenovo 2-in-1 lbptop,brand_type,typo,results,"{""brand"": ""Lenovo"", ""type"": ""2-in-1 Laptop""}",dev
-Q0230,lenovo2-in-1 laptop,brand_type,glued,results,"{""brand"": ""Lenovo"", ""type"": ""2-in-1 Laptop""}",test
-Q0231,american tourister duffel bag,brand_type,clean,results,"{""brand"": ""American Tourister"", ""type"": ""Duffel Bag""}",dev
-Q0232,american touristter duffel bag,brand_type,typo,results,"{""brand"": ""American Tourister"", ""type"": ""Duffel Bag""}",test
-Q0233,americantouristerduffel bag,brand_type,glued,results,"{""brand"": ""American Tourister"", ""type"": ""Duffel Bag""}",dev
-Q0234,american tourister gym bag,brand_type,synonym_dict,results,"{""brand"": ""American Tourister"", ""type"": ""Duffel Bag""}",test
-Q0235,pigeon mixer grinder,brand_type,clean,results,"{""brand"": ""Pigeon"", ""type"": ""Mixer Grinder""}",dev
-Q0236,pigeon mixer grrinder,brand_type,typo,results,"{""brand"": ""Pigeon"", ""type"": ""Mixer Grinder""}",test
-Q0237,pigeonmixer grinder,brand_type,glued,results,"{""brand"": ""Pigeon"", ""type"": ""Mixer Grinder""}",dev
-Q0238,pigeon mixer,brand_type,synonym_dict,results,"{""brand"": ""Pigeon"", ""type"": ""Mixer Grinder""}",test
-Q0239,realme flagship phone,brand_type,clean,results,"{""brand"": ""Realme"", ""type"": ""Flagship Phone""}",test
-Q0240,realme flagsihp phone,brand_type,typo,results,"{""brand"": ""Realme"", ""type"": ""Flagship Phone""}",test
-Q0241,realmeflagship phone,brand_type,glued,results,"{""brand"": ""Realme"", ""type"": ""Flagship Phone""}",test
-Q0242,metro ballerinas,brand_type,clean,results,"{""brand"": ""Metro"", ""type"": ""Ballerinas""}",dev
-Q0243,metro ballreinas,brand_type,typo,results,"{""brand"": ""Metro"", ""type"": ""Ballerinas""}",test
-Q0244,metroballerinas,brand_type,glued,results,"{""brand"": ""Metro"", ""type"": ""Ballerinas""}",dev
-Q0245,metro flats,brand_type,synonym_heldout,results,"{""brand"": ""Metro"", ""type"": ""Ballerinas""}",test
-Q0246,reebok sneakers,brand_type,clean,results,"{""brand"": ""Reebok"", ""type"": ""Sneakers""}",dev
-Q0247,reeboksneakers,brand_type,glued,results,"{""brand"": ""Reebok"", ""type"": ""Sneakers""}",test
-Q0248,reebok trainers,brand_type,synonym_heldout,results,"{""brand"": ""Reebok"", ""type"": ""Sneakers""}",dev
-Q0249,nivia cricket bat,brand_type,clean,results,"{""brand"": ""Nivia"", ""type"": ""Cricket Bat""}",dev
-Q0250,niviia cricket bat,brand_type,typo,results,"{""brand"": ""Nivia"", ""type"": ""Cricket Bat""}",test
-Q0251,niviacricket bat,brand_type,glued,results,"{""brand"": ""Nivia"", ""type"": ""Cricket Bat""}",test
-Q0252,us polo shorts,brand_type,clean,results,"{""brand"": ""US Polo"", ""type"": ""Shorts""}",dev
-Q0253,us polo storts,brand_type,typo,results,"{""brand"": ""US Polo"", ""type"": ""Shorts""}",dev
-Q0254,uspoloshorts,brand_type,glued,results,"{""brand"": ""US Polo"", ""type"": ""Shorts""}",dev
-Q0255,h&m kurti,brand_type,clean,results,"{""brand"": ""H&M"", ""type"": ""Kurti""}",dev
-Q0256,h&m kumti,brand_type,typo,results,"{""brand"": ""H&M"", ""type"": ""Kurti""}",dev
-Q0257,h&mkurti,brand_type,glued,results,"{""brand"": ""H&M"", ""type"": ""Kurti""}",test
-Q0258,h&m kurta,brand_type,synonym_dict,results,"{""brand"": ""H&M"", ""type"": ""Kurti""}",dev
-Q0259,woodland sports shoes,brand_type,clean,results,"{""brand"": ""Woodland"", ""type"": ""Sports Shoes""}",test
-Q0260,woodand sports shoes,brand_type,typo,results,"{""brand"": ""Woodland"", ""type"": ""Sports Shoes""}",test
-Q0261,woodlandsports shoes,brand_type,glued,results,"{""brand"": ""Woodland"", ""type"": ""Sports Shoes""}",test
-Q0262,us polo jacket,brand_type,clean,results,"{""brand"": ""US Polo"", ""type"": ""Jacket""}",dev
-Q0263,us ploo jacket,brand_type,typo,results,"{""brand"": ""US Polo"", ""type"": ""Jacket""}",dev
-Q0264,uspolojacket,brand_type,glued,results,"{""brand"": ""US Polo"", ""type"": ""Jacket""}",dev
-Q0265,skybags sling bag,brand_type,clean,results,"{""brand"": ""Skybags"", ""type"": ""Sling Bag""}",test
-Q0266,skybags slng bag,brand_type,typo,results,"{""brand"": ""Skybags"", ""type"": ""Sling Bag""}",dev
-Q0267,skybagssling bag,brand_type,glued,results,"{""brand"": ""Skybags"", ""type"": ""Sling Bag""}",test
-Q0268,mamaearth moisturizer,brand_type,clean,results,"{""brand"": ""Mamaearth"", ""type"": ""Moisturizer""}",test
-Q0269,mmaaearth moisturizer,brand_type,typo,results,"{""brand"": ""Mamaearth"", ""type"": ""Moisturizer""}",test
-Q0270,mamaearthmoisturizer,brand_type,glued,results,"{""brand"": ""Mamaearth"", ""type"": ""Moisturizer""}",test
-Q0271,mamaearth moisturiser,brand_type,synonym_dict,results,"{""brand"": ""Mamaearth"", ""type"": ""Moisturizer""}",dev
-Q0272,noise neckband,brand_type,clean,results,"{""brand"": ""Noise"", ""type"": ""Neckband""}",test
-Q0273,noise neckbband,brand_type,typo,results,"{""brand"": ""Noise"", ""type"": ""Neckband""}",test
-Q0274,noiseneckband,brand_type,glued,results,"{""brand"": ""Noise"", ""type"": ""Neckband""}",test
-Q0275,noise neckband earphones,brand_type,synonym_heldout,results,"{""brand"": ""Noise"", ""type"": ""Neckband""}",dev
-Q0276,2-in-1 laptop under 89700,type_price,clean,results,"{""price_max"": 89700, ""type"": ""2-in-1 Laptop""}",dev
-Q0277,2-in-1 latpop under 89700,type_price,typo,results,"{""price_max"": 89700, ""type"": ""2-in-1 Laptop""}",test
-Q0278,laptop under 152200,type_price,clean,results,"{""price_max"": 152200, ""type"": ""Laptop""}",dev
-Q0279,lapttop under 152200,type_price,typo,results,"{""price_max"": 152200, ""type"": ""Laptop""}",test
-Q0280,notebook computer under 152200,type_price,synonym_heldout,results,"{""price_max"": 152200, ""type"": ""Laptop""}",test
-Q0281,duffel bag under 6200,type_price,clean,results,"{""price_max"": 6200, ""type"": ""Duffel Bag""}",test
-Q0282,dufful bag under 6200,type_price,typo,results,"{""price_max"": 6200, ""type"": ""Duffel Bag""}",dev
-Q0283,gym bag under 6200,type_price,synonym_dict,results,"{""price_max"": 6200, ""type"": ""Duffel Bag""}",test
-Q0284,face wash under 500,type_price,clean,results,"{""price_max"": 500, ""type"": ""Face Wash""}",test
-Q0285,face waash under 500,type_price,typo,results,"{""price_max"": 500, ""type"": ""Face Wash""}",test
-Q0286,face cleanser under 500,type_price,synonym_heldout,results,"{""price_max"": 500, ""type"": ""Face Wash""}",dev
-Q0287,hoodie under 2600,type_price,clean,results,"{""price_max"": 2600, ""type"": ""Hoodie""}",dev
-Q0288,hoomie under 2600,type_price,typo,results,"{""price_max"": 2600, ""type"": ""Hoodie""}",dev
-Q0289,sweatshirt under 2600,type_price,synonym_heldout,results,"{""price_max"": 2600, ""type"": ""Hoodie""}",dev
-Q0290,dress under 3100,type_price,clean,results,"{""price_max"": 3100, ""type"": ""Dress""}",test
-Q0291,dreess under 3100,type_price,typo,results,"{""price_max"": 3100, ""type"": ""Dress""}",test
-Q0292,frock under 3100,type_price,synonym_heldout,results,"{""price_max"": 3100, ""type"": ""Dress""}",dev
-Q0293,moisturizer under 900,type_price,clean,results,"{""price_max"": 900, ""type"": ""Moisturizer""}",test
-Q0294,mooisturizer under 900,type_price,typo,results,"{""price_max"": 900, ""type"": ""Moisturizer""}",dev
-Q0295,moisturiser under 900,type_price,synonym_dict,results,"{""price_max"": 900, ""type"": ""Moisturizer""}",test
-Q0296,sandals under 5400,type_price,clean,results,"{""price_max"": 5400, ""type"": ""Sandals""}",dev
-Q0297,snadals under 5400,type_price,typo,results,"{""price_max"": 5400, ""type"": ""Sandals""}",dev
-Q0298,t-shirt under 2200,type_price,clean,results,"{""price_max"": 2200, ""type"": ""T-Shirt""}",dev
-Q0299,tee under 2200,type_price,synonym_dict,results,"{""price_max"": 2200, ""type"": ""T-Shirt""}",dev
-Q0300,laptop under 151500,type_price,clean,results,"{""price_max"": 151500, ""type"": ""Laptop""}",dev
-Q0301,laaptop under 151500,type_price,typo,results,"{""price_max"": 151500, ""type"": ""Laptop""}",dev
-Q0302,notebook computer under 151500,type_price,synonym_heldout,results,"{""price_max"": 151500, ""type"": ""Laptop""}",test
-Q0303,face wash under 1000,type_price,clean,results,"{""price_max"": 1000, ""type"": ""Face Wash""}",test
-Q0304,face wassh under 1000,type_price,typo,results,"{""price_max"": 1000, ""type"": ""Face Wash""}",dev
-Q0305,face cleanser under 1000,type_price,synonym_heldout,results,"{""price_max"": 1000, ""type"": ""Face Wash""}",test
-Q0306,laptop bag under 1400,type_price,clean,results,"{""price_max"": 1400, ""type"": ""Laptop Bag""}",dev
-Q0307,latop bag under 1400,type_price,typo,results,"{""price_max"": 1400, ""type"": ""Laptop Bag""}",test
-Q0308,resistance band under 3900,type_price,clean,results,"{""price_max"": 3900, ""type"": ""Resistance Band""}",test
-Q0309,reistance band under 3900,type_price,typo,results,"{""price_max"": 3900, ""type"": ""Resistance Band""}",test
-Q0310,formal shirt under 3400,type_price,clean,results,"{""price_max"": 3400, ""type"": ""Formal Shirt""}",dev
-Q0311,foormal shirt under 3400,type_price,typo,results,"{""price_max"": 3400, ""type"": ""Formal Shirt""}",dev
-Q0312,office shirt under 3400,type_price,synonym_heldout,results,"{""price_max"": 3400, ""type"": ""Formal Shirt""}",dev
-Q0313,jeans under 2200,type_price,clean,results,"{""price_max"": 2200, ""type"": ""Jeans""}",test
-Q0314,jeasn under 2200,type_price,typo,results,"{""price_max"": 2200, ""type"": ""Jeans""}",test
-Q0315,denims under 2200,type_price,synonym_heldout,results,"{""price_max"": 2200, ""type"": ""Jeans""}",test
-Q0316,formal shirt under 2100,type_price,clean,results,"{""price_max"": 2100, ""type"": ""Formal Shirt""}",test
-Q0317,fhrmal shirt under 2100,type_price,typo,results,"{""price_max"": 2100, ""type"": ""Formal Shirt""}",dev
-Q0318,office shirt under 2100,type_price,synonym_heldout,results,"{""price_max"": 2100, ""type"": ""Formal Shirt""}",dev
-Q0319,top under 1700,type_price,clean,results,"{""price_max"": 1700, ""type"": ""Top""}",test
-Q0320,sunscreen under 1300,type_price,clean,results,"{""price_max"": 1300, ""type"": ""Sunscreen""}",test
-Q0321,snuscreen under 1300,type_price,typo,results,"{""price_max"": 1300, ""type"": ""Sunscreen""}",dev
-Q0322,sunblock under 1300,type_price,synonym_dict,results,"{""price_max"": 1300, ""type"": ""Sunscreen""}",dev
-Q0323,sun cream under 1300,type_price,synonym_heldout,results,"{""price_max"": 1300, ""type"": ""Sunscreen""}",test
-Q0324,laptop bag under 1500,type_price,clean,results,"{""price_max"": 1500, ""type"": ""Laptop Bag""}",test
-Q0325,laptpo bag under 1500,type_price,typo,results,"{""price_max"": 1500, ""type"": ""Laptop Bag""}",dev
-Q0326,face cream under 1600,type_price,clean,results,"{""price_max"": 1600, ""type"": ""Face Cream""}",dev
-Q0327,face creeam under 1600,type_price,typo,results,"{""price_max"": 1600, ""type"": ""Face Cream""}",test
-Q0328,rice cooker under 8300,type_price,clean,results,"{""price_max"": 8300, ""type"": ""Rice Cooker""}",test
-Q0329,rice cokoer under 8300,type_price,typo,results,"{""price_max"": 8300, ""type"": ""Rice Cooker""}",dev
-Q0330,running shoes under 4600,type_price,clean,results,"{""price_max"": 4600, ""type"": ""Running Shoes""}",test
-Q0331,running shes under 4600,type_price,typo,results,"{""price_max"": 4600, ""type"": ""Running Shoes""}",dev
-Q0332,jogging shoes under 4600,type_price,synonym_heldout,results,"{""price_max"": 4600, ""type"": ""Running Shoes""}",test
-Q0333,5g smartphone under 51100,type_price,clean,results,"{""price_max"": 51100, ""type"": ""5G Smartphone""}",dev
-Q0334,5g smartphnoe under 51100,type_price,typo,results,"{""price_max"": 51100, ""type"": ""5G Smartphone""}",dev
-Q0335,5g phone under 51100,type_price,synonym_dict,results,"{""price_max"": 51100, ""type"": ""5G Smartphone""}",test
-Q0336,sports shoes under 4500,type_price,clean,results,"{""price_max"": 4500, ""type"": ""Sports Shoes""}",dev
-Q0337,sports shoqs under 4500,type_price,typo,results,"{""price_max"": 4500, ""type"": ""Sports Shoes""}",test
-Q0338,dumbbells under 3000,type_price,clean,results,"{""price_max"": 3000, ""type"": ""Dumbbells""}",test
-Q0339,dumbbels under 3000,type_price,typo,results,"{""price_max"": 3000, ""type"": ""Dumbbells""}",dev
-Q0340,hand weights under 3000,type_price,synonym_heldout,results,"{""price_max"": 3000, ""type"": ""Dumbbells""}",dev
-Q0341,sling bag under 6300,type_price,clean,results,"{""price_max"": 6300, ""type"": ""Sling Bag""}",test
-Q0342,sing bag under 6300,type_price,typo,results,"{""price_max"": 6300, ""type"": ""Sling Bag""}",dev
-Q0343,flip flops under 5200,type_price,clean,results,"{""price_max"": 5200, ""type"": ""Flip Flops""}",dev
-Q0344,flip fllops under 5200,type_price,typo,results,"{""price_max"": 5200, ""type"": ""Flip Flops""}",test
-Q0345,chappals under 5200,type_price,synonym_heldout,results,"{""price_max"": 5200, ""type"": ""Flip Flops""}",test
-Q0346,neckband under 12100,type_price,clean,results,"{""price_max"": 12100, ""type"": ""Neckband""}",dev
-Q0347,necckband under 12100,type_price,typo,results,"{""price_max"": 12100, ""type"": ""Neckband""}",test
-Q0348,neckband earphones under 12100,type_price,synonym_heldout,results,"{""price_max"": 12100, ""type"": ""Neckband""}",test
-Q0349,sports shoes under 3300,type_price,clean,results,"{""price_max"": 3300, ""type"": ""Sports Shoes""}",dev
-Q0350,sports sohes under 3300,type_price,typo,results,"{""price_max"": 3300, ""type"": ""Sports Shoes""}",test
-Q0351,rice cooker under 7500,type_price,clean,results,"{""price_max"": 7500, ""type"": ""Rice Cooker""}",dev
-Q0352,ride cooker under 7500,type_price,typo,results,"{""price_max"": 7500, ""type"": ""Rice Cooker""}",test
-Q0353,leggings under 2800,type_price,clean,results,"{""price_max"": 2800, ""type"": ""Leggings""}",dev
-Q0354,leggnigs under 2800,type_price,typo,results,"{""price_max"": 2800, ""type"": ""Leggings""}",test
-Q0355,2-in-1 laptop under 161400,type_price,clean,results,"{""price_max"": 161400, ""type"": ""2-in-1 Laptop""}",test
-Q0356,2-in-1 lapotp under 161400,type_price,typo,results,"{""price_max"": 161400, ""type"": ""2-in-1 Laptop""}",test
-Q0357,duffel bag under 6800,type_price,clean,results,"{""price_max"": 6800, ""type"": ""Duffel Bag""}",test
-Q0358,dufel bag under 6800,type_price,typo,results,"{""price_max"": 6800, ""type"": ""Duffel Bag""}",test
-Q0359,gym bag under 6800,type_price,synonym_dict,results,"{""price_max"": 6800, ""type"": ""Duffel Bag""}",dev
-Q0360,mixer grinder under 4500,type_price,clean,results,"{""price_max"": 4500, ""type"": ""Mixer Grinder""}",test
-Q0361,mixer grrinder under 4500,type_price,typo,results,"{""price_max"": 4500, ""type"": ""Mixer Grinder""}",test
-Q0362,mixer under 4500,type_price,synonym_dict,results,"{""price_max"": 4500, ""type"": ""Mixer Grinder""}",dev
-Q0363,flagship phone under 93100,type_price,clean,results,"{""price_max"": 93100, ""type"": ""Flagship Phone""}",test
-Q0364,flagshp phone under 93100,type_price,typo,results,"{""price_max"": 93100, ""type"": ""Flagship Phone""}",dev
-Q0365,ballerinas under 4000,type_price,clean,results,"{""price_max"": 4000, ""type"": ""Ballerinas""}",dev
-Q0366,ballernas under 4000,type_price,typo,results,"{""price_max"": 4000, ""type"": ""Ballerinas""}",test
-Q0367,flats under 4000,type_price,synonym_heldout,results,"{""price_max"": 4000, ""type"": ""Ballerinas""}",dev
-Q0368,sneakers under 3000,type_price,clean,results,"{""price_max"": 3000, ""type"": ""Sneakers""}",dev
-Q0369,sneeakers under 3000,type_price,typo,results,"{""price_max"": 3000, ""type"": ""Sneakers""}",dev
-Q0370,trainers under 3000,type_price,synonym_heldout,results,"{""price_max"": 3000, ""type"": ""Sneakers""}",test
-Q0371,cricket bat under 1200,type_price,clean,results,"{""price_max"": 1200, ""type"": ""Cricket Bat""}",dev
-Q0372,crimket bat under 1200,type_price,typo,results,"{""price_max"": 1200, ""type"": ""Cricket Bat""}",test
-Q0373,shorts under 2300,type_price,clean,results,"{""price_max"": 2300, ""type"": ""Shorts""}",test
-Q0374,shrts under 2300,type_price,typo,results,"{""price_max"": 2300, ""type"": ""Shorts""}",test
-Q0375,leggings under 3200,type_price,clean,results,"{""price_max"": 3200, ""type"": ""Leggings""}",test
-Q0376,leggnigs under 3200,type_price,typo,results,"{""price_max"": 3200, ""type"": ""Leggings""}",dev
-Q0377,kurti under 3000,type_price,clean,results,"{""price_max"": 3000, ""type"": ""Kurti""}",dev
-Q0378,kurtti under 3000,type_price,typo,results,"{""price_max"": 3000, ""type"": ""Kurti""}",test
-Q0379,kurta under 3000,type_price,synonym_dict,results,"{""price_max"": 3000, ""type"": ""Kurti""}",test
-Q0380,sports shoes under 3000,type_price,clean,results,"{""price_max"": 3000, ""type"": ""Sports Shoes""}",test
-Q0381,sports shhoes under 3000,type_price,typo,results,"{""price_max"": 3000, ""type"": ""Sports Shoes""}",dev
-Q0382,jacket under 2200,type_price,clean,results,"{""price_max"": 2200, ""type"": ""Jacket""}",dev
-Q0383,jaacket under 2200,type_price,typo,results,"{""price_max"": 2200, ""type"": ""Jacket""}",dev
-Q0384,moisturizer under 700,type_price,clean,results,"{""price_max"": 700, ""type"": ""Moisturizer""}",dev
-Q0385,moistmrizer under 700,type_price,typo,results,"{""price_max"": 700, ""type"": ""Moisturizer""}",dev
-Q0386,moisturiser under 700,type_price,synonym_dict,results,"{""price_max"": 700, ""type"": ""Moisturizer""}",test
-Q0387,sneakers under 3800,type_price,clean,results,"{""price_max"": 3800, ""type"": ""Sneakers""}",test
-Q0388,snekaers under 3800,type_price,typo,results,"{""price_max"": 3800, ""type"": ""Sneakers""}",test
-Q0389,trainers under 3800,type_price,synonym_heldout,results,"{""price_max"": 3800, ""type"": ""Sneakers""}",dev
-Q0390,apple 2-in-1 laptop under 155300,brand_type_price,clean,results,"{""brand"": ""Apple"", ""price_max"": 155300, ""type"": ""2-in-1 Laptop""}",test
-Q0391,apple 2-in-1 ldptop under 155300,brand_type_price,typo,results,"{""brand"": ""Apple"", ""price_max"": 155300, ""type"": ""2-in-1 Laptop""}",test
-Q0392,apple2-in-1 laptop under 155300,brand_type_price,glued,results,"{""brand"": ""Apple"", ""price_max"": 155300, ""type"": ""2-in-1 Laptop""}",dev
-Q0393,hp laptop under 192000,brand_type_price,clean,results,"{""brand"": ""HP"", ""price_max"": 192000, ""type"": ""Laptop""}",test
-Q0394,hp lapotp under 192000,brand_type_price,typo,results,"{""brand"": ""HP"", ""price_max"": 192000, ""type"": ""Laptop""}",test
-Q0395,hplaptop under 192000,brand_type_price,glued,results,"{""brand"": ""HP"", ""price_max"": 192000, ""type"": ""Laptop""}",test
-Q0396,skybags duffel bag under 4900,brand_type_price,clean,results,"{""brand"": ""Skybags"", ""price_max"": 4900, ""type"": ""Duffel Bag""}",dev
-Q0397,skybags dufiel bag under 4900,brand_type_price,typo,results,"{""brand"": ""Skybags"", ""price_max"": 4900, ""type"": ""Duffel Bag""}",test
-Q0398,skybagsduffel bag under 4900,brand_type_price,glued,results,"{""brand"": ""Skybags"", ""price_max"": 4900, ""type"": ""Duffel Bag""}",dev
-Q0399,the ordinary face wash under 500,brand_type_price,clean,results,"{""brand"": ""The Ordinary"", ""price_max"": 500, ""type"": ""Face Wash""}",dev
-Q0400,the ordnary face wash under 500,brand_type_price,typo,results,"{""brand"": ""The Ordinary"", ""price_max"": 500, ""type"": ""Face Wash""}",dev
-Q0401,theordinaryface wash under 500,brand_type_price,glued,results,"{""brand"": ""The Ordinary"", ""price_max"": 500, ""type"": ""Face Wash""}",test
-Q0402,roadster hoodie under 2500,brand_type_price,clean,results,"{""brand"": ""Roadster"", ""price_max"": 2500, ""type"": ""Hoodie""}",dev
-Q0403,roadster hoozie under 2500,brand_type_price,typo,results,"{""brand"": ""Roadster"", ""price_max"": 2500, ""type"": ""Hoodie""}",dev
-Q0404,roadsterhoodie under 2500,brand_type_price,glued,results,"{""brand"": ""Roadster"", ""price_max"": 2500, ""type"": ""Hoodie""}",dev
-Q0405,w dress under 2200,brand_type_price,clean,results,"{""brand"": ""W"", ""price_max"": 2200, ""type"": ""Dress""}",dev
-Q0406,wdress under 2200,brand_type_price,glued,results,"{""brand"": ""W"", ""price_max"": 2200, ""type"": ""Dress""}",test
-Q0407,lakme moisturizer under 600,brand_type_price,clean,results,"{""brand"": ""Lakme"", ""price_max"": 600, ""type"": ""Moisturizer""}",dev
-Q0408,lakme moistuoizer under 600,brand_type_price,typo,results,"{""brand"": ""Lakme"", ""price_max"": 600, ""type"": ""Moisturizer""}",test
-Q0409,lakmemoisturizer under 600,brand_type_price,glued,results,"{""brand"": ""Lakme"", ""price_max"": 600, ""type"": ""Moisturizer""}",test
-Q0410,nike sandals under 4800,brand_type_price,clean,results,"{""brand"": ""Nike"", ""price_max"": 4800, ""type"": ""Sandals""}",dev
-Q0411,nie sandals under 4800,brand_type_price,typo,results,"{""brand"": ""Nike"", ""price_max"": 4800, ""type"": ""Sandals""}",test
-Q0412,nikesandals under 4800,brand_type_price,glued,results,"{""brand"": ""Nike"", ""price_max"": 4800, ""type"": ""Sandals""}",test
-Q0413,h&m t-shirt under 3700,brand_type_price,clean,results,"{""brand"": ""H&M"", ""price_max"": 3700, ""type"": ""T-Shirt""}",test
-Q0414,h&mt-shirt under 3700,brand_type_price,glued,results,"{""brand"": ""H&M"", ""price_max"": 3700, ""type"": ""T-Shirt""}",test
-Q0415,asus laptop under 157700,brand_type_price,clean,results,"{""brand"": ""Asus"", ""price_max"": 157700, ""type"": ""Laptop""}",test
-Q0416,asus laptjp under 157700,brand_type_price,typo,results,"{""brand"": ""Asus"", ""price_max"": 157700, ""type"": ""Laptop""}",dev
-Q0417,asuslaptop under 157700,brand_type_price,glued,results,"{""brand"": ""Asus"", ""price_max"": 157700, ""type"": ""Laptop""}",dev
-Q0418,garnier face wash under 1400,brand_type_price,clean,results,"{""brand"": ""Garnier"", ""price_max"": 1400, ""type"": ""Face Wash""}",test
-Q0419,ganier face wash under 1400,brand_type_price,typo,results,"{""brand"": ""Garnier"", ""price_max"": 1400, ""type"": ""Face Wash""}",dev
-Q0420,garnierface wash under 1400,brand_type_price,glued,results,"{""brand"": ""Garnier"", ""price_max"": 1400, ""type"": ""Face Wash""}",dev
-Q0421,safari laptop bag under 1500,brand_type_price,clean,results,"{""brand"": ""Safari"", ""price_max"": 1500, ""type"": ""Laptop Bag""}",test
-Q0422,saffari laptop bag under 1500,brand_type_price,typo,results,"{""brand"": ""Safari"", ""price_max"": 1500, ""type"": ""Laptop Bag""}",test
-Q0423,safarilaptop bag under 1500,brand_type_price,glued,results,"{""brand"": ""Safari"", ""price_max"": 1500, ""type"": ""Laptop Bag""}",dev
-Q0424,nike resistance band under 3900,brand_type_price,clean,results,"{""brand"": ""Nike"", ""price_max"": 3900, ""type"": ""Resistance Band""}",dev
-Q0425,nike resistance bad under 3900,brand_type_price,typo,results,"{""brand"": ""Nike"", ""price_max"": 3900, ""type"": ""Resistance Band""}",test
-Q0426,nikeresistance band under 3900,brand_type_price,glued,results,"{""brand"": ""Nike"", ""price_max"": 3900, ""type"": ""Resistance Band""}",dev
-Q0427,zara formal shirt under 2800,brand_type_price,clean,results,"{""brand"": ""Zara"", ""price_max"": 2800, ""type"": ""Formal Shirt""}",test
-Q0428,zara formal shrit under 2800,brand_type_price,typo,results,"{""brand"": ""Zara"", ""price_max"": 2800, ""type"": ""Formal Shirt""}",test
-Q0429,zaraformal shirt under 2800,brand_type_price,glued,results,"{""brand"": ""Zara"", ""price_max"": 2800, ""type"": ""Formal Shirt""}",dev
-Q0430,allen solly jeans under 1800,brand_type_price,clean,results,"{""brand"": ""Allen Solly"", ""price_max"": 1800, ""type"": ""Jeans""}",test
-Q0431,alleen solly jeans under 1800,brand_type_price,typo,results,"{""brand"": ""Allen Solly"", ""price_max"": 1800, ""type"": ""Jeans""}",test
-Q0432,allensollyjeans under 1800,brand_type_price,glued,results,"{""brand"": ""Allen Solly"", ""price_max"": 1800, ""type"": ""Jeans""}",test
-Q0433,us polo formal shirt under 3600,brand_type_price,clean,results,"{""brand"": ""US Polo"", ""price_max"": 3600, ""type"": ""Formal Shirt""}",test
-Q0434,us polo formal shsrt under 3600,brand_type_price,typo,results,"{""brand"": ""US Polo"", ""price_max"": 3600, ""type"": ""Formal Shirt""}",dev
-Q0435,uspoloformal shirt under 3600,brand_type_price,glued,results,"{""brand"": ""US Polo"", ""price_max"": 3600, ""type"": ""Formal Shirt""}",dev
-Q0436,mamaearth sunscreen under 900,brand_type_price,clean,results,"{""brand"": ""Mamaearth"", ""price_max"": 900, ""type"": ""Sunscreen""}",dev
-Q0437,mamaearmh sunscreen under 900,brand_type_price,typo,results,"{""brand"": ""Mamaearth"", ""price_max"": 900, ""type"": ""Sunscreen""}",dev
-Q0438,mamaearthsunscreen under 900,brand_type_price,glued,results,"{""brand"": ""Mamaearth"", ""price_max"": 900, ""type"": ""Sunscreen""}",test
-Q0439,skybags laptop bag under 1900,brand_type_price,clean,results,"{""brand"": ""Skybags"", ""price_max"": 1900, ""type"": ""Laptop Bag""}",test
-Q0440,skybags lapzop bag under 1900,brand_type_price,typo,results,"{""brand"": ""Skybags"", ""price_max"": 1900, ""type"": ""Laptop Bag""}",dev
-Q0441,skybagslaptop bag under 1900,brand_type_price,glued,results,"{""brand"": ""Skybags"", ""price_max"": 1900, ""type"": ""Laptop Bag""}",test
-Q0442,butterfly rice cooker under 8400,brand_type_price,clean,results,"{""brand"": ""Butterfly"", ""price_max"": 8400, ""type"": ""Rice Cooker""}",test
-Q0443,butterfly rice cuoker under 8400,brand_type_price,typo,results,"{""brand"": ""Butterfly"", ""price_max"": 8400, ""type"": ""Rice Cooker""}",dev
-Q0444,butterflyrice cooker under 8400,brand_type_price,glued,results,"{""brand"": ""Butterfly"", ""price_max"": 8400, ""type"": ""Rice Cooker""}",test
-Q0445,metro running shoes under 5300,brand_type_price,clean,results,"{""brand"": ""Metro"", ""price_max"": 5300, ""type"": ""Running Shoes""}",dev
-Q0446,metro runninng shoes under 5300,brand_type_price,typo,results,"{""brand"": ""Metro"", ""price_max"": 5300, ""type"": ""Running Shoes""}",dev
-Q0447,metrorunning shoes under 5300,brand_type_price,glued,results,"{""brand"": ""Metro"", ""price_max"": 5300, ""type"": ""Running Shoes""}",test
-Q0448,apple 5g smartphone under 77600,brand_type_price,clean,results,"{""brand"": ""Apple"", ""price_max"": 77600, ""type"": ""5G Smartphone""}",test
-Q0449,apple 5g smartphonne under 77600,brand_type_price,typo,results,"{""brand"": ""Apple"", ""price_max"": 77600, ""type"": ""5G Smartphone""}",dev
-Q0450,apple5g smartphone under 77600,brand_type_price,glued,results,"{""brand"": ""Apple"", ""price_max"": 77600, ""type"": ""5G Smartphone""}",dev
-Q0451,reebok sports shoes under 3000,brand_type_price,clean,results,"{""brand"": ""Reebok"", ""price_max"": 3000, ""type"": ""Sports Shoes""}",test
-Q0452,reebok sporst shoes under 3000,brand_type_price,typo,results,"{""brand"": ""Reebok"", ""price_max"": 3000, ""type"": ""Sports Shoes""}",dev
-Q0453,reeboksports shoes under 3000,brand_type_price,glued,results,"{""brand"": ""Reebok"", ""price_max"": 3000, ""type"": ""Sports Shoes""}",dev
-Q0454,nivia dumbbells under 4800,brand_type_price,clean,results,"{""brand"": ""Nivia"", ""price_max"": 4800, ""type"": ""Dumbbells""}",test
-Q0455,nivia dumbbbells under 4800,brand_type_price,typo,results,"{""brand"": ""Nivia"", ""price_max"": 4800, ""type"": ""Dumbbells""}",test
-Q0456,niviadumbbells under 4800,brand_type_price,glued,results,"{""brand"": ""Nivia"", ""price_max"": 4800, ""type"": ""Dumbbells""}",dev
-Q0457,wildcraft sling bag under 6300,brand_type_price,clean,results,"{""brand"": ""Wildcraft"", ""price_max"": 6300, ""type"": ""Sling Bag""}",test
-Q0458,wildcraqt sling bag under 6300,brand_type_price,typo,results,"{""brand"": ""Wildcraft"", ""price_max"": 6300, ""type"": ""Sling Bag""}",dev
-Q0459,wildcraftsling bag under 6300,brand_type_price,glued,results,"{""brand"": ""Wildcraft"", ""price_max"": 6300, ""type"": ""Sling Bag""}",test
-Q0460,bata flip flops under 5600,brand_type_price,clean,results,"{""brand"": ""Bata"", ""price_max"": 5600, ""type"": ""Flip Flops""}",test
-Q0461,batta flip flops under 5600,brand_type_price,typo,results,"{""brand"": ""Bata"", ""price_max"": 5600, ""type"": ""Flip Flops""}",dev
-Q0462,bataflip flops under 5600,brand_type_price,glued,results,"{""brand"": ""Bata"", ""price_max"": 5600, ""type"": ""Flip Flops""}",test
-Q0463,bose neckband under 12200,brand_type_price,clean,results,"{""brand"": ""Bose"", ""price_max"": 12200, ""type"": ""Neckband""}",dev
-Q0464,bfse neckband under 12200,brand_type_price,typo,results,"{""brand"": ""Bose"", ""price_max"": 12200, ""type"": ""Neckband""}",dev
-Q0465,boseneckband under 12200,brand_type_price,glued,results,"{""brand"": ""Bose"", ""price_max"": 12200, ""type"": ""Neckband""}",dev
-Q0466,puma sports shoes under 4500,brand_type_price,clean,results,"{""brand"": ""Puma"", ""price_max"": 4500, ""type"": ""Sports Shoes""}",dev
-Q0467,puma spocts shoes under 4500,brand_type_price,typo,results,"{""brand"": ""Puma"", ""price_max"": 4500, ""type"": ""Sports Shoes""}",test
-Q0468,pumasports shoes under 4500,brand_type_price,glued,results,"{""brand"": ""Puma"", ""price_max"": 4500, ""type"": ""Sports Shoes""}",dev
-Q0469,philips rice cooker under 6600,brand_type_price,clean,results,"{""brand"": ""Philips"", ""price_max"": 6600, ""type"": ""Rice Cooker""}",dev
-Q0470,philips ricce cooker under 6600,brand_type_price,typo,results,"{""brand"": ""Philips"", ""price_max"": 6600, ""type"": ""Rice Cooker""}",dev
-Q0471,philipsrice cooker under 6600,brand_type_price,glued,results,"{""brand"": ""Philips"", ""price_max"": 6600, ""type"": ""Rice Cooker""}",dev
-Q0472,w leggings under 3200,brand_type_price,clean,results,"{""brand"": ""W"", ""price_max"": 3200, ""type"": ""Leggings""}",dev
-Q0473,w leggiings under 3200,brand_type_price,typo,results,"{""brand"": ""W"", ""price_max"": 3200, ""type"": ""Leggings""}",test
-Q0474,wleggings under 3200,brand_type_price,glued,results,"{""brand"": ""W"", ""price_max"": 3200, ""type"": ""Leggings""}",test
-Q0475,lenovo 2-in-1 laptop under 68300,brand_type_price,clean,results,"{""brand"": ""Lenovo"", ""price_max"": 68300, ""type"": ""2-in-1 Laptop""}",dev
-Q0476,leovo 2-in-1 laptop under 68300,brand_type_price,typo,results,"{""brand"": ""Lenovo"", ""price_max"": 68300, ""type"": ""2-in-1 Laptop""}",test
-Q0477,lenovo2-in-1 laptop under 68300,brand_type_price,glued,results,"{""brand"": ""Lenovo"", ""price_max"": 68300, ""type"": ""2-in-1 Laptop""}",test
-Q0478,american tourister duffel bag under 8200,brand_type_price,clean,results,"{""brand"": ""American Tourister"", ""price_max"": 8200, ""type"": ""Duffel Bag""}",test
-Q0479,aemrican tourister duffel bag under 8200,brand_type_price,typo,results,"{""brand"": ""American Tourister"", ""price_max"": 8200, ""type"": ""Duffel Bag""}",test
-Q0480,americantouristerduffel bag under 8200,brand_type_price,glued,results,"{""brand"": ""American Tourister"", ""price_max"": 8200, ""type"": ""Duffel Bag""}",test
-Q0481,pigeon mixer grinder under 5900,brand_type_price,clean,results,"{""brand"": ""Pigeon"", ""price_max"": 5900, ""type"": ""Mixer Grinder""}",dev
-Q0482,pigeon mxer grinder under 5900,brand_type_price,typo,results,"{""brand"": ""Pigeon"", ""price_max"": 5900, ""type"": ""Mixer Grinder""}",dev
-Q0483,pigeonmixer grinder under 5900,brand_type_price,glued,results,"{""brand"": ""Pigeon"", ""price_max"": 5900, ""type"": ""Mixer Grinder""}",dev
-Q0484,realme flagship phone under 114300,brand_type_price,clean,results,"{""brand"": ""Realme"", ""price_max"": 114300, ""type"": ""Flagship Phone""}",test
-Q0485,realme flagship pone under 114300,brand_type_price,typo,results,"{""brand"": ""Realme"", ""price_max"": 114300, ""type"": ""Flagship Phone""}",test
-Q0486,realmeflagship phone under 114300,brand_type_price,glued,results,"{""brand"": ""Realme"", ""price_max"": 114300, ""type"": ""Flagship Phone""}",dev
-Q0487,metro ballerinas under 6000,brand_type_price,clean,results,"{""brand"": ""Metro"", ""price_max"": 6000, ""type"": ""Ballerinas""}",dev
-Q0488,metro ballerinaas under 6000,brand_type_price,typo,results,"{""brand"": ""Metro"", ""price_max"": 6000, ""type"": ""Ballerinas""}",test
-Q0489,metroballerinas under 6000,brand_type_price,glued,results,"{""brand"": ""Metro"", ""price_max"": 6000, ""type"": ""Ballerinas""}",test
-Q0490,reebok sneakers under 2600,brand_type_price,clean,results,"{""brand"": ""Reebok"", ""price_max"": 2600, ""type"": ""Sneakers""}",dev
-Q0491,reeobk sneakers under 2600,brand_type_price,typo,results,"{""brand"": ""Reebok"", ""price_max"": 2600, ""type"": ""Sneakers""}",dev
-Q0492,reeboksneakers under 2600,brand_type_price,glued,results,"{""brand"": ""Reebok"", ""price_max"": 2600, ""type"": ""Sneakers""}",dev
-Q0493,nivia cricket bat under 2700,brand_type_price,clean,results,"{""brand"": ""Nivia"", ""price_max"": 2700, ""type"": ""Cricket Bat""}",dev
-Q0494,nivia cricret bat under 2700,brand_type_price,typo,results,"{""brand"": ""Nivia"", ""price_max"": 2700, ""type"": ""Cricket Bat""}",test
-Q0495,niviacricket bat under 2700,brand_type_price,glued,results,"{""brand"": ""Nivia"", ""price_max"": 2700, ""type"": ""Cricket Bat""}",test
-Q0496,us polo shorts under 3000,brand_type_price,clean,results,"{""brand"": ""US Polo"", ""price_max"": 3000, ""type"": ""Shorts""}",test
-Q0497,us polo shorrts under 3000,brand_type_price,typo,results,"{""brand"": ""US Polo"", ""price_max"": 3000, ""type"": ""Shorts""}",dev
-Q0498,uspoloshorts under 3000,brand_type_price,glued,results,"{""brand"": ""US Polo"", ""price_max"": 3000, ""type"": ""Shorts""}",test
-Q0499,h&m kurti under 2800,brand_type_price,clean,results,"{""brand"": ""H&M"", ""price_max"": 2800, ""type"": ""Kurti""}",test
-Q0500,h&m kurit under 2800,brand_type_price,typo,results,"{""brand"": ""H&M"", ""price_max"": 2800, ""type"": ""Kurti""}",dev
-Q0501,h&mkurti under 2800,brand_type_price,glued,results,"{""brand"": ""H&M"", ""price_max"": 2800, ""type"": ""Kurti""}",dev
-Q0502,woodland sports shoes under 2200,brand_type_price,clean,results,"{""brand"": ""Woodland"", ""price_max"": 2200, ""type"": ""Sports Shoes""}",test
-Q0503,wtodland sports shoes under 2200,brand_type_price,typo,results,"{""brand"": ""Woodland"", ""price_max"": 2200, ""type"": ""Sports Shoes""}",test
-Q0504,woodlandsports shoes under 2200,brand_type_price,glued,results,"{""brand"": ""Woodland"", ""price_max"": 2200, ""type"": ""Sports Shoes""}",dev
-Q0505,puma sports shoes under 6800,brand_type_price,clean,results,"{""brand"": ""Puma"", ""price_max"": 6800, ""type"": ""Sports Shoes""}",dev
-Q0506,puma sports soes under 6800,brand_type_price,typo,results,"{""brand"": ""Puma"", ""price_max"": 6800, ""type"": ""Sports Shoes""}",test
-Q0507,pumasports shoes under 6800,brand_type_price,glued,results,"{""brand"": ""Puma"", ""price_max"": 6800, ""type"": ""Sports Shoes""}",test
-Q0508,us polo jacket under 3200,brand_type_price,clean,results,"{""brand"": ""US Polo"", ""price_max"": 3200, ""type"": ""Jacket""}",test
-Q0509,us pclo jacket under 3200,brand_type_price,typo,results,"{""brand"": ""US Polo"", ""price_max"": 3200, ""type"": ""Jacket""}",test
-Q0510,uspolojacket under 3200,brand_type_price,glued,results,"{""brand"": ""US Polo"", ""price_max"": 3200, ""type"": ""Jacket""}",dev
-Q0511,skybags sling bag under 6400,brand_type_price,clean,results,"{""brand"": ""Skybags"", ""price_max"": 6400, ""type"": ""Sling Bag""}",dev
-Q0512,skybags sliing bag under 6400,brand_type_price,typo,results,"{""brand"": ""Skybags"", ""price_max"": 6400, ""type"": ""Sling Bag""}",dev
-Q0513,skybagssling bag under 6400,brand_type_price,glued,results,"{""brand"": ""Skybags"", ""price_max"": 6400, ""type"": ""Sling Bag""}",test
-Q0514,mamaearth moisturizer under 800,brand_type_price,clean,results,"{""brand"": ""Mamaearth"", ""price_max"": 800, ""type"": ""Moisturizer""}",dev
-Q0515,mamaearrth moisturizer under 800,brand_type_price,typo,results,"{""brand"": ""Mamaearth"", ""price_max"": 800, ""type"": ""Moisturizer""}",test
-Q0516,mamaearthmoisturizer under 800,brand_type_price,glued,results,"{""brand"": ""Mamaearth"", ""price_max"": 800, ""type"": ""Moisturizer""}",test
-Q0517,noise neckband under 10000,brand_type_price,clean,results,"{""brand"": ""Noise"", ""price_max"": 10000, ""type"": ""Neckband""}",dev
-Q0518,nosie neckband under 10000,brand_type_price,typo,results,"{""brand"": ""Noise"", ""price_max"": 10000, ""type"": ""Neckband""}",test
-Q0519,noiseneckband under 10000,brand_type_price,glued,results,"{""brand"": ""Noise"", ""price_max"": 10000, ""type"": ""Neckband""}",test
-Q0520,bata sneakers under 3100,brand_type_price,clean,results,"{""brand"": ""Bata"", ""price_max"": 3100, ""type"": ""Sneakers""}",test
-Q0521,baa sneakers under 3100,brand_type_price,typo,results,"{""brand"": ""Bata"", ""price_max"": 3100, ""type"": ""Sneakers""}",dev
-Q0522,batasneakers under 3100,brand_type_price,glued,results,"{""brand"": ""Bata"", ""price_max"": 3100, ""type"": ""Sneakers""}",dev
-Q0523,grey 2-in-1 laptop,color_type,clean,results,"{""color"": ""Grey"", ""type"": ""2-in-1 Laptop""}",test
-Q0524,grey 2-in-1 laptp,color_type,typo,results,"{""color"": ""Grey"", ""type"": ""2-in-1 Laptop""}",test
-Q0525,black laptop,color_type,clean,results,"{""color"": ""Black"", ""type"": ""Laptop""}",test
-Q0526,black laptzp,color_type,typo,results,"{""color"": ""Black"", ""type"": ""Laptop""}",test
-Q0527,black notebook computer,color_type,synonym_heldout,results,"{""color"": ""Black"", ""type"": ""Laptop""}",dev
-Q0528,red duffel bag,color_type,clean,results,"{""color"": ""Red"", ""type"": ""Duffel Bag""}",test
-Q0529,red duuffel bag,color_type,typo,results,"{""color"": ""Red"", ""type"": ""Duffel Bag""}",test
-Q0530,red gym bag,color_type,synonym_dict,results,"{""color"": ""Red"", ""type"": ""Duffel Bag""}",dev
-Q0531,olive hoodie,color_type,clean,results,"{""color"": ""Olive"", ""type"": ""Hoodie""}",test
-Q0532,oive hoodie,color_type,typo,results,"{""color"": ""Olive"", ""type"": ""Hoodie""}",dev
-Q0533,olive sweatshirt,color_type,synonym_heldout,results,"{""color"": ""Olive"", ""type"": ""Hoodie""}",dev
-Q0534,black dress,color_type,clean,results,"{""color"": ""Black"", ""type"": ""Dress""}",dev
-Q0535,blaack dress,color_type,typo,results,"{""color"": ""Black"", ""type"": ""Dress""}",dev
-Q0536,black frock,color_type,synonym_heldout,results,"{""color"": ""Black"", ""type"": ""Dress""}",test
-Q0537,pink sandals,color_type,clean,results,"{""color"": ""Pink"", ""type"": ""Sandals""}",test
-Q0538,pink sandlas,color_type,typo,results,"{""color"": ""Pink"", ""type"": ""Sandals""}",dev
-Q0539,white t-shirt,color_type,clean,results,"{""color"": ""White"", ""type"": ""T-Shirt""}",test
-Q0540,wjite t-shirt,color_type,typo,results,"{""color"": ""White"", ""type"": ""T-Shirt""}",test
-Q0541,white tee,color_type,synonym_dict,results,"{""color"": ""White"", ""type"": ""T-Shirt""}",test
-Q0542,grey laptop,color_type,clean,results,"{""color"": ""Grey"", ""type"": ""Laptop""}",test
-Q0543,gry laptop,color_type,typo,results,"{""color"": ""Grey"", ""type"": ""Laptop""}",dev
-Q0544,grey notebook computer,color_type,synonym_heldout,results,"{""color"": ""Grey"", ""type"": ""Laptop""}",dev
-Q0545,black laptop bag,color_type,clean,results,"{""color"": ""Black"", ""type"": ""Laptop Bag""}",test
-Q0546,black lapop bag,color_type,typo,results,"{""color"": ""Black"", ""type"": ""Laptop Bag""}",dev
-Q0547,green resistance band,color_type,clean,results,"{""color"": ""Green"", ""type"": ""Resistance Band""}",dev
-Q0548,green resistance baand,color_type,typo,results,"{""color"": ""Green"", ""type"": ""Resistance Band""}",dev
-Q0549,olive formal shirt,color_type,clean,results,"{""color"": ""Olive"", ""type"": ""Formal Shirt""}",test
-Q0550,ollive formal shirt,color_type,typo,results,"{""color"": ""Olive"", ""type"": ""Formal Shirt""}",dev
-Q0551,olive office shirt,color_type,synonym_heldout,results,"{""color"": ""Olive"", ""type"": ""Formal Shirt""}",test
-Q0552,navy jeans,color_type,clean,results,"{""color"": ""Navy"", ""type"": ""Jeans""}",dev
-Q0553,nayv jeans,color_type,typo,results,"{""color"": ""Navy"", ""type"": ""Jeans""}",dev
-Q0554,navy denims,color_type,synonym_heldout,results,"{""color"": ""Navy"", ""type"": ""Jeans""}",test
-Q0555,black formal shirt,color_type,clean,results,"{""color"": ""Black"", ""type"": ""Formal Shirt""}",test
-Q0556,black formal shhirt,color_type,typo,results,"{""color"": ""Black"", ""type"": ""Formal Shirt""}",dev
-Q0557,black office shirt,color_type,synonym_heldout,results,"{""color"": ""Black"", ""type"": ""Formal Shirt""}",test
-Q0558,pink top,color_type,clean,results,"{""color"": ""Pink"", ""type"": ""Top""}",dev
-Q0559,pinnk top,color_type,typo,results,"{""color"": ""Pink"", ""type"": ""Top""}",test
-Q0560,grey laptop bag,color_type,clean,results,"{""color"": ""Grey"", ""type"": ""Laptop Bag""}",dev
-Q0561,grny laptop bag,color_type,typo,results,"{""color"": ""Grey"", ""type"": ""Laptop Bag""}",test
-Q0562,red rice cooker,color_type,clean,results,"{""color"": ""Red"", ""type"": ""Rice Cooker""}",test
-Q0563,red riec cooker,color_type,typo,results,"{""color"": ""Red"", ""type"": ""Rice Cooker""}",test
-Q0564,pink running shoes,color_type,clean,results,"{""color"": ""Pink"", ""type"": ""Running Shoes""}",dev
-Q0565,pik running shoes,color_type,typo,results,"{""color"": ""Pink"", ""type"": ""Running Shoes""}",test
-Q0566,pink jogging shoes,color_type,synonym_heldout,results,"{""color"": ""Pink"", ""type"": ""Running Shoes""}",test
-Q0567,green 5g smartphone,color_type,clean,results,"{""color"": ""Green"", ""type"": ""5G Smartphone""}",dev
-Q0568,green 5g smaltphone,color_type,typo,results,"{""color"": ""Green"", ""type"": ""5G Smartphone""}",dev
-Q0569,green 5g phone,color_type,synonym_dict,results,"{""color"": ""Green"", ""type"": ""5G Smartphone""}",test
-Q0570,white sports shoes,color_type,clean,results,"{""color"": ""White"", ""type"": ""Sports Shoes""}",test
-Q0571,whife sports shoes,color_type,typo,results,"{""color"": ""White"", ""type"": ""Sports Shoes""}",test
-Q0572,green dumbbells,color_type,clean,results,"{""color"": ""Green"", ""type"": ""Dumbbells""}",dev
-Q0573,green dumbbellls,color_type,typo,results,"{""color"": ""Green"", ""type"": ""Dumbbells""}",dev
-Q0574,green hand weights,color_type,synonym_heldout,results,"{""color"": ""Green"", ""type"": ""Dumbbells""}",test
-Q0575,blue sling bag,color_type,clean,results,"{""color"": ""Blue"", ""type"": ""Sling Bag""}",dev
-Q0576,blue slign bag,color_type,typo,results,"{""color"": ""Blue"", ""type"": ""Sling Bag""}",test
-Q0577,black flip flops,color_type,clean,results,"{""color"": ""Black"", ""type"": ""Flip Flops""}",dev
-Q0578,blcak flip flops,color_type,typo,results,"{""color"": ""Black"", ""type"": ""Flip Flops""}",test
-Q0579,black slippers,color_type,synonym_heldout,results,"{""color"": ""Black"", ""type"": ""Flip Flops""}",dev
-Q0580,red neckband,color_type,clean,results,"{""color"": ""Red"", ""type"": ""Neckband""}",test
-Q0581,red nemkband,color_type,typo,results,"{""color"": ""Red"", ""type"": ""Neckband""}",dev
-Q0582,red neckband earphones,color_type,synonym_heldout,results,"{""color"": ""Red"", ""type"": ""Neckband""}",dev
-Q0583,grey sports shoes,color_type,clean,results,"{""color"": ""Grey"", ""type"": ""Sports Shoes""}",dev
-Q0584,grey spports shoes,color_type,typo,results,"{""color"": ""Grey"", ""type"": ""Sports Shoes""}",dev
-Q0585,white rice cooker,color_type,clean,results,"{""color"": ""White"", ""type"": ""Rice Cooker""}",test
-Q0586,white rce cooker,color_type,typo,results,"{""color"": ""White"", ""type"": ""Rice Cooker""}",dev
-Q0587,maroon leggings,color_type,clean,results,"{""color"": ""Maroon"", ""type"": ""Leggings""}",test
-Q0588,mraoon leggings,color_type,typo,results,"{""color"": ""Maroon"", ""type"": ""Leggings""}",test
-Q0589,silver 2-in-1 laptop,color_type,clean,results,"{""color"": ""Silver"", ""type"": ""2-in-1 Laptop""}",test
-Q0590,silver 2-in-1 laaptop,color_type,typo,results,"{""color"": ""Silver"", ""type"": ""2-in-1 Laptop""}",test
-Q0591,blue duffel bag,color_type,clean,results,"{""color"": ""Blue"", ""type"": ""Duffel Bag""}",dev
-Q0592,blue dufffel bag,color_type,typo,results,"{""color"": ""Blue"", ""type"": ""Duffel Bag""}",test
-Q0593,blue gym bag,color_type,synonym_dict,results,"{""color"": ""Blue"", ""type"": ""Duffel Bag""}",dev
-Q0594,black mixer grinder,color_type,clean,results,"{""color"": ""Black"", ""type"": ""Mixer Grinder""}",test
-Q0595,black mxer grinder,color_type,typo,results,"{""color"": ""Black"", ""type"": ""Mixer Grinder""}",dev
-Q0596,black mixer,color_type,synonym_dict,results,"{""color"": ""Black"", ""type"": ""Mixer Grinder""}",test
-Q0597,blue flagship phone,color_type,clean,results,"{""color"": ""Blue"", ""type"": ""Flagship Phone""}",dev
-Q0598,blue flagsip phone,color_type,typo,results,"{""color"": ""Blue"", ""type"": ""Flagship Phone""}",dev
-Q0599,black ballerinas,color_type,clean,results,"{""color"": ""Black"", ""type"": ""Ballerinas""}",dev
-Q0600,back ballerinas,color_type,typo,results,"{""color"": ""Black"", ""type"": ""Ballerinas""}",test
-Q0601,black flats,color_type,synonym_heldout,results,"{""color"": ""Black"", ""type"": ""Ballerinas""}",test
-Q0602,red sneakers,color_type,clean,results,"{""color"": ""Red"", ""type"": ""Sneakers""}",dev
-Q0603,red snekaers,color_type,typo,results,"{""color"": ""Red"", ""type"": ""Sneakers""}",dev
-Q0604,red trainers,color_type,synonym_heldout,results,"{""color"": ""Red"", ""type"": ""Sneakers""}",dev
-Q0605,black cricket bat,color_type,clean,results,"{""color"": ""Black"", ""type"": ""Cricket Bat""}",dev
-Q0606,bllack cricket bat,color_type,typo,results,"{""color"": ""Black"", ""type"": ""Cricket Bat""}",dev
-Q0607,black shorts,color_type,clean,results,"{""color"": ""Black"", ""type"": ""Shorts""}",test
-Q0608,bllack shorts,color_type,typo,results,"{""color"": ""Black"", ""type"": ""Shorts""}",dev
-Q0609,white leggings,color_type,clean,results,"{""color"": ""White"", ""type"": ""Leggings""}",test
-Q0610,whide leggings,color_type,typo,results,"{""color"": ""White"", ""type"": ""Leggings""}",dev
-Q0611,maroon kurti,color_type,clean,results,"{""color"": ""Maroon"", ""type"": ""Kurti""}",dev
-Q0612,maloon kurti,color_type,typo,results,"{""color"": ""Maroon"", ""type"": ""Kurti""}",dev
-Q0613,maroon kurta,color_type,synonym_dict,results,"{""color"": ""Maroon"", ""type"": ""Kurti""}",dev
-Q0614,black sports shoes,color_type,clean,results,"{""color"": ""Black"", ""type"": ""Sports Shoes""}",dev
-Q0615,blaack sports shoes,color_type,typo,results,"{""color"": ""Black"", ""type"": ""Sports Shoes""}",test
-Q0616,black jacket,color_type,clean,results,"{""color"": ""Black"", ""type"": ""Jacket""}",test
-Q0617,blaack jacket,color_type,typo,results,"{""color"": ""Black"", ""type"": ""Jacket""}",dev
-Q0618,blue neckband,color_type,clean,results,"{""color"": ""Blue"", ""type"": ""Neckband""}",dev
-Q0619,blue neckkband,color_type,typo,results,"{""color"": ""Blue"", ""type"": ""Neckband""}",test
-Q0620,blue neckband earphones,color_type,synonym_heldout,results,"{""color"": ""Blue"", ""type"": ""Neckband""}",dev
-Q0621,gold sneakers,color_type,clean,results,"{""color"": ""Gold"", ""type"": ""Sneakers""}",test
-Q0622,golld sneakers,color_type,typo,results,"{""color"": ""Gold"", ""type"": ""Sneakers""}",test
-Q0623,gold trainers,color_type,synonym_heldout,results,"{""color"": ""Gold"", ""type"": ""Sneakers""}",test
-Q0624,black ultrabook,color_type,clean,results,"{""color"": ""Black"", ""type"": ""Ultrabook""}",dev
-Q0625,blakc ultrabook,color_type,typo,results,"{""color"": ""Black"", ""type"": ""Ultrabook""}",test
-Q0626,red bluetooth speaker,color_type,clean,results,"{""color"": ""Red"", ""type"": ""Bluetooth Speaker""}",dev
-Q0627,red bluetooth seaker,color_type,typo,results,"{""color"": ""Red"", ""type"": ""Bluetooth Speaker""}",test
-Q0628,red speaker,color_type,synonym_dict,results,"{""color"": ""Red"", ""type"": ""Bluetooth Speaker""}",test
-Q0629,red portable speaker,color_type,synonym_heldout,results,"{""color"": ""Red"", ""type"": ""Bluetooth Speaker""}",test
-Q0630,green yoga mat,color_type,clean,results,"{""color"": ""Green"", ""type"": ""Yoga Mat""}",dev
-Q0631,grehn yoga mat,color_type,typo,results,"{""color"": ""Green"", ""type"": ""Yoga Mat""}",test
-Q0632,green workout mat,color_type,synonym_heldout,results,"{""color"": ""Green"", ""type"": ""Yoga Mat""}",dev
-Q0633,white running shoes,color_type,clean,results,"{""color"": ""White"", ""type"": ""Running Shoes""}",test
-Q0634,white running smoes,color_type,typo,results,"{""color"": ""White"", ""type"": ""Running Shoes""}",test
-Q0635,white jogging shoes,color_type,synonym_heldout,results,"{""color"": ""White"", ""type"": ""Running Shoes""}",dev
-Q0636,silver rice cooker,color_type,clean,results,"{""color"": ""Silver"", ""type"": ""Rice Cooker""}",test
-Q0637,silver riice cooker,color_type,typo,results,"{""color"": ""Silver"", ""type"": ""Rice Cooker""}",test
-Q0638,men hoodie,gender_type,clean,results,"{""gender"": ""men"", ""type"": ""Hoodie""}",test
-Q0639,men hopdie,gender_type,typo,results,"{""gender"": ""men"", ""type"": ""Hoodie""}",test
-Q0640,men sweatshirt,gender_type,synonym_heldout,results,"{""gender"": ""men"", ""type"": ""Hoodie""}",test
-Q0641,womens dress,gender_type,clean,results,"{""gender"": ""women"", ""type"": ""Dress""}",dev
-Q0642,womens drcss,gender_type,typo,results,"{""gender"": ""women"", ""type"": ""Dress""}",test
-Q0643,womens frock,gender_type,synonym_heldout,results,"{""gender"": ""women"", ""type"": ""Dress""}",test
-Q0644,women sandals,gender_type,clean,results,"{""gender"": ""women"", ""type"": ""Sandals""}",test
-Q0645,women sadnals,gender_type,typo,results,"{""gender"": ""women"", ""type"": ""Sandals""}",dev
-Q0646,t-shirt for men,gender_type,clean,results,"{""gender"": ""men"", ""type"": ""T-Shirt""}",dev
-Q0647,men formal shirt,gender_type,clean,results,"{""gender"": ""men"", ""type"": ""Formal Shirt""}",test
-Q0648,men formal shrit,gender_type,typo,results,"{""gender"": ""men"", ""type"": ""Formal Shirt""}",test
-Q0649,men office shirt,gender_type,synonym_heldout,results,"{""gender"": ""men"", ""type"": ""Formal Shirt""}",dev
-Q0650,mens jeans,gender_type,clean,results,"{""gender"": ""men"", ""type"": ""Jeans""}",dev
-Q0651,mtns jeans,gender_type,typo,results,"{""gender"": ""men"", ""type"": ""Jeans""}",test
-Q0652,mens denims,gender_type,synonym_heldout,results,"{""gender"": ""men"", ""type"": ""Jeans""}",test
-Q0653,womens top,gender_type,clean,results,"{""gender"": ""women"", ""type"": ""Top""}",test
-Q0654,womes top,gender_type,typo,results,"{""gender"": ""women"", ""type"": ""Top""}",test
-Q0655,womens running shoes,gender_type,clean,results,"{""gender"": ""women"", ""type"": ""Running Shoes""}",test
-Q0656,womeens running shoes,gender_type,typo,results,"{""gender"": ""women"", ""type"": ""Running Shoes""}",test
-Q0657,womens jogging shoes,gender_type,synonym_heldout,results,"{""gender"": ""women"", ""type"": ""Running Shoes""}",dev
-Q0658,mens sports shoes,gender_type,clean,results,"{""gender"": ""men"", ""type"": ""Sports Shoes""}",dev
-Q0659,meds sports shoes,gender_type,typo,results,"{""gender"": ""men"", ""type"": ""Sports Shoes""}",test
-Q0660,flip flops for women,gender_type,clean,results,"{""gender"": ""women"", ""type"": ""Flip Flops""}",test
-Q0661,flip flops for woemn,gender_type,typo,results,"{""gender"": ""women"", ""type"": ""Flip Flops""}",test
-Q0662,chappals for women,gender_type,synonym_heldout,results,"{""gender"": ""women"", ""type"": ""Flip Flops""}",dev
-Q0663,womens leggings,gender_type,clean,results,"{""gender"": ""women"", ""type"": ""Leggings""}",dev
-Q0664,womenns leggings,gender_type,typo,results,"{""gender"": ""women"", ""type"": ""Leggings""}",dev
-Q0665,women ballerinas,gender_type,clean,results,"{""gender"": ""women"", ""type"": ""Ballerinas""}",dev
-Q0666,women baallerinas,gender_type,typo,results,"{""gender"": ""women"", ""type"": ""Ballerinas""}",dev
-Q0667,women flats,gender_type,synonym_heldout,results,"{""gender"": ""women"", ""type"": ""Ballerinas""}",test
-Q0668,men sneakers,gender_type,clean,results,"{""gender"": ""men"", ""type"": ""Sneakers""}",dev
-Q0669,men sneaakers,gender_type,typo,results,"{""gender"": ""men"", ""type"": ""Sneakers""}",test
-Q0670,men trainers,gender_type,synonym_heldout,results,"{""gender"": ""men"", ""type"": ""Sneakers""}",test
-Q0671,shorts for men,gender_type,clean,results,"{""gender"": ""men"", ""type"": ""Shorts""}",test
-Q0672,shots for men,gender_type,typo,results,"{""gender"": ""men"", ""type"": ""Shorts""}",test
-Q0673,women kurti,gender_type,clean,results,"{""gender"": ""women"", ""type"": ""Kurti""}",test
-Q0674,wombn kurti,gender_type,typo,results,"{""gender"": ""women"", ""type"": ""Kurti""}",test
-Q0675,mens jacket,gender_type,clean,results,"{""gender"": ""men"", ""type"": ""Jacket""}",dev
-Q0676,mens jackt,gender_type,typo,results,"{""gender"": ""men"", ""type"": ""Jacket""}",dev
-Q0677,womens sneakers,gender_type,clean,results,"{""gender"": ""women"", ""type"": ""Sneakers""}",dev
-Q0678,womens snekers,gender_type,typo,results,"{""gender"": ""women"", ""type"": ""Sneakers""}",dev
-Q0679,womens trainers,gender_type,synonym_heldout,results,"{""gender"": ""women"", ""type"": ""Sneakers""}",test
-Q0680,running shoes for men,gender_type,clean,results,"{""gender"": ""men"", ""type"": ""Running Shoes""}",test
-Q0681,runnign shoes for men,gender_type,typo,results,"{""gender"": ""men"", ""type"": ""Running Shoes""}",dev
-Q0682,jogging shoes for men,gender_type,synonym_heldout,results,"{""gender"": ""men"", ""type"": ""Running Shoes""}",dev
-Q0683,sandals for men,gender_type,clean,results,"{""gender"": ""men"", ""type"": ""Sandals""}",dev
-Q0684,sondals for men,gender_type,typo,results,"{""gender"": ""men"", ""type"": ""Sandals""}",test
-Q0685,mens formal shoes,gender_type,clean,results,"{""gender"": ""men"", ""type"": ""Formal Shoes""}",dev
-Q0686,mlns formal shoes,gender_type,typo,results,"{""gender"": ""men"", ""type"": ""Formal Shoes""}",dev
-Q0687,men casual shoes,gender_type,clean,results,"{""gender"": ""men"", ""type"": ""Casual Shoes""}",test
-Q0688,men casxal shoes,gender_type,typo,results,"{""gender"": ""men"", ""type"": ""Casual Shoes""}",dev
-Q0689,heels for women,gender_type,clean,results,"{""gender"": ""women"", ""type"": ""Heels""}",test
-Q0690,hels for women,gender_type,typo,results,"{""gender"": ""women"", ""type"": ""Heels""}",dev
-Q0691,stilettos for women,gender_type,synonym_heldout,results,"{""gender"": ""women"", ""type"": ""Heels""}",dev
-Q0692,jeans for women,gender_type,clean,results,"{""gender"": ""women"", ""type"": ""Jeans""}",test
-Q0693,jeans for womn,gender_type,typo,results,"{""gender"": ""women"", ""type"": ""Jeans""}",dev
-Q0694,denims for women,gender_type,synonym_heldout,results,"{""gender"": ""women"", ""type"": ""Jeans""}",dev
-Q0695,womens jacket,gender_type,clean,results,"{""gender"": ""women"", ""type"": ""Jacket""}",dev
-Q0696,wvmens jacket,gender_type,typo,results,"{""gender"": ""women"", ""type"": ""Jacket""}",dev
-Q0697,apple,brand_only,clean,results,"{""brand"": ""Apple""}",dev
-Q0698,apjle,brand_only,typo,results,"{""brand"": ""Apple""}",test
-Q0699,hp,brand_only,clean,results,"{""brand"": ""HP""}",dev
-Q0700,skybags,brand_only,clean,results,"{""brand"": ""Skybags""}",dev
-Q0701,skyags,brand_only,typo,results,"{""brand"": ""Skybags""}",dev
-Q0702,the ordinary,brand_only,clean,results,"{""brand"": ""The Ordinary""}",dev
-Q0703,the ordinarry,brand_only,typo,results,"{""brand"": ""The Ordinary""}",test
-Q0704,roadster,brand_only,clean,results,"{""brand"": ""Roadster""}",dev
-Q0705,rodster,brand_only,typo,results,"{""brand"": ""Roadster""}",test
-Q0706,w,brand_only,clean,results,"{""brand"": ""W""}",test
-Q0707,lakme,brand_only,clean,results,"{""brand"": ""Lakme""}",dev
-Q0708,laakme,brand_only,typo,results,"{""brand"": ""Lakme""}",dev
-Q0709,nike,brand_only,clean,results,"{""brand"": ""Nike""}",test
-Q0710,niek,brand_only,typo,results,"{""brand"": ""Nike""}",dev
-Q0711,h&m,brand_only,clean,results,"{""brand"": ""H&M""}",test
-Q0712,asus,brand_only,clean,results,"{""brand"": ""Asus""}",test
-Q0713,assu,brand_only,typo,results,"{""brand"": ""Asus""}",dev
-Q0714,garnier,brand_only,clean,results,"{""brand"": ""Garnier""}",dev
-Q0715,garrnier,brand_only,typo,results,"{""brand"": ""Garnier""}",dev
-Q0716,safari,brand_only,clean,results,"{""brand"": ""Safari""}",test
-Q0717,sffari,brand_only,typo,results,"{""brand"": ""Safari""}",dev
-Q0718,zara,brand_only,clean,results,"{""brand"": ""Zara""}",test
-Q0719,zaa,brand_only,typo,results,"{""brand"": ""Zara""}",dev
-Q0720,allen solly,brand_only,clean,results,"{""brand"": ""Allen Solly""}",test
-Q0721,us polo,brand_only,clean,results,"{""brand"": ""US Polo""}",dev
-Q0722,us ploo,brand_only,typo,results,"{""brand"": ""US Polo""}",test
-Q0723,mamaearth,brand_only,clean,results,"{""brand"": ""Mamaearth""}",test
-Q0724,mameaarth,brand_only,typo,results,"{""brand"": ""Mamaearth""}",test
-Q0725,butterfly,brand_only,clean,results,"{""brand"": ""Butterfly""}",dev
-Q0726,buttterfly,brand_only,typo,results,"{""brand"": ""Butterfly""}",dev
-Q0727,metro,brand_only,clean,results,"{""brand"": ""Metro""}",test
-Q0728,meqro,brand_only,typo,results,"{""brand"": ""Metro""}",dev
-Q0729,reebok,brand_only,clean,results,"{""brand"": ""Reebok""}",test
-Q0730,reeok,brand_only,typo,results,"{""brand"": ""Reebok""}",test
-Q0731,nivia,brand_only,clean,results,"{""brand"": ""Nivia""}",dev
-Q0732,niivia,brand_only,typo,results,"{""brand"": ""Nivia""}",test
-Q0733,wildcraft,brand_only,clean,results,"{""brand"": ""Wildcraft""}",dev
-Q0734,wivdcraft,brand_only,typo,results,"{""brand"": ""Wildcraft""}",test
-Q0735,bata,brand_only,clean,results,"{""brand"": ""Bata""}",test
-Q0736,baja,brand_only,typo,results,"{""brand"": ""Bata""}",test
-Q0737,bose,brand_only,clean,results,"{""brand"": ""Bose""}",dev
-Q0738,bsoe,brand_only,typo,results,"{""brand"": ""Bose""}",test
-Q0739,puma,brand_only,clean,results,"{""brand"": ""Puma""}",dev
-Q0740,pmua,brand_only,typo,results,"{""brand"": ""Puma""}",dev
-Q0741,philips,brand_only,clean,results,"{""brand"": ""Philips""}",test
-Q0742,phlips,brand_only,typo,results,"{""brand"": ""Philips""}",test
-Q0743,lenovo,brand_only,clean,results,"{""brand"": ""Lenovo""}",test
-Q0744,lnovo,brand_only,typo,results,"{""brand"": ""Lenovo""}",test
-Q0745,american tourister,brand_only,clean,results,"{""brand"": ""American Tourister""}",test
-Q0746,ameriican tourister,brand_only,typo,results,"{""brand"": ""American Tourister""}",test
-Q0747,pigeon,brand_only,clean,results,"{""brand"": ""Pigeon""}",test
-Q0748,pigecn,brand_only,typo,results,"{""brand"": ""Pigeon""}",dev
-Q0749,realme,brand_only,clean,results,"{""brand"": ""Realme""}",dev
-Q0750,rezlme,brand_only,typo,results,"{""brand"": ""Realme""}",dev
-Q0751,woodland,brand_only,clean,results,"{""brand"": ""Woodland""}",dev
-Q0752,wovdland,brand_only,typo,results,"{""brand"": ""Woodland""}",dev
-Q0753,noise,brand_only,clean,results,"{""brand"": ""Noise""}",dev
-Q0754,nooise,brand_only,typo,results,"{""brand"": ""Noise""}",dev
-Q0755,acer,brand_only,clean,results,"{""brand"": ""Acer""}",test
-Q0756,aer,brand_only,typo,results,"{""brand"": ""Acer""}",dev
-Q0757,decathlon,brand_only,clean,results,"{""brand"": ""Decathlon""}",test
-Q0758,decahtlon,brand_only,typo,results,"{""brand"": ""Decathlon""}",test
-Q0759,levis,brand_only,clean,results,"{""brand"": ""Levis""}",dev
-Q0760,levvis,brand_only,typo,results,"{""brand"": ""Levis""}",dev
-Q0761,adidas,brand_only,clean,results,"{""brand"": ""Adidas""}",dev
-Q0762,adndas,brand_only,typo,results,"{""brand"": ""Adidas""}",test
-Q0763,dell,brand_only,clean,results,"{""brand"": ""Dell""}",test
-Q0764,dlel,brand_only,typo,results,"{""brand"": ""Dell""}",test
-Q0765,nivea,brand_only,clean,results,"{""brand"": ""Nivea""}",dev
-Q0766,nvea,brand_only,typo,results,"{""brand"": ""Nivea""}",dev
-Q0767,oneplus,brand_only,clean,results,"{""brand"": ""OnePlus""}",dev
-Q0768,onepous,brand_only,typo,results,"{""brand"": ""OnePlus""}",dev
-Q0769,ponds,brand_only,clean,results,"{""brand"": ""Ponds""}",test
-Q0770,pnods,brand_only,typo,results,"{""brand"": ""Ponds""}",test
-Q0771,only,brand_only,clean,results,"{""brand"": ""Only""}",test
-Q0772,ony,brand_only,typo,results,"{""brand"": ""Only""}",dev
-Q0773,jbl,brand_only,clean,results,"{""brand"": ""JBL""}",test
-Q0774,boldfit,brand_only,clean,results,"{""brand"": ""Boldfit""}",dev
-Q0775,boldft,brand_only,typo,results,"{""brand"": ""Boldfit""}",test
-Q0776,sony,brand_only,clean,results,"{""brand"": ""Sony""}",test
-Q0777,swny,brand_only,typo,results,"{""brand"": ""Sony""}",test
-Q0778,vero moda,brand_only,clean,results,"{""brand"": ""Vero Moda""}",test
-Q0779,veero moda,brand_only,typo,results,"{""brand"": ""Vero Moda""}",test
-Q0780,vivo,brand_only,clean,results,"{""brand"": ""Vivo""}",dev
-Q0781,vino,brand_only,typo,results,"{""brand"": ""Vivo""}",dev
-Q0782,apple laptop,brand_category,clean,results,"{""brand"": ""Apple"", ""category"": ""Electronics-Laptop""}",test
-Q0783,apple laptoop,brand_category,typo,results,"{""brand"": ""Apple"", ""category"": ""Electronics-Laptop""}",test
-Q0784,applelaptop,brand_category,glued,results,"{""brand"": ""Apple"", ""category"": ""Electronics-Laptop""}",test
-Q0785,hp latop,brand_category,typo,results,"{""brand"": ""HP"", ""category"": ""Electronics-Laptop""}",dev
-Q0786,skybags luggage,brand_category,clean,results,"{""brand"": ""Skybags"", ""category"": ""Bags-Luggage""}",test
-Q0787,skbags luggage,brand_category,typo,results,"{""brand"": ""Skybags"", ""category"": ""Bags-Luggage""}",dev
-Q0788,skybagsluggage,brand_category,glued,results,"{""brand"": ""Skybags"", ""category"": ""Bags-Luggage""}",dev
-Q0789,the ordinary skincare,brand_category,clean,results,"{""brand"": ""The Ordinary"", ""category"": ""Beauty-Skincare""}",test
-Q0790,the ordinary skinccare,brand_category,typo,results,"{""brand"": ""The Ordinary"", ""category"": ""Beauty-Skincare""}",test
-Q0791,theordinaryskincare,brand_category,glued,results,"{""brand"": ""The Ordinary"", ""category"": ""Beauty-Skincare""}",test
-Q0792,roadster clothing,brand_category,clean,results,"{""brand"": ""Roadster"", ""category"": ""Apparel-Men""}",dev
-Q0793,roadster colthing,brand_category,typo,results,"{""brand"": ""Roadster"", ""category"": ""Apparel-Men""}",dev
-Q0794,roadsterclothing,brand_category,glued,results,"{""brand"": ""Roadster"", ""category"": ""Apparel-Men""}",test
-Q0795,w apparel,brand_category,clean,results,"{""brand"": ""W"", ""category"": ""Apparel-Women""}",test
-Q0796,w aparel,brand_category,typo,results,"{""brand"": ""W"", ""category"": ""Apparel-Women""}",test
-Q0797,wapparel,brand_category,glued,results,"{""brand"": ""W"", ""category"": ""Apparel-Women""}",dev
-Q0798,lakme skincare,brand_category,clean,results,"{""brand"": ""Lakme"", ""category"": ""Beauty-Skincare""}",dev
-Q0799,laakme skincare,brand_category,typo,results,"{""brand"": ""Lakme"", ""category"": ""Beauty-Skincare""}",test
-Q0800,lakmeskincare,brand_category,glued,results,"{""brand"": ""Lakme"", ""category"": ""Beauty-Skincare""}",test
-Q0801,nike footwear,brand_category,clean,results,"{""brand"": ""Nike"", ""category"": ""Footwear-Women""}",dev
-Q0802,nie footwear,brand_category,typo,results,"{""brand"": ""Nike"", ""category"": ""Footwear-Women""}",test
-Q0803,nikefootwear,brand_category,glued,results,"{""brand"": ""Nike"", ""category"": ""Footwear-Women""}",dev
-Q0804,h&m clothing,brand_category,clean,results,"{""brand"": ""H&M"", ""category"": ""Apparel-Men""}",dev
-Q0805,h&m clozhing,brand_category,typo,results,"{""brand"": ""H&M"", ""category"": ""Apparel-Men""}",test
-Q0806,h&mclothing,brand_category,glued,results,"{""brand"": ""H&M"", ""category"": ""Apparel-Men""}",test
-Q0807,asus latop,brand_category,typo,results,"{""brand"": ""Asus"", ""category"": ""Electronics-Laptop""}",test
-Q0808,garnier skincare,brand_category,clean,results,"{""brand"": ""Garnier"", ""category"": ""Beauty-Skincare""}",dev
-Q0809,garrnier skincare,brand_category,typo,results,"{""brand"": ""Garnier"", ""category"": ""Beauty-Skincare""}",dev
-Q0810,garnierskincare,brand_category,glued,results,"{""brand"": ""Garnier"", ""category"": ""Beauty-Skincare""}",test
-Q0811,safari luggage,brand_category,clean,results,"{""brand"": ""Safari"", ""category"": ""Bags-Luggage""}",dev
-Q0812,safaari luggage,brand_category,typo,results,"{""brand"": ""Safari"", ""category"": ""Bags-Luggage""}",dev
-Q0813,safariluggage,brand_category,glued,results,"{""brand"": ""Safari"", ""category"": ""Bags-Luggage""}",test
-Q0814,nike fitness,brand_category,clean,results,"{""brand"": ""Nike"", ""category"": ""Sports-Fitness""}",dev
-Q0815,nike fitnses,brand_category,typo,results,"{""brand"": ""Nike"", ""category"": ""Sports-Fitness""}",dev
-Q0816,nikefitness,brand_category,glued,results,"{""brand"": ""Nike"", ""category"": ""Sports-Fitness""}",dev
-Q0817,zara clothing,brand_category,clean,results,"{""brand"": ""Zara"", ""category"": ""Apparel-Men""}",dev
-Q0818,zara clotthing,brand_category,typo,results,"{""brand"": ""Zara"", ""category"": ""Apparel-Men""}",dev
-Q0819,zaraclothing,brand_category,glued,results,"{""brand"": ""Zara"", ""category"": ""Apparel-Men""}",test
-Q0820,allen solly clothing,brand_category,clean,results,"{""brand"": ""Allen Solly"", ""category"": ""Apparel-Men""}",dev
-Q0821,alen solly clothing,brand_category,typo,results,"{""brand"": ""Allen Solly"", ""category"": ""Apparel-Men""}",test
-Q0822,allensollyclothing,brand_category,glued,results,"{""brand"": ""Allen Solly"", ""category"": ""Apparel-Men""}",dev
-Q0823,us polo clothing,brand_category,clean,results,"{""brand"": ""US Polo"", ""category"": ""Apparel-Men""}",test
-Q0824,us pool clothing,brand_category,typo,results,"{""brand"": ""US Polo"", ""category"": ""Apparel-Men""}",test
-Q0825,uspoloclothing,brand_category,glued,results,"{""brand"": ""US Polo"", ""category"": ""Apparel-Men""}",test
-Q0826,h&m apparel,brand_category,clean,results,"{""brand"": ""H&M"", ""category"": ""Apparel-Women""}",test
-Q0827,h&m appaarel,brand_category,typo,results,"{""brand"": ""H&M"", ""category"": ""Apparel-Women""}",test
-Q0828,h&mapparel,brand_category,glued,results,"{""brand"": ""H&M"", ""category"": ""Apparel-Women""}",test
-Q0829,mamaearth skincare,brand_category,clean,results,"{""brand"": ""Mamaearth"", ""category"": ""Beauty-Skincare""}",test
-Q0830,mamaeath skincare,brand_category,typo,results,"{""brand"": ""Mamaearth"", ""category"": ""Beauty-Skincare""}",dev
-Q0831,mamaearthskincare,brand_category,glued,results,"{""brand"": ""Mamaearth"", ""category"": ""Beauty-Skincare""}",test
-Q0832,butterfly kitchen appliances,brand_category,clean,results,"{""brand"": ""Butterfly"", ""category"": ""Home-Kitchen""}",dev
-Q0833,bntterfly kitchen appliances,brand_category,typo,results,"{""brand"": ""Butterfly"", ""category"": ""Home-Kitchen""}",dev
-Q0834,butterflykitchen appliances,brand_category,glued,results,"{""brand"": ""Butterfly"", ""category"": ""Home-Kitchen""}",dev
-Q0835,metro shoes,brand_category,clean,results,"{""brand"": ""Metro"", ""category"": ""Footwear-Women""}",dev
-Q0836,metro shos,brand_category,typo,results,"{""brand"": ""Metro"", ""category"": ""Footwear-Women""}",dev
-Q0837,metroshoes,brand_category,glued,results,"{""brand"": ""Metro"", ""category"": ""Footwear-Women""}",dev
-Q0838,apple mobile,brand_category,clean,results,"{""brand"": ""Apple"", ""category"": ""Electronics-Mobile""}",dev
-Q0839,apple mobble,brand_category,typo,results,"{""brand"": ""Apple"", ""category"": ""Electronics-Mobile""}",dev
-Q0840,applemobile,brand_category,glued,results,"{""brand"": ""Apple"", ""category"": ""Electronics-Mobile""}",test
-Q0841,reebok footwear,brand_category,clean,results,"{""brand"": ""Reebok"", ""category"": ""Footwear-Men""}",dev
-Q0842,reebok footwcar,brand_category,typo,results,"{""brand"": ""Reebok"", ""category"": ""Footwear-Men""}",dev
-Q0843,reebokfootwear,brand_category,glued,results,"{""brand"": ""Reebok"", ""category"": ""Footwear-Men""}",dev
-Q0844,nivia fitness,brand_category,clean,results,"{""brand"": ""Nivia"", ""category"": ""Sports-Fitness""}",test
-Q0845,nivia fitnesss,brand_category,typo,results,"{""brand"": ""Nivia"", ""category"": ""Sports-Fitness""}",dev
-Q0846,niviafitness,brand_category,glued,results,"{""brand"": ""Nivia"", ""category"": ""Sports-Fitness""}",dev
-Q0847,wildcraft luggage,brand_category,clean,results,"{""brand"": ""Wildcraft"", ""category"": ""Bags-Luggage""}",test
-Q0848,wildcrafft luggage,brand_category,typo,results,"{""brand"": ""Wildcraft"", ""category"": ""Bags-Luggage""}",test
-Q0849,wildcraftluggage,brand_category,glued,results,"{""brand"": ""Wildcraft"", ""category"": ""Bags-Luggage""}",test
-Q0850,bata footwear,brand_category,clean,results,"{""brand"": ""Bata"", ""category"": ""Footwear-Women""}",test
-Q0851,baba footwear,brand_category,typo,results,"{""brand"": ""Bata"", ""category"": ""Footwear-Women""}",dev
-Q0852,batafootwear,brand_category,glued,results,"{""brand"": ""Bata"", ""category"": ""Footwear-Women""}",test
-Q0853,bose audio,brand_category,clean,results,"{""brand"": ""Bose"", ""category"": ""Electronics-Audio""}",test
-Q0854,bose auddio,brand_category,typo,results,"{""brand"": ""Bose"", ""category"": ""Electronics-Audio""}",test
-Q0855,boseaudio,brand_category,glued,results,"{""brand"": ""Bose"", ""category"": ""Electronics-Audio""}",dev
-Q0856,puma footwear,brand_category,clean,results,"{""brand"": ""Puma"", ""category"": ""Footwear-Men""}",test
-Q0857,puam footwear,brand_category,typo,results,"{""brand"": ""Puma"", ""category"": ""Footwear-Men""}",dev
-Q0858,pumafootwear,brand_category,glued,results,"{""brand"": ""Puma"", ""category"": ""Footwear-Men""}",test
-Q0859,philips kitchen appliances,brand_category,clean,results,"{""brand"": ""Philips"", ""category"": ""Home-Kitchen""}",dev
-Q0860,philips kitchen appliancs,brand_category,typo,results,"{""brand"": ""Philips"", ""category"": ""Home-Kitchen""}",test
-Q0861,philipskitchen appliances,brand_category,glued,results,"{""brand"": ""Philips"", ""category"": ""Home-Kitchen""}",dev
-Q0862,lenovo laptop,brand_category,clean,results,"{""brand"": ""Lenovo"", ""category"": ""Electronics-Laptop""}",dev
-Q0863,lenovo latpop,brand_category,typo,results,"{""brand"": ""Lenovo"", ""category"": ""Electronics-Laptop""}",test
-Q0864,lenovolaptop,brand_category,glued,results,"{""brand"": ""Lenovo"", ""category"": ""Electronics-Laptop""}",test
-Q0865,american tourister luggage,brand_category,clean,results,"{""brand"": ""American Tourister"", ""category"": ""Bags-Luggage""}",test
-Q0866,american touristre luggage,brand_category,typo,results,"{""brand"": ""American Tourister"", ""category"": ""Bags-Luggage""}",dev
-Q0867,americantouristerluggage,brand_category,glued,results,"{""brand"": ""American Tourister"", ""category"": ""Bags-Luggage""}",test
-Q0868,pigeon kitchen,brand_category,clean,results,"{""brand"": ""Pigeon"", ""category"": ""Home-Kitchen""}",test
-Q0869,pigeon kithcen,brand_category,typo,results,"{""brand"": ""Pigeon"", ""category"": ""Home-Kitchen""}",test
-Q0870,pigeonkitchen,brand_category,glued,results,"{""brand"": ""Pigeon"", ""category"": ""Home-Kitchen""}",test
-Q0871,realme mobile,brand_category,clean,results,"{""brand"": ""Realme"", ""category"": ""Electronics-Mobile""}",test
-Q0872,reamle mobile,brand_category,typo,results,"{""brand"": ""Realme"", ""category"": ""Electronics-Mobile""}",test
-Q0873,realmemobile,brand_category,glued,results,"{""brand"": ""Realme"", ""category"": ""Electronics-Mobile""}",dev
-Q0874,woodland shoes,brand_category,clean,results,"{""brand"": ""Woodland"", ""category"": ""Footwear-Men""}",dev
-Q0875,woodland soes,brand_category,typo,results,"{""brand"": ""Woodland"", ""category"": ""Footwear-Men""}",dev
-Q0876,woodlandshoes,brand_category,glued,results,"{""brand"": ""Woodland"", ""category"": ""Footwear-Men""}",test
-Q0877,noise audio,brand_category,clean,results,"{""brand"": ""Noise"", ""category"": ""Electronics-Audio""}",test
-Q0878,nise audio,brand_category,typo,results,"{""brand"": ""Noise"", ""category"": ""Electronics-Audio""}",test
-Q0879,noiseaudio,brand_category,glued,results,"{""brand"": ""Noise"", ""category"": ""Electronics-Audio""}",dev
-Q0880,acer laptops,brand_category,clean,results,"{""brand"": ""Acer"", ""category"": ""Electronics-Laptop""}",dev
-Q0881,aecr laptops,brand_category,typo,results,"{""brand"": ""Acer"", ""category"": ""Electronics-Laptop""}",dev
-Q0882,acerlaptops,brand_category,glued,results,"{""brand"": ""Acer"", ""category"": ""Electronics-Laptop""}",test
-Q0883,decathlon sports,brand_category,clean,results,"{""brand"": ""Decathlon"", ""category"": ""Sports-Fitness""}",test
-Q0884,decathlon sporrts,brand_category,typo,results,"{""brand"": ""Decathlon"", ""category"": ""Sports-Fitness""}",test
-Q0885,decathlonsports,brand_category,glued,results,"{""brand"": ""Decathlon"", ""category"": ""Sports-Fitness""}",dev
-Q0886,nike foodwear,brand_category,typo,results,"{""brand"": ""Nike"", ""category"": ""Footwear-Men""}",dev
-Q0887,levis clothing,brand_category,clean,results,"{""brand"": ""Levis"", ""category"": ""Apparel-Men""}",test
-Q0888,levvis clothing,brand_category,typo,results,"{""brand"": ""Levis"", ""category"": ""Apparel-Men""}",dev
-Q0889,levisclothing,brand_category,glued,results,"{""brand"": ""Levis"", ""category"": ""Apparel-Men""}",dev
-Q0890,adidas shoes,brand_category,clean,results,"{""brand"": ""Adidas"", ""category"": ""Footwear-Women""}",test
-Q0891,adidas soes,brand_category,typo,results,"{""brand"": ""Adidas"", ""category"": ""Footwear-Women""}",dev
-Q0892,adidasshoes,brand_category,glued,results,"{""brand"": ""Adidas"", ""category"": ""Footwear-Women""}",dev
-Q0893,dell laptop,brand_category,clean,results,"{""brand"": ""Dell"", ""category"": ""Electronics-Laptop""}",dev
-Q0894,delll laptop,brand_category,typo,results,"{""brand"": ""Dell"", ""category"": ""Electronics-Laptop""}",test
-Q0895,delllaptop,brand_category,glued,results,"{""brand"": ""Dell"", ""category"": ""Electronics-Laptop""}",dev
-Q0896,nivea skincare,brand_category,clean,results,"{""brand"": ""Nivea"", ""category"": ""Beauty-Skincare""}",dev
-Q0897,niivea skincare,brand_category,typo,results,"{""brand"": ""Nivea"", ""category"": ""Beauty-Skincare""}",test
-Q0898,niveaskincare,brand_category,glued,results,"{""brand"": ""Nivea"", ""category"": ""Beauty-Skincare""}",test
-Q0899,oneplus mobile,brand_category,clean,results,"{""brand"": ""OnePlus"", ""category"": ""Electronics-Mobile""}",dev
-Q0900,oneplus moblle,brand_category,typo,results,"{""brand"": ""OnePlus"", ""category"": ""Electronics-Mobile""}",dev
-Q0901,oneplusmobile,brand_category,glued,results,"{""brand"": ""OnePlus"", ""category"": ""Electronics-Mobile""}",dev
-Q0902,ponds skincare,brand_category,clean,results,"{""brand"": ""Ponds"", ""category"": ""Beauty-Skincare""}",dev
-Q0903,podns skincare,brand_category,typo,results,"{""brand"": ""Ponds"", ""category"": ""Beauty-Skincare""}",test
-Q0904,pondsskincare,brand_category,glued,results,"{""brand"": ""Ponds"", ""category"": ""Beauty-Skincare""}",dev
-Q0905,only clothing,brand_category,clean,results,"{""brand"": ""Only"", ""category"": ""Apparel-Women""}",test
-Q0906,only colthing,brand_category,typo,results,"{""brand"": ""Only"", ""category"": ""Apparel-Women""}",test
-Q0907,onlyclothing,brand_category,glued,results,"{""brand"": ""Only"", ""category"": ""Apparel-Women""}",dev
-Q0908,jbl audio,brand_category,clean,results,"{""brand"": ""JBL"", ""category"": ""Electronics-Audio""}",test
-Q0909,jbl aduio,brand_category,typo,results,"{""brand"": ""JBL"", ""category"": ""Electronics-Audio""}",test
-Q0910,jblaudio,brand_category,glued,results,"{""brand"": ""JBL"", ""category"": ""Electronics-Audio""}",dev
-Q0911,iphone,brand_alias,brand_alias,results,"{""brand"": ""Apple"", ""types"": [""Smartphone"", ""5G Smartphone"", ""Budget Smartphone"", ""Flagship Phone""]}",dev
-Q0912,iphone under 100000,brand_alias,brand_alias,results,"{""brand"": ""Apple"", ""price_max"": 100000, ""types"": [""Smartphone"", ""5G Smartphone"", ""Budget Smartphone"", ""Flagship Phone""]}",dev
-Q0913,macbook,brand_alias,brand_alias,results,"{""brand"": ""Apple"", ""types"": [""Laptop"", ""Gaming Laptop"", ""Ultrabook"", ""2-in-1 Laptop""]}",test
-Q0914,macbook ultrabook,brand_alias,brand_alias,results,"{""brand"": ""Apple"", ""type"": ""Ultrabook""}",test
-Q0915,galaxy phone,brand_alias,brand_alias,results,"{""brand"": ""Samsung"", ""types"": [""Smartphone"", ""5G Smartphone"", ""Budget Smartphone"", ""Flagship Phone""]}",test
-Q0916,galaxy 5g smartphone,brand_alias,brand_alias,results,"{""brand"": ""Samsung"", ""type"": ""5G Smartphone""}",dev
-Q0917,thinkpad laptop,brand_alias,brand_alias,results,"{""brand"": ""Lenovo"", ""types"": [""Laptop"", ""Gaming Laptop"", ""Ultrabook"", ""2-in-1 Laptop""]}",dev
-Q0918,inspiron laptop,brand_alias,brand_alias,results,"{""brand"": ""Dell"", ""types"": [""Laptop"", ""Gaming Laptop"", ""Ultrabook"", ""2-in-1 Laptop""]}",test
-Q0919,ps7 console,out_of_catalog,clean,zero,{},dev
-Q0920,vr headset pro max,out_of_catalog,clean,zero,{},test
-Q0921,drone with 8k camera,out_of_catalog,clean,zero,{},test
-Q0922,electric scooter,out_of_catalog,clean,zero,{},dev
-Q0923,smartwatch series 12,out_of_catalog,clean,zero,{},dev
-Q0924,gaming chair rgb,out_of_catalog,clean,zero,{},test
-Q0925,air conditioner 1.5 ton,out_of_catalog,clean,zero,{},dev
-Q0926,solar panel for home,out_of_catalog,clean,zero,{},test
-Q0927,washing machine 9kg,out_of_catalog,clean,zero,{},test
-Q0928,bluetooth car charger fast,out_of_catalog,clean,zero,{},dev
-Q0929,gaming console ps6,out_of_catalog,clean,zero,{},dev
-Q0930,graphics card rtx 6090,out_of_catalog,clean,zero,{},dev
-Q0931,electric bike,out_of_catalog,clean,zero,{},test
-Q0932,electric toothbrush,out_of_catalog,clean,zero,{},test
-Q0933,office chair,out_of_catalog,clean,zero,{},dev
-Q0934,power bank 20000mah,out_of_catalog,clean,zero,{},dev
-Q0935,smart tv 55 inch,out_of_catalog,clean,zero,{},dev
-Q0936,saree,out_of_catalog,clean,zero,{},test
-Q0937,wrist watch,out_of_catalog,clean,zero,{},dev
-Q0938,perfume for men,out_of_catalog,clean,zero,{},test
-Q0939,baby diapers,out_of_catalog,clean,zero,{},dev
-Q0940,double door refrigerator,out_of_catalog,clean,zero,{},test
-Q0941,printer ink,out_of_catalog,clean,zero,{},test
-Q0942,football,out_of_catalog,clean,zero,{},test
-Q0943,tennis racket,out_of_catalog,clean,zero,{},test
-Q0944,lipstick,out_of_catalog,clean,zero,{},dev
-Q0945,sofa set,out_of_catalog,clean,zero,{},test
-Q0946,camera lens,out_of_catalog,clean,zero,{},test
-Q0947,microwave oven,out_of_catalog,clean,zero,{},dev
-Q0948,ceiling fan,out_of_catalog,clean,zero,{},dev
-Q0949,dog food,out_of_catalog,clean,zero,{},dev
-Q0950,school stationery,out_of_catalog,clean,zero,{},test
-Q0951,guitar,out_of_catalog,clean,zero,{},test
-Q0952,mattress queen size,out_of_catalog,clean,zero,{},dev
-Q0953,return policy,service,clean,redirect,{},dev
-Q0954,track my order,service,clean,redirect,{},dev
-Q0955,how to cancel order,service,clean,redirect,{},dev
-Q0956,customer care number,service,clean,redirect,{},dev
-Q0957,refund status,service,clean,redirect,{},test
-Q0958,delivery charges,service,clean,redirect,{},dev
-Q0959,exchange offer,service,clean,redirect,{},test
-Q0960,emi options,service,clean,redirect,{},test
-Q0961,where is my order,service,clean,redirect,{},dev
-Q0962,cancel my order,service,clean,redirect,{},test
-Q0963,how do i return a product,service,clean,redirect,{},dev
-Q0964,refund not received,service,clean,redirect,{},dev
-Q0965,cash on delivery available,service,clean,redirect,{},test
-Q0966,contact support,service,clean,redirect,{},test
-Q0967,shipping charges,service,clean,redirect,{},test
-Q0968,order tracking,service,clean,redirect,{},dev
-Q0969,return window,service,clean,redirect,{},test
-Q0970,payment failed,service,clean,redirect,{},test
+query_id,query,family,expected,spec,searches_in_log,split
+Q0000,dinosaur,type,results,"{""type"": ""dinosaur""}",12,test
+Q0001,goggles,type,results,"{""type"": ""goggle""}",29,test
+Q0002,screen protector,type,results,"{""type"": ""screen protector""}",33,test
+Q0003,boxer briefs,type,results,"{""type"": ""boxer brief""}",27,test
+Q0004,pajamas,type,results,"{""type"": ""pajama""}",13,test
+Q0005,toy,type,results,"{""type"": ""toy""}",48,test
+Q0006,ear tip,type,results,"{""type"": ""ear tip""}",6,test
+Q0007,satchel,type,results,"{""type"": ""satchel""}",6,test
+Q0008,heels,type,results,"{""type"": ""heel""}",17,test
+Q0009,thermometer,type,results,"{""type"": ""thermometer""}",7,dev
+Q0010,carry-on,type,results,"{""type"": ""carry-on""}",18,dev
+Q0011,building block,type,results,"{""type"": ""building block""}",9,dev
+Q0012,building set,type,results,"{""type"": ""building set""}",7,dev
+Q0013,brace,type,results,"{""type"": ""brace""}",32,dev
+Q0014,cream,type,results,"{""type"": ""cream""}",31,dev
+Q0015,building toy,type,results,"{""type"": ""building toy""}",13,test
+Q0016,basketball,type,results,"{""type"": ""basketball""}",12,dev
+Q0017,romper,type,results,"{""type"": ""romper""}",8,dev
+Q0018,mules,type,results,"{""type"": ""mule""}",12,test
+Q0019,mirror,type,results,"{""type"": ""mirror""}",19,dev
+Q0020,mask,type,results,"{""type"": ""mask""}",59,dev
+Q0021,pan,type,results,"{""type"": ""pan""}",74,dev
+Q0022,dock,type,results,"{""type"": ""dock""}",11,test
+Q0023,bottle,type,results,"{""type"": ""bottle""}",20,dev
+Q0024,clutch,type,results,"{""type"": ""clutch""}",9,test
+Q0025,walking shoes,type,results,"{""type"": ""walking shoe""}",18,test
+Q0026,dress,type,results,"{""type"": ""dress""}",69,test
+Q0027,moccasin,type,results,"{""type"": ""moccasin""}",10,dev
+Q0028,stuffed animal,type,results,"{""type"": ""stuffed animal""}",26,test
+Q0029,earbuds,type,results,"{""type"": ""earbud""}",120,dev
+Q0030,puzzle,type,results,"{""type"": ""puzzle""}",16,dev
+Q0031,flash card,type,results,"{""type"": ""flash card""}",10,dev
+Q0032,blender,type,results,"{""type"": ""blender""}",3,dev
+Q0033,serum,type,results,"{""type"": ""serum""}",25,test
+Q0034,tie,type,results,"{""type"": ""tie""}",8,test
+Q0035,garment bag,type,results,"{""type"": ""garment bag""}",313,dev
+Q0036,plate,type,results,"{""type"": ""plate""}",11,dev
+Q0037,water bottle,type,results,"{""type"": ""water bottle""}",9,test
+Q0038,laptop sleeve,type,results,"{""type"": ""laptop sleeve""}",16,dev
+Q0039,tote bag,type,results,"{""type"": ""tote bag""}",180,test
+Q0040,mesh backpack,phrase,results,"{""keywords"": [""mesh""], ""type"": ""backpack""}",6,dev
+Q0041,corduroy tote bag,phrase,results,"{""keywords"": [""corduroy""], ""type"": ""tote bag""}",9,test
+Q0042,slim wallet,phrase,results,"{""keywords"": [""slim""], ""type"": ""wallet""}",6,dev
+Q0043,chelsea boots,phrase,results,"{""keywords"": [""chelsea""], ""type"": ""boot""}",22,dev
+Q0044,laptop charger,phrase,results,"{""keywords"": [""laptop""], ""type"": ""charger""}",24,dev
+Q0045,musical toy,phrase,results,"{""keywords"": [""musical""], ""type"": ""toy""}",5,dev
+Q0046,shea butter,phrase,results,"{""keywords"": [""shea""], ""type"": ""butter""}",3,dev
+Q0047,canvas backpack,phrase,results,"{""keywords"": [""canvas""], ""type"": ""backpack""}",5,dev
+Q0048,wireless charger,phrase,results,"{""keywords"": [""wireless""], ""type"": ""charger""}",4,dev
+Q0049,travel daypack,phrase,results,"{""keywords"": [""travel""], ""type"": ""daypack""}",5,dev
+Q0050,running sneakers,phrase,results,"{""keywords"": [""running""], ""type"": ""sneaker""}",5,test
+Q0051,neckband headphones,phrase,results,"{""keywords"": [""neckband""], ""type"": ""headphone""}",4,test
+Q0052,puffer jacket,phrase,results,"{""keywords"": [""puffer""], ""type"": ""jacket""}",20,test
+Q0053,lapel watch,phrase,results,"{""keywords"": [""lapel""], ""type"": ""watch""}",3,test
+Q0054,comfort bra,phrase,results,"{""keywords"": [""comfort""], ""type"": ""bra""}",2,dev
+Q0055,denim pants,phrase,results,"{""keywords"": [""denim""], ""type"": ""pant""}",1,dev
+Q0056,electric kettle,phrase,results,"{""keywords"": [""electric""], ""type"": ""kettle""}",8,dev
+Q0057,wheeled carry-on,phrase,results,"{""keywords"": [""wheeled""], ""type"": ""carry-on""}",8,test
+Q0058,mid calf boots,phrase,results,"{""keywords"": [""mid"", ""calf""], ""type"": ""boot""}",5,test
+Q0059,hiking daypack,phrase,results,"{""keywords"": [""hiking""], ""type"": ""daypack""}",7,test
+Q0060,phone tripod,phrase,results,"{""keywords"": [""phone""], ""type"": ""tripod""}",11,dev
+Q0061,sensory fidget toy,phrase,results,"{""keywords"": [""sensory""], ""type"": ""fidget toy""}",7,test
+Q0062,name puzzle,phrase,results,"{""keywords"": [""name""], ""type"": ""puzzle""}",5,test
+Q0063,rolling garment bag,phrase,results,"{""keywords"": [""rolling""], ""type"": ""garment bag""}",10,test
+Q0064,quilted tote bag,phrase,results,"{""keywords"": [""quilted""], ""type"": ""tote bag""}",18,dev
+Q0065,travel tote bag,phrase,results,"{""keywords"": [""travel""], ""type"": ""tote bag""}",6,dev
+Q0066,rolling luggage,phrase,results,"{""keywords"": [""rolling""], ""type"": ""luggage""}",10,test
+Q0067,trail shoes,phrase,results,"{""keywords"": [""trail""], ""type"": ""shoe""}",1,dev
+Q0068,hiking backpack,phrase,results,"{""keywords"": [""hiking""], ""type"": ""backpack""}",8,test
+Q0069,commuter backpack,phrase,results,"{""keywords"": [""commuter""], ""type"": ""backpack""}",7,dev
+Q0070,surface dock,phrase,results,"{""keywords"": [""surface""], ""type"": ""dock""}",6,test
+Q0071,tennis racket,phrase,results,"{""keywords"": [""tennis""], ""type"": ""racket""}",4,test
+Q0072,silicone spatula,phrase,results,"{""keywords"": [""silicone""], ""type"": ""spatula""}",3,dev
+Q0073,laptop shoulder bag,phrase,results,"{""keywords"": [""laptop""], ""type"": ""shoulder bag""}",14,test
+Q0074,golf pants,phrase,results,"{""keywords"": [""golf""], ""type"": ""pant""}",10,dev
+Q0075,school backpack,phrase,results,"{""keywords"": [""school""], ""type"": ""backpack""}",27,test
+Q0076,chino pants,phrase,results,"{""keywords"": [""chino""], ""type"": ""pant""}",5,dev
+Q0077,crop tank top,phrase,results,"{""keywords"": [""crop""], ""type"": ""tank top""}",6,test
+Q0078,increasing elevator shoes,phrase,results,"{""keywords"": [""increasing"", ""elevator""], ""type"": ""shoe""}",4,test
+Q0079,leather watch strap,phrase,results,"{""keywords"": [""leather""], ""type"": ""watch strap""}",3,test
+Q0080,womens clothing,category,results,"{""category"": ""Women's Clothing""}",12,test
+Q0081,men's watches,category,results,"{""category"": ""Men's Watches""}",119,dev
+Q0082,shoes for men,category,results,"{""category"": ""Men's Shoes""}",105,test
+Q0083,toys,category,results,"{""category"": ""Toys & Games""}",24,test
+Q0084,mens watches,category,results,"{""category"": ""Men's Watches""}",18,test
+Q0085,laptop accessories,category,results,"{""category"": ""Laptop Accessories""}",474,dev
+Q0086,clothes for women,category,results,"{""category"": ""Women's Clothing""}",8,test
+Q0087,kitchen,category,results,"{""category"": ""Kitchen & Dining""}",46,dev
+Q0088,men's clothes,category,results,"{""category"": ""Men's Clothing""}",10,test
+Q0089,sports and fitness,category,results,"{""category"": ""Sports & Fitness""}",20,test
+Q0090,men's shoes,category,results,"{""category"": ""Men's Shoes""}",41,dev
+Q0091,ladies watches,category,results,"{""category"": ""Women's Watches""}",10,test
+Q0092,travel luggage,category,results,"{""category"": ""Luggage""}",67,dev
+Q0093,headphones and earbuds,category,results,"{""category"": ""Headphones & Earbuds""}",52,dev
+Q0094,computer accessories,category,results,"{""category"": ""Laptop Accessories""}",8,test
+Q0095,toys and games,category,results,"{""category"": ""Toys & Games""}",19,test
+Q0096,mens shoes,category,results,"{""category"": ""Men's Shoes""}",53,dev
+Q0097,toys for kids,category,results,"{""category"": ""Toys & Games""}",15,dev
+Q0098,fitness equipment,category,results,"{""category"": ""Sports & Fitness""}",239,dev
+Q0099,shoes for women,category,results,"{""category"": ""Women's Shoes""}",28,dev
+Q0100,clothes for men,category,results,"{""category"": ""Men's Clothing""}",43,test
+Q0101,cell phone accessories,category,results,"{""category"": ""Cell Phones & Accessories""}",79,dev
+Q0102,backpacks,category,results,"{""category"": ""Backpacks""}",16,dev
+Q0103,kitchen and dining,category,results,"{""category"": ""Kitchen & Dining""}",21,test
+Q0104,mens clothing,category,results,"{""category"": ""Men's Clothing""}",47,dev
+Q0105,womens handbags,category,results,"{""category"": ""Women's Handbags""}",37,dev
+Q0106,skin care,category,results,"{""category"": ""Skin Care Products""}",27,dev
+Q0107,audio,category,results,"{""category"": ""Headphones & Earbuds""}",58,test
+Q0108,womens shoes,category,results,"{""category"": ""Women's Shoes""}",41,dev
+Q0109,womens watches,category,results,"{""category"": ""Women's Watches""}",21,test
+Q0110,women's shoes,category,results,"{""category"": ""Women's Shoes""}",28,test
+Q0111,women's watches,category,results,"{""category"": ""Women's Watches""}",16,dev
+Q0112,kitchen gadgets,category,results,"{""category"": ""Kitchen & Dining""}",22,test
+Q0113,skincare products,category,results,"{""category"": ""Skin Care Products""}",165,test
+Q0114,women's clothes,category,results,"{""category"": ""Women's Clothing""}",78,test
+Q0115,phone accessories,category,results,"{""category"": ""Cell Phones & Accessories""}",19,dev
+Q0116,handbags,category,results,"{""category"": ""Women's Handbags""}",32,test
+Q0117,womens tank top,gender_type,results,"{""gender"": ""women"", ""type"": ""tank top""}",3,dev
+Q0118,mens boots,gender_type,results,"{""gender"": ""men"", ""type"": ""boot""}",8,dev
+Q0119,women's swimsuit,gender_type,results,"{""gender"": ""women"", ""type"": ""swimsuit""}",3,dev
+Q0120,crossbody bag for women,gender_type,results,"{""gender"": ""women"", ""type"": ""crossbody bag""}",2,test
+Q0121,ladies stockings,gender_type,results,"{""gender"": ""women"", ""type"": ""stocking""}",2,dev
+Q0122,womens bodysuit,gender_type,results,"{""gender"": ""women"", ""type"": ""bodysuit""}",9,test
+Q0123,womens underwear,gender_type,results,"{""gender"": ""women"", ""type"": ""underwear""}",1,dev
+Q0124,ladies loafers,gender_type,results,"{""gender"": ""women"", ""type"": ""loafer""}",20,dev
+Q0125,wedge for women,gender_type,results,"{""gender"": ""women"", ""type"": ""wedge""}",1,test
+Q0126,men's sandals,gender_type,results,"{""gender"": ""men"", ""type"": ""sandal""}",34,test
+Q0127,ladies dress,gender_type,results,"{""gender"": ""women"", ""type"": ""dress""}",12,test
+Q0128,ladies romper,gender_type,results,"{""gender"": ""women"", ""type"": ""romper""}",3,test
+Q0129,tracksuit for women,gender_type,results,"{""gender"": ""women"", ""type"": ""tracksuit""}",3,dev
+Q0130,sneakers for men,gender_type,results,"{""gender"": ""men"", ""type"": ""sneaker""}",4,dev
+Q0131,walking shoes for men,gender_type,results,"{""gender"": ""men"", ""type"": ""walking shoe""}",4,test
+Q0132,mens t-shirt,gender_type,results,"{""gender"": ""men"", ""type"": ""t-shirt""}",7,dev
+Q0133,womens hat,gender_type,results,"{""gender"": ""women"", ""type"": ""hat""}",1,test
+Q0134,sweatpants for women,gender_type,results,"{""gender"": ""women"", ""type"": ""sweatpant""}",2,dev
+Q0135,womens coat,gender_type,results,"{""gender"": ""women"", ""type"": ""coat""}",4,test
+Q0136,leggings for women,gender_type,results,"{""gender"": ""women"", ""type"": ""legging""}",4,dev
+Q0137,women's sling bag,gender_type,results,"{""gender"": ""women"", ""type"": ""sling bag""}",2,test
+Q0138,ladies satchel,gender_type,results,"{""gender"": ""women"", ""type"": ""satchel""}",5,test
+Q0139,ladies sling bag,gender_type,results,"{""gender"": ""women"", ""type"": ""sling bag""}",5,dev
+Q0140,women's loafers,gender_type,results,"{""gender"": ""women"", ""type"": ""loafer""}",5,test
+Q0141,womens backpack,gender_type,results,"{""gender"": ""women"", ""type"": ""backpack""}",45,dev
+Q0142,women's shirt,gender_type,results,"{""gender"": ""women"", ""type"": ""shirt""}",5,dev
+Q0143,ladies tank top,gender_type,results,"{""gender"": ""women"", ""type"": ""tank top""}",3,dev
+Q0144,womens tote bag,gender_type,results,"{""gender"": ""women"", ""type"": ""tote bag""}",9,test
+Q0145,sweatpants for men,gender_type,results,"{""gender"": ""men"", ""type"": ""sweatpant""}",3,test
+Q0146,womens nightgown,gender_type,results,"{""gender"": ""women"", ""type"": ""nightgown""}",3,dev
+Q0147,t-shirt for men,gender_type,results,"{""gender"": ""men"", ""type"": ""t-shirt""}",3,test
+Q0148,womens swimsuit,gender_type,results,"{""gender"": ""women"", ""type"": ""swimsuit""}",6,test
+Q0149,mens body wash,gender_type,results,"{""gender"": ""men"", ""type"": ""body wash""}",3,dev
+Q0150,mens polo,gender_type,results,"{""gender"": ""men"", ""type"": ""polo""}",3,test
+Q0151,underwear for men,gender_type,results,"{""gender"": ""men"", ""type"": ""underwear""}",10,test
+Q0152,women's skirt,gender_type,results,"{""gender"": ""women"", ""type"": ""skirt""}",6,test
+Q0153,womens jeans,gender_type,results,"{""gender"": ""women"", ""type"": ""jeans""}",3,dev
+Q0154,ladies sweatshirt,gender_type,results,"{""gender"": ""women"", ""type"": ""sweatshirt""}",2,test
+Q0155,ladies hat,gender_type,results,"{""gender"": ""women"", ""type"": ""hat""}",1,dev
+Q0156,ladies t-shirt,gender_type,results,"{""gender"": ""women"", ""type"": ""t-shirt""}",4,dev
+Q0157,magnavox,brand,results,"{""brand"": ""Magnavox""}",6,test
+Q0158,starbucks,brand,results,"{""brand"": ""Starbucks""}",26,test
+Q0159,spigen,brand,results,"{""brand"": ""Spigen""}",26,test
+Q0160,soundcore,brand,results,"{""brand"": ""Soundcore""}",15,dev
+Q0161,temi,brand,results,"{""brand"": ""TEMI""}",1,test
+Q0162,nike,brand,results,"{""brand"": ""Nike""}",8,dev
+Q0163,neutrogena,brand,results,"{""brand"": ""Neutrogena""}",18,dev
+Q0164,presto,brand,results,"{""brand"": ""Presto""}",9,test
+Q0165,crz,brand,results,"{""brand"": ""CRZ""}",2,dev
+Q0166,belkin,brand,results,"{""brand"": ""Belkin""}",3,dev
+Q0167,imusa usa,brand,results,"{""brand"": ""IMUSA USA""}",10,dev
+Q0168,linsoul,brand,results,"{""brand"": ""Linsoul""}",76,dev
+Q0169,ugreen,brand,results,"{""brand"": ""UGREEN""}",13,dev
+Q0170,wilton,brand,results,"{""brand"": ""Wilton""}",9,test
+Q0171,amazon essentials,brand,results,"{""brand"": ""Amazon Essentials""}",5,test
+Q0172,method,brand,results,"{""brand"": ""Method""}",4,test
+Q0173,zo,brand,results,"{""brand"": ""ZO""}",25,dev
+Q0174,olay,brand,results,"{""brand"": ""Olay""}",1,test
+Q0175,chapstick,brand,results,"{""brand"": ""ChapStick""}",14,test
+Q0176,skullcandy,brand,results,"{""brand"": ""Skullcandy""}",13,dev
+Q0177,hamilton beach,brand,results,"{""brand"": ""Hamilton Beach""}",5,test
+Q0178,fisher-price,brand,results,"{""brand"": ""Fisher-Price""}",9,dev
+Q0179,jvc,brand,results,"{""brand"": ""JVC""}",7,test
+Q0180,fintie,brand,results,"{""brand"": ""Fintie""}",14,test
+Q0181,lavazza,brand,results,"{""brand"": ""Lavazza""}",18,dev
+Q0182,ailun,brand,results,"{""brand"": ""Ailun""}",9,dev
+Q0183,lone peak,brand,results,"{""brand"": ""Lone Peak""}",118,test
+Q0184,mee,brand,results,"{""brand"": ""MEE""}",7,dev
+Q0185,lk,brand,results,"{""brand"": ""LK""}",10,test
+Q0186,attitude,brand,results,"{""brand"": ""ATTITUDE""}",3,dev
+Q0187,disney,brand,results,"{""brand"": ""Disney""}",33,dev
+Q0188,caravelle,brand,results,"{""brand"": ""Caravelle""}",8,test
+Q0189,hempz,brand,results,"{""brand"": ""Hempz""}",6,test
+Q0190,cocomelon,brand,results,"{""brand"": ""CoComelon""}",6,dev
+Q0191,naturium,brand,results,"{""brand"": ""Naturium""}",5,test
+Q0192,benyar,brand,results,"{""brand"": ""BENYAR""}",12,dev
+Q0193,leapfrog,brand,results,"{""brand"": ""LeapFrog""}",11,test
+Q0194,lovevook,brand,results,"{""brand"": ""LOVEVOOK""}",5,test
+Q0195,hanes,brand,results,"{""brand"": ""Hanes""}",53,dev
+Q0196,norpro,brand,results,"{""brand"": ""Norpro""}",3,dev
+Q0197,pacifica face mask,brand_type,results,"{""brand"": ""Pacifica"", ""type"": ""face mask""}",25,test
+Q0198,disney purse,brand_type,results,"{""brand"": ""Disney"", ""type"": ""purse""}",69,test
+Q0199,amazon essentials sweatpants,brand_type,results,"{""brand"": ""Amazon Essentials"", ""type"": ""sweatpant""}",9,dev
+Q0200,attitude body wash,brand_type,results,"{""brand"": ""ATTITUDE"", ""type"": ""body wash""}",8,dev
+Q0201,uniqueme privacy screen,brand_type,results,"{""brand"": ""UniqueMe"", ""type"": ""privacy screen""}",9,test
+Q0202,kz headphones,brand_type,results,"{""brand"": ""KZ"", ""type"": ""headphone""}",4,test
+Q0203,olay body wash,brand_type,results,"{""brand"": ""Olay"", ""type"": ""body wash""}",17,test
+Q0204,philips headphones,brand_type,results,"{""brand"": ""PHILIPS"", ""type"": ""headphone""}",363,test
+Q0205,kz earphones,brand_type,results,"{""brand"": ""KZ"", ""type"": ""earphone""}",9,dev
+Q0206,neutrogena soap,brand_type,results,"{""brand"": ""Neutrogena"", ""type"": ""soap""}",27,test
+Q0207,eucerin cream,brand_type,results,"{""brand"": ""Eucerin"", ""type"": ""cream""}",21,dev
+Q0208,lego building kit,brand_type,results,"{""brand"": ""LEGO"", ""type"": ""building kit""}",10,test
+Q0209,popsockets wallet,brand_type,results,"{""brand"": ""PopSockets"", ""type"": ""wallet""}",11,test
+Q0210,uniqueme camera lens protector,brand_type,results,"{""brand"": ""UniqueMe"", ""type"": ""camera lens protector""}",17,dev
+Q0211,presto pressure cooker,brand_type,results,"{""brand"": ""Presto"", ""type"": ""pressure cooker""}",11,dev
+Q0212,belkin earbuds,brand_type,results,"{""brand"": ""Belkin"", ""type"": ""earbud""}",14,dev
+Q0213,accutime watch,brand_type,results,"{""brand"": ""Accutime"", ""type"": ""watch""}",27,dev
+Q0214,mueller slicer,brand_type,results,"{""brand"": ""Mueller"", ""type"": ""slicer""}",12,dev
+Q0215,mosiso shoulder bag,brand_type,results,"{""brand"": ""MOSISO"", ""type"": ""shoulder bag""}",8,dev
+Q0216,crz tank top,brand_type,results,"{""brand"": ""CRZ"", ""type"": ""tank top""}",4,test
+Q0217,aveeno moisturizer,brand_type,results,"{""brand"": ""Aveeno"", ""type"": ""moisturizer""}",18,dev
+Q0218,hempz lotion,brand_type,results,"{""brand"": ""Hempz"", ""type"": ""lotion""}",5,test
+Q0219,jvc headphones,brand_type,results,"{""brand"": ""JVC"", ""type"": ""headphone""}",51,dev
+Q0220,spigen screen protector,brand_type,results,"{""brand"": ""Spigen"", ""type"": ""screen protector""}",87,dev
+Q0221,wilton pan,brand_type,results,"{""brand"": ""Wilton"", ""type"": ""pan""}",42,test
+Q0222,zo cleanser,brand_type,results,"{""brand"": ""ZO"", ""type"": ""cleanser""}",34,dev
+Q0223,fisher-price toy,brand_type,results,"{""brand"": ""Fisher-Price"", ""type"": ""toy""}",3,dev
+Q0224,ailun screen protector,brand_type,results,"{""brand"": ""Ailun"", ""type"": ""screen protector""}",11,test
+Q0225,nivea cream,brand_type,results,"{""brand"": ""NIVEA"", ""type"": ""cream""}",12,test
+Q0226,chapstick lip balm,brand_type,results,"{""brand"": ""ChapStick"", ""type"": ""lip balm""}",8,dev
+Q0227,hempz moisturizer,brand_type,results,"{""brand"": ""Hempz"", ""type"": ""moisturizer""}",15,test
+Q0228,alba botanica scrub,brand_type,results,"{""brand"": ""Alba Botanica"", ""type"": ""scrub""}",20,test
+Q0229,oxo good grips cup,brand_type,results,"{""brand"": ""OXO Good Grips"", ""type"": ""cup""}",35,dev
+Q0230,unbreakcable screen protector,brand_type,results,"{""brand"": ""UNBREAKcable"", ""type"": ""screen protector""}",20,dev
+Q0231,hanes socks,brand_type,results,"{""brand"": ""Hanes"", ""type"": ""sock""}",8,test
+Q0232,kz earbuds,brand_type,results,"{""brand"": ""KZ"", ""type"": ""earbud""}",8,dev
+Q0233,method soap,brand_type,results,"{""brand"": ""Method"", ""type"": ""soap""}",257,dev
+Q0234,jergens moisturizer,brand_type,results,"{""brand"": ""Jergens"", ""type"": ""moisturizer""}",4,test
+Q0235,melissa & doug toy,brand_type,results,"{""brand"": ""Melissa & Doug"", ""type"": ""toy""}",9,test
+Q0236,lk screen protector,brand_type,results,"{""brand"": ""LK"", ""type"": ""screen protector""}",6,test
+Q0237,navy headphones,color_type,results,"{""color"": ""Navy"", ""type"": ""headphone""}",2,dev
+Q0238,blue earphones,color_type,results,"{""color"": ""Blue"", ""type"": ""earphone""}",7,test
+Q0239,brown watch,color_type,results,"{""color"": ""Brown"", ""type"": ""watch""}",299,dev
+Q0240,white tee,color_type,results,"{""color"": ""White"", ""type"": ""tee""}",5,test
+Q0241,multicolour backpack,color_type,results,"{""color"": ""Multicolour"", ""type"": ""backpack""}",2,dev
+Q0242,black earbuds,color_type,results,"{""color"": ""Black"", ""type"": ""earbud""}",555,test
+Q0243,teal luggage,color_type,results,"{""color"": ""Teal"", ""type"": ""luggage""}",3,test
+Q0244,rose gold headphones,color_type,results,"{""color"": ""Rose Gold"", ""type"": ""headphone""}",7,test
+Q0245,grey tote bag,color_type,results,"{""color"": ""Grey"", ""type"": ""tote bag""}",1,dev
+Q0246,orange luggage set,color_type,results,"{""color"": ""Orange"", ""type"": ""luggage set""}",6,test
+Q0247,silver earbuds,color_type,results,"{""color"": ""Silver"", ""type"": ""earbud""}",10,dev
+Q0248,black laptop sleeve,color_type,results,"{""color"": ""Black"", ""type"": ""laptop sleeve""}",3,dev
+Q0249,beige backpack,color_type,results,"{""color"": ""Beige"", ""type"": ""backpack""}",3,test
+Q0250,black pan,color_type,results,"{""color"": ""Black"", ""type"": ""pan""}",1,dev
+Q0251,silver watch strap,color_type,results,"{""color"": ""Silver"", ""type"": ""watch strap""}",3,test
+Q0252,blue privacy screen,color_type,results,"{""color"": ""Blue"", ""type"": ""privacy screen""}",8,test
+Q0253,clear phone grip,color_type,results,"{""color"": ""Clear"", ""type"": ""phone grip""}",4,test
+Q0254,black dress,color_type,results,"{""color"": ""Black"", ""type"": ""dress""}",9,test
+Q0255,white sneakers,color_type,results,"{""color"": ""White"", ""type"": ""sneaker""}",9,dev
+Q0256,black tote,color_type,results,"{""color"": ""Black"", ""type"": ""tote""}",12,test
+Q0257,blue toy,color_type,results,"{""color"": ""Blue"", ""type"": ""toy""}",33,dev
+Q0258,black toy,color_type,results,"{""color"": ""Black"", ""type"": ""toy""}",4,test
+Q0259,brown backpack,color_type,results,"{""color"": ""Brown"", ""type"": ""backpack""}",6,dev
+Q0260,black sneakers,color_type,results,"{""color"": ""Black"", ""type"": ""sneaker""}",37,test
+Q0261,white earphones,color_type,results,"{""color"": ""White"", ""type"": ""earphone""}",4,dev
+Q0262,green toy,color_type,results,"{""color"": ""Green"", ""type"": ""toy""}",16,dev
+Q0263,white pocket watch,color_type,results,"{""color"": ""White"", ""type"": ""pocket watch""}",6,dev
+Q0264,black slicer,color_type,results,"{""color"": ""Black"", ""type"": ""slicer""}",3,test
+Q0265,black speaker,color_type,results,"{""color"": ""Black"", ""type"": ""speaker""}",7,test
+Q0266,blue backpack,color_type,results,"{""color"": ""Blue"", ""type"": ""backpack""}",25,dev
+Q0267,black spinner,color_type,results,"{""color"": ""Black"", ""type"": ""spinner""}",9,dev
+Q0268,black handbag,color_type,results,"{""color"": ""Black"", ""type"": ""handbag""}",7,dev
+Q0269,white speaker,color_type,results,"{""color"": ""White"", ""type"": ""speaker""}",3,dev
+Q0270,blue watch,color_type,results,"{""color"": ""Blue"", ""type"": ""watch""}",28,test
+Q0271,black shoulder bag,color_type,results,"{""color"": ""Black"", ""type"": ""shoulder bag""}",49,dev
+Q0272,pink gloves,color_type,results,"{""color"": ""Pink"", ""type"": ""glove""}",7,dev
+Q0273,black laptop backpack,color_type,results,"{""color"": ""Black"", ""type"": ""laptop backpack""}",25,test
+Q0274,black suitcase,color_type,results,"{""color"": ""Black"", ""type"": ""suitcase""}",2,test
+Q0275,black running shoes,color_type,results,"{""color"": ""Black"", ""type"": ""running shoe""}",4,dev
+Q0276,grey headphones,color_type,results,"{""color"": ""Grey"", ""type"": ""headphone""}",1,test
+Q0277,boxer under 30 dollars,price,results,"{""price_max"": 30, ""type"": ""boxer""}",4,test
+Q0278,moccasin under 50 dollars,price,results,"{""price_max"": 50, ""type"": ""moccasin""}",3,test
+Q0279,truck under 20,price,results,"{""price_max"": 20, ""type"": ""truck""}",2,test
+Q0280,swimsuit under $30,price,results,"{""price_max"": 30, ""type"": ""swimsuit""}",8,dev
+Q0281,dinosaur under 15 dollars,price,results,"{""price_max"": 15, ""type"": ""dinosaur""}",6,dev
+Q0282,carry-on under $200,price,results,"{""price_max"": 200, ""type"": ""carry-on""}",2,test
+Q0283,tee under $15,price,results,"{""price_max"": 15, ""type"": ""tee""}",5,test
+Q0284,microwave less than 15 dollars,price,results,"{""price_max"": 15, ""type"": ""microwave""}",2,dev
+Q0285,clutch under 30 dollars,price,results,"{""price_max"": 30, ""type"": ""clutch""}",2,test
+Q0286,blender under 40 dollars,price,results,"{""price_max"": 40, ""type"": ""blender""}",4,dev
+Q0287,knife under 10,price,results,"{""price_max"": 10, ""type"": ""knife""}",4,test
+Q0288,scooter under 50,price,results,"{""price_max"": 50, ""type"": ""scooter""}",3,test
+Q0289,sunscreen below 25,price,results,"{""price_max"": 25, ""type"": ""sunscreen""}",3,dev
+Q0290,cooling pad under 30,price,results,"{""price_max"": 30, ""type"": ""cooling pad""}",0,dev
+Q0291,sneakers under $50,price,results,"{""price_max"": 50, ""type"": ""sneaker""}",18,test
+Q0292,headphones under 25 dollars,price,results,"{""price_max"": 25, ""type"": ""headphone""}",5,test
+Q0293,ring light under 25 dollars,price,results,"{""price_max"": 25, ""type"": ""ring light""}",3,dev
+Q0294,polo less than 25 dollars,price,results,"{""price_max"": 25, ""type"": ""polo""}",3,dev
+Q0295,stuffed animal below 20,price,results,"{""price_max"": 20, ""type"": ""stuffed animal""}",2,dev
+Q0296,air fryer under $10,price,results,"{""price_max"": 10, ""type"": ""air fryer""}",9,dev
+Q0297,iron under $25,price,results,"{""price_max"": 25, ""type"": ""iron""}",4,dev
+Q0298,dock under 75 dollars,price,results,"{""price_max"": 75, ""type"": ""dock""}",5,dev
+Q0299,pan less than 20 dollars,price,results,"{""price_max"": 20, ""type"": ""pan""}",4,dev
+Q0300,walking shoes under 50,price,results,"{""price_max"": 50, ""type"": ""walking shoe""}",4,dev
+Q0301,crossbody bag below 25,price,results,"{""price_max"": 25, ""type"": ""crossbody bag""}",3,test
+Q0302,rc car under $50,price,results,"{""price_max"": 50, ""type"": ""rc car""}",1,test
+Q0303,ring light less than 30 dollars,price,results,"{""price_max"": 30, ""type"": ""ring light""}",6,test
+Q0304,jeans under $40,price,results,"{""price_max"": 40, ""type"": ""jeans""}",1,test
+Q0305,headphones under 20,price,results,"{""price_max"": 20, ""type"": ""headphone""}",38,test
+Q0306,coat under 40,price,results,"{""price_max"": 40, ""type"": ""coat""}",4,dev
+Q0307,plush less than 25 dollars,price,results,"{""price_max"": 25, ""type"": ""plush""}",2,dev
+Q0308,mask under $15,price,results,"{""price_max"": 15, ""type"": ""mask""}",3,dev
+Q0309,plush under $20,price,results,"{""price_max"": 20, ""type"": ""plush""}",3,test
+Q0310,utensil less than 15 dollars,price,results,"{""price_max"": 15, ""type"": ""utensil""}",4,dev
+Q0311,satchel under 75 dollars,price,results,"{""price_max"": 75, ""type"": ""satchel""}",1,test
+Q0312,face wash less than 15 dollars,price,results,"{""price_max"": 15, ""type"": ""face wash""}",5,test
+Q0313,sling bag under $25,price,results,"{""price_max"": 25, ""type"": ""sling bag""}",17,test
+Q0314,sneakers under 75 dollars,price,results,"{""price_max"": 75, ""type"": ""sneaker""}",10,dev
+Q0315,shoulder bag under 30,price,results,"{""price_max"": 30, ""type"": ""shoulder bag""}",8,dev
+Q0316,shoes under $75,price,results,"{""price_max"": 75, ""type"": ""shoe""}",22,test
+Q0317,womens handbag under 40,combo,results,"{""gender"": ""women"", ""price_max"": 40, ""type"": ""handbag""}",7,test
+Q0318,white watch for women,combo,results,"{""color"": ""White"", ""gender"": ""women"", ""type"": ""watch""}",11,dev
+Q0319,womens shoes under 75,combo,results,"{""gender"": ""women"", ""price_max"": 75, ""type"": ""shoe""}",125,dev
+Q0320,lego building kit under 40,combo,results,"{""brand"": ""LEGO"", ""price_max"": 40, ""type"": ""building kit""}",5,dev
+Q0321,red backpack for women,combo,results,"{""color"": ""Red"", ""gender"": ""women"", ""type"": ""backpack""}",26,dev
+Q0322,silver watch for women,combo,results,"{""color"": ""Silver"", ""gender"": ""women"", ""type"": ""watch""}",13,dev
+Q0323,brown watch for men,combo,results,"{""color"": ""Brown"", ""gender"": ""men"", ""type"": ""watch""}",3,test
+Q0324,jergens moisturizer under 10,combo,results,"{""brand"": ""Jergens"", ""price_max"": 10, ""type"": ""moisturizer""}",5,test
+Q0325,black sneakers for men,combo,results,"{""color"": ""Black"", ""gender"": ""men"", ""type"": ""sneaker""}",11,test
+Q0326,white t-shirt for men,combo,results,"{""color"": ""White"", ""gender"": ""men"", ""type"": ""t-shirt""}",3,test
+Q0327,navy watch for men,combo,results,"{""color"": ""Navy"", ""gender"": ""men"", ""type"": ""watch""}",4,dev
+Q0328,womens heels under 50,combo,results,"{""gender"": ""women"", ""price_max"": 50, ""type"": ""heel""}",14,test
+Q0329,lego building toy under 30,combo,results,"{""brand"": ""LEGO"", ""price_max"": 30, ""type"": ""building toy""}",7,test
+Q0330,melissa & doug puzzle under 10,combo,results,"{""brand"": ""Melissa & Doug"", ""price_max"": 10, ""type"": ""puzzle""}",3,test
+Q0331,blue purse for women,combo,results,"{""color"": ""Blue"", ""gender"": ""women"", ""type"": ""purse""}",4,dev
+Q0332,black watch strap for women,combo,results,"{""color"": ""Black"", ""gender"": ""women"", ""type"": ""watch strap""}",6,test
+Q0333,sennheiser headphones under 200,combo,results,"{""brand"": ""Sennheiser"", ""price_max"": 200, ""type"": ""headphone""}",0,dev
+Q0334,disney watch under 25,combo,results,"{""brand"": ""Disney"", ""price_max"": 25, ""type"": ""watch""}",5,test
+Q0335,mens sweater under 40,combo,results,"{""gender"": ""men"", ""price_max"": 40, ""type"": ""sweater""}",4,test
+Q0336,disney wallet under 25,combo,results,"{""brand"": ""Disney"", ""price_max"": 25, ""type"": ""wallet""}",3,dev
+Q0337,womens clogs under 50,combo,results,"{""gender"": ""women"", ""price_max"": 50, ""type"": ""clog""}",10,dev
+Q0338,womens sweatshirt under 30,combo,results,"{""gender"": ""women"", ""price_max"": 30, ""type"": ""sweatshirt""}",2,test
+Q0339,white boots for women,combo,results,"{""color"": ""White"", ""gender"": ""women"", ""type"": ""boot""}",2,dev
+Q0340,jetech screen protector under 10,combo,results,"{""brand"": ""JETech"", ""price_max"": 10, ""type"": ""screen protector""}",13,dev
+Q0341,white socks for women,combo,results,"{""color"": ""White"", ""gender"": ""women"", ""type"": ""sock""}",4,test
+Q0342,soundcore earbuds under 75,combo,results,"{""brand"": ""Soundcore"", ""price_max"": 75, ""type"": ""earbud""}",18,test
+Q0343,rose gold watch for men,combo,results,"{""color"": ""Rose Gold"", ""gender"": ""men"", ""type"": ""watch""}",4,dev
+Q0344,ailun screen protector under 10,combo,results,"{""brand"": ""Ailun"", ""price_max"": 10, ""type"": ""screen protector""}",4,dev
+Q0345,mens vest under 40,combo,results,"{""gender"": ""men"", ""price_max"": 40, ""type"": ""vest""}",20,dev
+Q0346,avantree headphones under 50,combo,results,"{""brand"": ""Avantree"", ""price_max"": 50, ""type"": ""headphone""}",3,test
+Q0347,disney crossbody bag under 50,combo,results,"{""brand"": ""Disney"", ""price_max"": 50, ""type"": ""crossbody bag""}",4,dev
+Q0348,womens swimsuit under 30,combo,results,"{""gender"": ""women"", ""price_max"": 30, ""type"": ""swimsuit""}",6,dev
+Q0349,mens jeans under 50,combo,results,"{""gender"": ""men"", ""price_max"": 50, ""type"": ""jeans""}",4,test
+Q0350,womens jumpsuit under 30,combo,results,"{""gender"": ""women"", ""price_max"": 30, ""type"": ""jumpsuit""}",6,dev
+Q0351,silver purse for women,combo,results,"{""color"": ""Silver"", ""gender"": ""women"", ""type"": ""purse""}",1,dev
+Q0352,grey boots for women,combo,results,"{""color"": ""Grey"", ""gender"": ""women"", ""type"": ""boot""}",1,dev
+Q0353,olay body wash under 10,combo,results,"{""brand"": ""Olay"", ""price_max"": 10, ""type"": ""body wash""}",5,test
+Q0354,black crossbody for women,combo,results,"{""color"": ""Black"", ""gender"": ""women"", ""type"": ""crossbody""}",16,test
+Q0355,nivea body wash under 15,combo,results,"{""brand"": ""NIVEA"", ""price_max"": 15, ""type"": ""body wash""}",2,test
+Q0356,black dress for women,combo,results,"{""color"": ""Black"", ""gender"": ""women"", ""type"": ""dress""}",2,test
+Q0357,cellphone case,synonym,results,"{""category"": ""Cell Phones & Accessories"", ""type"": ""case""}",19,test
+Q0358,smoothie maker,synonym,results,"{""type"": ""blender""}",34,test
+Q0359,sunblock,synonym,results,"{""type"": ""sunscreen""}",20,dev
+Q0360,check in bag,synonym,results,"{""type"": ""luggage""}",132,test
+Q0361,hoody,synonym,results,"{""type"": ""hoodie""}",33,dev
+Q0362,soft toy,synonym,results,"{""type"": ""plush""}",20,test
+Q0363,roller bag,synonym,results,"{""type"": ""luggage""}",52,dev
+Q0364,pjs,synonym,results,"{""type"": ""pajama""}",18,dev
+Q0365,swimming costume,synonym,results,"{""type"": ""swimsuit""}",17,dev
+Q0366,stuffie,synonym,results,"{""type"": ""plush""}",21,test
+Q0367,screen guard,synonym,results,"{""type"": ""screen protector""}",54,dev
+Q0368,billfold,synonym,results,"{""type"": ""wallet""}",71,test
+Q0369,sweats,synonym,results,"{""type"": ""jogger""}",22,dev
+Q0370,chopping board,synonym,results,"{""type"": ""cutting board""}",14,dev
+Q0371,fry pan,synonym,results,"{""type"": ""pan""}",28,test
+Q0372,knapsack,synonym,results,"{""type"": ""backpack""}",381,test
+Q0373,tee shirt,synonym,results,"{""type"": ""t-shirt""}",23,dev
+Q0374,wristwatch,synonym,results,"{""type"": ""watch""}",781,dev
+Q0375,earpods,synonym,results,"{""type"": ""earbud""}",52,test
+Q0376,nightie,synonym,results,"{""type"": ""nightgown""}",12,test
+Q0377,sun cream,synonym,results,"{""type"": ""sunscreen""}",11,dev
+Q0378,undies,synonym,results,"{""type"": ""underwear""}",42,test
+Q0379,moisturiser,synonym,results,"{""type"": ""moisturizer""}",21,test
+Q0380,trainers,synonym,results,"{""type"": ""sneaker""}",67,test
+Q0381,coffee machine,synonym,results,"{""type"": ""coffee maker""}",26,test
+Q0382,trolley bag,synonym,results,"{""type"": ""luggage""}",45,dev
+Q0383,remote control car,synonym,results,"{""type"": ""rc car""}",9,dev
+Q0384,pocketbook,synonym,results,"{""type"": ""purse""}",82,dev
+Q0385,sliders,synonym,results,"{""type"": ""slide""}",21,test
+Q0386,gym shoes,synonym,results,"{""type"": ""sneaker""}",32,dev
+Q0387,slacks,synonym,results,"{""type"": ""pant""}",34,dev
+Q0388,bookbag,synonym,results,"{""type"": ""backpack""}",168,test
+Q0389,knee support,synonym,results,"{""type"": ""brace""}",31,dev
+Q0390,jumper,synonym,results,"{""type"": ""sweater""}",38,dev
+Q0391,watch bracelet,synonym,results,"{""type"": ""watch band""}",57,test
+Q0392,notebook sleeve,synonym,results,"{""type"": ""laptop sleeve""}",11,test
+Q0393,teddy bear,synonym,results,"{""type"": ""plush""}",13,dev
+Q0394,in ear headphones,synonym,results,"{""type"": ""earbud""}",232,dev
+Q0395,face cleanser,synonym,results,"{""type"": ""cleanser""}",17,test
+Q0396,cycle,synonym,results,"{""type"": ""bike""}",31,dev
+Q0397,battery pack,synonym,results,"{""type"": ""portable charger""}",30,test
+Q0398,rucksack,synonym,results,"{""type"": ""backpack""}",166,dev
+Q0399,bathing suit,synonym,results,"{""type"": ""swimsuit""}",18,test
+Q0400,phone cover,synonym,results,"{""category"": ""Cell Phones & Accessories"", ""type"": ""case""}",16,dev
+Q0401,wellies,synonym,results,"{""type"": ""boot""}",135,test
+Q0402,stilettos,synonym,results,"{""type"": ""heel""}",15,dev
+Q0403,jigsaw,synonym,results,"{""type"": ""puzzle""}",55,test
+Q0404,building bricks,synonym,results,"{""type"": ""building set""}",16,test
+Q0405,mobile cover,synonym,results,"{""category"": ""Cell Phones & Accessories"", ""type"": ""case""}",25,test
+Q0406,ankle support,synonym,results,"{""type"": ""brace""}",18,test
+Q0407,gumboots,synonym,results,"{""type"": ""boot""}",82,dev
+Q0408,timepiece,synonym,results,"{""type"": ""watch""}",89,dev
+Q0409,chaarger under 15 dollars,typo,results,"{""price_max"": 15, ""type"": ""charger""}",0,dev
+Q0410,womens bopts,typo,results,"{""gender"": ""women"", ""type"": ""boot""}",0,dev
+Q0411,szndals under $50,typo,results,"{""price_max"": 50, ""type"": ""sandal""}",1,dev
+Q0412,moisturizer bellw 20,typo,results,"{""price_max"": 20, ""type"": ""moisturizer""}",1,dev
+Q0413,clear earbudds,typo,results,"{""color"": ""Clear"", ""type"": ""earbud""}",0,dev
+Q0414,headphones unedr 20,typo,results,"{""price_max"": 20, ""type"": ""headphone""}",0,test
+Q0415,fitness eqquipment,typo,results,"{""category"": ""Sports & Fitness""}",1,dev
+Q0416,screen replacemet,typo,results,"{""type"": ""screen replacement""}",0,dev
+Q0417,womens booots,typo,results,"{""gender"": ""women"", ""type"": ""boot""}",3,test
+Q0418,belkon earbuds,typo,results,"{""brand"": ""Belkin"", ""type"": ""earbud""}",1,test
+Q0419,black wtch,typo,results,"{""color"": ""Black"", ""type"": ""watch""}",1,dev
+Q0420,kitcheenaid,typo,results,"{""brand"": ""KitchenAid""}",3,test
+Q0421,shapewear undeer 30,typo,results,"{""price_max"": 30, ""type"": ""shapewear""}",1,test
+Q0422,mes jeans under 50,typo,results,"{""gender"": ""men"", ""price_max"": 50, ""type"": ""jeans""}",0,dev
+Q0423,mens lozfers under 75,typo,results,"{""gender"": ""men"", ""price_max"": 75, ""type"": ""loafer""}",0,test
+Q0424,bra udner 25,typo,results,"{""price_max"": 25, ""type"": ""bra""}",1,dev
+Q0425,snow bootts,typo,results,"{""keywords"": [""snow""], ""type"": ""boot""}",2,dev
+Q0426,panst,typo,results,"{""type"": ""pant""}",1,dev
+Q0427,dila watch,typo,results,"{""keywords"": [""dial""], ""type"": ""watch""}",2,test
+Q0428,grye garment bag,typo,results,"{""color"": ""Grey"", ""type"": ""garment bag""}",1,test
+Q0429,watfh for women,typo,results,"{""gender"": ""women"", ""type"": ""watch""}",4,test
+Q0430,cuiisnart pan,typo,results,"{""brand"": ""Cuisinart"", ""type"": ""pan""}",1,test
+Q0431,dove cleeanser,typo,results,"{""brand"": ""Dove"", ""type"": ""cleanser""}",0,test
+Q0432,ladies stokings,typo,results,"{""gender"": ""women"", ""type"": ""stocking""}",1,dev
+Q0433,dial wach,typo,results,"{""keywords"": [""dial""], ""type"": ""watch""}",0,dev
+Q0434,silver eraphones,typo,results,"{""color"": ""Silver"", ""type"": ""earphone""}",0,test
+Q0435,black shies,typo,results,"{""color"": ""Black"", ""type"": ""shoe""}",1,test
+Q0436,lego building kit udner 40,typo,results,"{""brand"": ""LEGO"", ""price_max"": 40, ""type"": ""building kit""}",1,test
+Q0437,lotkon,typo,results,"{""type"": ""lotion""}",1,test
+Q0438,lotino,typo,results,"{""type"": ""lotion""}",2,test
+Q0439,leego,typo,results,"{""brand"": ""LEGO""}",3,test
+Q0440,lottion,typo,results,"{""type"": ""lotion""}",2,dev
+Q0441,socks under 20 dollaars,typo,results,"{""price_max"": 20, ""type"": ""sock""}",0,dev
+Q0442,ankel boots,typo,results,"{""keywords"": [""ankle""], ""type"": ""boot""}",1,test
+Q0443,clear screwn protector,typo,results,"{""color"": ""Clear"", ""type"": ""screen protector""}",1,dev
+Q0444,blak shoes for women,typo,results,"{""color"": ""Black"", ""gender"": ""women"", ""type"": ""shoe""}",1,test
+Q0445,lome peak shoes,typo,results,"{""brand"": ""Lone Peak"", ""type"": ""shoe""}",1,dev
+Q0446,docking station less than 50 dollasr,typo,results,"{""price_max"": 50, ""type"": ""docking station""}",0,test
+Q0447,acttion figure under 20,typo,results,"{""price_max"": 20, ""type"": ""action figure""}",1,dev
+Q0448,wireldss earbuds,typo,results,"{""keywords"": [""wireless""], ""type"": ""earbud""}",1,test
+Q0449,running shpes,typo,results,"{""type"": ""running shoe""}",1,test
+Q0450,mes clothing,typo,results,"{""category"": ""Men's Clothing""}",1,dev
+Q0451,womenns backpack,typo,results,"{""gender"": ""women"", ""type"": ""backpack""}",0,test
+Q0452,mueler,typo,results,"{""brand"": ""Mueller""}",0,test
+Q0453,mosiso laptp sleeve,typo,results,"{""brand"": ""MOSISO"", ""type"": ""laptop sleeve""}",0,dev
+Q0454,wrost watch,typo,results,"{""keywords"": [""wrist""], ""type"": ""watch""}",0,test
+Q0455,pink suitcaze,typo,results,"{""color"": ""Pink"", ""type"": ""suitcase""}",0,dev
+Q0456,mens cloyhing,typo,results,"{""category"": ""Men's Clothing""}",2,dev
+Q0457,womens shoulser bag under 30,typo,results,"{""gender"": ""women"", ""price_max"": 30, ""type"": ""shoulder bag""}",1,test
+Q0458,mechanical pcoket watch,typo,results,"{""keywords"": [""mechanical""], ""type"": ""pocket watch""}",0,dev
+Q0459,bacpkack under $40,typo,results,"{""price_max"": 40, ""type"": ""backpack""}",2,test
+Q0460,sliplers for women,typo,results,"{""gender"": ""women"", ""type"": ""slipper""}",1,dev
+Q0461,laptop accessores,typo,results,"{""category"": ""Laptop Accessories""}",0,test
+Q0462,kz headphonse,typo,results,"{""brand"": ""KZ"", ""type"": ""headphone""}",0,test
+Q0463,wired earphoens,typo,results,"{""keywords"": [""wired""], ""type"": ""earphone""}",0,dev
+Q0464,shoulder toye,typo,results,"{""keywords"": [""shoulder""], ""type"": ""tote""}",1,dev
+Q0465,walllet,typo,results,"{""type"": ""wallet""}",0,test
+Q0466,pruse for women,typo,results,"{""gender"": ""women"", ""type"": ""purse""}",4,test
+Q0467,women's handbga,typo,results,"{""gender"": ""women"", ""type"": ""handbag""}",1,dev
+Q0468,cotnainer below 15,typo,results,"{""price_max"": 15, ""type"": ""container""}",2,dev
+Q0469,watch strrap,typo,results,"{""type"": ""watch strap""}",0,test
+Q0470,lovevook lapptop backpack,typo,results,"{""brand"": ""LOVEVOOK"", ""type"": ""laptop backpack""}",1,test
+Q0471,avntree,typo,results,"{""brand"": ""Avantree""}",0,dev
+Q0472,mens waatch,typo,results,"{""gender"": ""men"", ""type"": ""watch""}",1,dev
+Q0473,trackuit,typo,results,"{""type"": ""tracksuit""}",0,test
+Q0474,laies pants,typo,results,"{""gender"": ""women"", ""type"": ""pant""}",0,dev
+Q0475,trael backpack,typo,results,"{""keywords"": [""travel""], ""type"": ""backpack""}",2,dev
+Q0476,chronograph wtch,typo,results,"{""keywords"": [""chronograph""], ""type"": ""watch""}",1,test
+Q0477,mens watch uneer 50,typo,results,"{""gender"": ""men"", ""price_max"": 50, ""type"": ""watch""}",1,dev
+Q0478,lamiall,typo,results,"{""brand"": ""Lamicall""}",1,dev
+Q0479,tte,typo,results,"{""type"": ""tote""}",2,test
+Q0480,serum belw 15,typo,results,"{""price_max"": 15, ""type"": ""serum""}",1,test
+Q0481,butetr,typo,results,"{""type"": ""butter""}",1,dev
+Q0482,moccasin undeer 50 dollars,typo,results,"{""price_max"": 50, ""type"": ""moccasin""}",0,test
+Q0483,pociet watch,typo,results,"{""type"": ""pocket watch""}",2,dev
+Q0484,women's bluose,typo,results,"{""gender"": ""women"", ""type"": ""blouse""}",2,test
+Q0485,spap,typo,results,"{""type"": ""soap""}",1,dev
+Q0486,green backpaack,typo,results,"{""color"": ""Green"", ""type"": ""backpack""}",2,test
+Q0487,mens ruunning shoes under 75,typo,results,"{""gender"": ""men"", ""price_max"": 75, ""type"": ""running shoe""}",0,dev
+Q0488,pants for womwn,typo,results,"{""gender"": ""women"", ""type"": ""pant""}",0,dev
+Q0489,wiredheadphones,glued,results,"{""keywords"": [""wired""], ""type"": ""headphone""}",1,test
+Q0490,camera lensprotector,glued,results,"{""type"": ""camera lens protector""}",4,test
+Q0491,women's sportsbra,glued,results,"{""gender"": ""women"", ""type"": ""sports bra""}",2,test
+Q0492,blackdock,glued,results,"{""color"": ""Black"", ""type"": ""dock""}",4,dev
+Q0493,cleargarment bag,glued,results,"{""color"": ""Clear"", ""type"": ""garment bag""}",0,dev
+Q0494,hamilton beachcoffee maker,glued,results,"{""brand"": ""Hamilton Beach"", ""type"": ""coffee maker""}",2,dev
+Q0495,tanktop under 25 dollars,glued,results,"{""price_max"": 25, ""type"": ""tank top""}",1,dev
+Q0496,pocketwatch,glued,results,"{""type"": ""pocket watch""}",5,dev
+Q0497,motorcycleboots,glued,results,"{""keywords"": [""motorcycle""], ""type"": ""boot""}",2,test
+Q0498,bone conductionheadphones,glued,results,"{""keywords"": [""bone"", ""conduction""], ""type"": ""headphone""}",2,test
+Q0499,huntingboots,glued,results,"{""keywords"": [""hunting""], ""type"": ""boot""}",1,test
+Q0500,womenswatch under 50,glued,results,"{""gender"": ""women"", ""price_max"": 50, ""type"": ""watch""}",8,dev
+Q0501,schleichtoy,glued,results,"{""brand"": ""Schleich"", ""type"": ""toy""}",3,test
+Q0502,ladiesshoes,glued,results,"{""gender"": ""women"", ""type"": ""shoe""}",0,test
+Q0503,musicaltoy,glued,results,"{""keywords"": [""musical""], ""type"": ""toy""}",3,dev
+Q0504,rollingluggage,glued,results,"{""keywords"": [""rolling""], ""type"": ""luggage""}",0,test
+Q0505,clearheadphones,glued,results,"{""color"": ""Clear"", ""type"": ""headphone""}",2,dev
+Q0506,cuisinartpan,glued,results,"{""brand"": ""Cuisinart"", ""type"": ""pan""}",7,dev
+Q0507,heeledsandals,glued,results,"{""keywords"": [""heeled""], ""type"": ""sandal""}",0,test
+Q0508,womensshoulder bag under 30,glued,results,"{""gender"": ""women"", ""price_max"": 30, ""type"": ""shoulder bag""}",2,test
+Q0509,leathershoes,glued,results,"{""keywords"": [""leather""], ""type"": ""shoe""}",0,test
+Q0510,ladiespants,glued,results,"{""gender"": ""women"", ""type"": ""pant""}",10,test
+Q0511,disneyluggage,glued,results,"{""brand"": ""Disney"", ""type"": ""luggage""}",0,dev
+Q0512,blackluggage set,glued,results,"{""color"": ""Black"", ""type"": ""luggage set""}",0,dev
+Q0513,greywatch,glued,results,"{""color"": ""Grey"", ""type"": ""watch""}",0,dev
+Q0514,cell phoneaccessories,glued,results,"{""category"": ""Cell Phones & Accessories""}",1,test
+Q0515,laptop dockingstation,glued,results,"{""keywords"": [""laptop""], ""type"": ""docking station""}",2,dev
+Q0516,roadrunning shoes,glued,results,"{""keywords"": [""road""], ""type"": ""running shoe""}",2,dev
+Q0517,garmentbag under $40,glued,results,"{""price_max"": 40, ""type"": ""garment bag""}",1,test
+Q0518,womensshoulder bag,glued,results,"{""gender"": ""women"", ""type"": ""shoulder bag""}",4,test
+Q0519,yogapants,glued,results,"{""keywords"": [""yoga""], ""type"": ""pant""}",0,test
+Q0520,hyaluronicacid serum,glued,results,"{""keywords"": [""hyaluronic"", ""acid""], ""type"": ""serum""}",3,dev
+Q0521,womensjumpsuit,glued,results,"{""gender"": ""women"", ""type"": ""jumpsuit""}",1,dev
+Q0522,spigenwatch,glued,results,"{""brand"": ""Spigen"", ""type"": ""watch""}",6,test
+Q0523,lovevooklaptop backpack,glued,results,"{""brand"": ""LOVEVOOK"", ""type"": ""laptop backpack""}",1,dev
+Q0524,mensrunning shoes under 75,glued,results,"{""gender"": ""men"", ""price_max"": 75, ""type"": ""running shoe""}",5,test
+Q0525,popsockets phonegrip,glued,results,"{""brand"": ""PopSockets"", ""type"": ""phone grip""}",2,test
+Q0526,laptopdocking station,glued,results,"{""keywords"": [""laptop""], ""type"": ""docking station""}",1,dev
+Q0527,disneytoy,glued,results,"{""brand"": ""Disney"", ""type"": ""toy""}",1,dev
+Q0528,portableblender,glued,results,"{""keywords"": [""portable""], ""type"": ""blender""}",2,dev
+Q0529,camping stove,out_of_catalog,zero,"{""out_of_catalog"": true}",29,test
+Q0530,baby stroller,out_of_catalog,zero,"{""out_of_catalog"": true}",54,test
+Q0531,office chair,out_of_catalog,zero,"{""out_of_catalog"": true}",35,test
+Q0532,ps5,out_of_catalog,zero,"{""out_of_catalog"": true}",37,dev
+Q0533,cat litter,out_of_catalog,zero,"{""out_of_catalog"": true}",31,test
+Q0534,hair dryer,out_of_catalog,zero,"{""out_of_catalog"": true}",28,test
+Q0535,graphics card,out_of_catalog,zero,"{""out_of_catalog"": true}",40,dev
+Q0536,air conditioner,out_of_catalog,zero,"{""out_of_catalog"": true}",21,dev
+Q0537,sofa,out_of_catalog,zero,"{""out_of_catalog"": true}",59,dev
+Q0538,xbox series x,out_of_catalog,zero,"{""out_of_catalog"": true}",104,test
+Q0539,lawn mower,out_of_catalog,zero,"{""out_of_catalog"": true}",28,test
+Q0540,mattress,out_of_catalog,zero,"{""out_of_catalog"": true}",24,dev
+Q0541,guitar,out_of_catalog,zero,"{""out_of_catalog"": true}",18,test
+Q0542,monitor 27 inch,out_of_catalog,zero,"{""out_of_catalog"": true}",139,dev
+Q0543,perfume,out_of_catalog,zero,"{""out_of_catalog"": true}",50,dev
+Q0544,samsung galaxy s23,out_of_catalog,zero,"{""out_of_catalog"": true}",78,dev
+Q0545,ipad,out_of_catalog,zero,"{""out_of_catalog"": true}",123,test
+Q0546,paint brush set,out_of_catalog,zero,"{""out_of_catalog"": true}",45,test
+Q0547,printer,out_of_catalog,zero,"{""out_of_catalog"": true}",83,test
+Q0548,rtx 4090,out_of_catalog,zero,"{""out_of_catalog"": true}",23,dev
+Q0549,vacuum cleaner,out_of_catalog,zero,"{""out_of_catalog"": true}",38,dev
+Q0550,car tires,out_of_catalog,zero,"{""out_of_catalog"": true}",230,test
+Q0551,vitamins,out_of_catalog,zero,"{""out_of_catalog"": true}",25,dev
+Q0552,garden hose,out_of_catalog,zero,"{""out_of_catalog"": true}",351,dev
+Q0553,gaming chair,out_of_catalog,zero,"{""out_of_catalog"": true}",16,dev
+Q0554,wedding ring,out_of_catalog,zero,"{""out_of_catalog"": true}",52,dev
+Q0555,laptop,out_of_catalog,zero,"{""out_of_catalog"": true}",27,dev
+Q0556,fishing kayak,out_of_catalog,zero,"{""out_of_catalog"": true}",175,dev
+Q0557,car seat,out_of_catalog,zero,"{""out_of_catalog"": true}",35,test
+Q0558,iphone 15,out_of_catalog,zero,"{""out_of_catalog"": true}",20,test
+Q0559,kindle,out_of_catalog,zero,"{""out_of_catalog"": true}",26,test
+Q0560,coffee table,out_of_catalog,zero,"{""out_of_catalog"": true}",22,test
+Q0561,tv,out_of_catalog,zero,"{""out_of_catalog"": true}",23,dev
+Q0562,washing machine,out_of_catalog,zero,"{""out_of_catalog"": true}",686,test
+Q0563,electric toothbrush,out_of_catalog,zero,"{""out_of_catalog"": true}",23,test
+Q0564,treadmill,out_of_catalog,zero,"{""out_of_catalog"": true}",12,test
+Q0565,dog food,out_of_catalog,zero,"{""out_of_catalog"": true}",24,dev
+Q0566,desk lamp,out_of_catalog,zero,"{""out_of_catalog"": true}",71,dev
+Q0567,smart tv,out_of_catalog,zero,"{""out_of_catalog"": true}",22,test
+Q0568,gaming laptop,out_of_catalog,zero,"{""out_of_catalog"": true}",62,dev
+Q0569,payment failed,service,redirect,"{""service"": true}",10,dev
+Q0570,shipping cost,service,redirect,"{""service"": true}",380,dev
+Q0571,exchange an item,service,redirect,"{""service"": true}",15,dev
+Q0572,track package,service,redirect,"{""service"": true}",64,test
+Q0573,apply promo code,service,redirect,"{""service"": true}",38,dev
+Q0574,free shipping,service,redirect,"{""service"": true}",22,test
+Q0575,wrong item received return,service,redirect,"{""service"": true}",9,dev
+Q0576,order cancellation,service,redirect,"{""service"": true}",5,test
+Q0577,customer service,service,redirect,"{""service"": true}",16,dev
+Q0578,gift card balance,service,redirect,"{""service"": true}",87,dev
+Q0579,start a return,service,redirect,"{""service"": true}",12,test
+Q0580,how long does a refund take,service,redirect,"{""service"": true}",8,test
+Q0581,return policy,service,redirect,"{""service"": true}",154,dev
+Q0582,how to return an item,service,redirect,"{""service"": true}",22,test
+Q0583,contact us,service,redirect,"{""service"": true}",10,test
+Q0584,update payment method,service,redirect,"{""service"": true}",21,test
+Q0585,contact customer service,service,redirect,"{""service"": true}",7,test
+Q0586,where is my package,service,redirect,"{""service"": true}",14,dev
+Q0587,login problem,service,redirect,"{""service"": true}",48,dev
+Q0588,refund not received,service,redirect,"{""service"": true}",15,test
+Q0589,warranty claim,service,redirect,"{""service"": true}",23,dev
+Q0590,customer support phone number,service,redirect,"{""service"": true}",13,dev
+Q0591,refund status,service,redirect,"{""service"": true}",32,dev
+Q0592,reset password,service,redirect,"{""service"": true}",49,dev
+Q0593,payment declined,service,redirect,"{""service"": true}",13,test
+Q0594,cancel order,service,redirect,"{""service"": true}",117,dev
+Q0595,how long does shipping take,service,redirect,"{""service"": true}",46,dev
+Q0596,track my order,service,redirect,"{""service"": true}",19,test
+Q0597,change delivery address,service,redirect,"{""service"": true}",15,dev
+Q0598,exchange for a different size,service,redirect,"{""service"": true}",26,test
+Q0599,talk to customer support,service,redirect,"{""service"": true}",3,test
+Q0600,order status,service,redirect,"{""service"": true}",79,test
+Q0601,coupon not working,service,redirect,"{""service"": true}",20,test
+Q0602,return window,service,redirect,"{""service"": true}",8,dev
+Q0603,my order has not arrived,service,redirect,"{""service"": true}",25,test
+Q0604,change shipping address,service,redirect,"{""service"": true}",29,test
+Q0605,late delivery,service,redirect,"{""service"": true}",6,dev
+Q0606,my account,service,redirect,"{""service"": true}",13,dev
+Q0607,return a damaged item,service,redirect,"{""service"": true}",11,test
+Q0608,delivery time,service,redirect,"{""service"": true}",18,test
+Q0609,cancel my order,service,redirect,"{""service"": true}",10,test
+Q0610,where is my order,service,redirect,"{""service"": true}",9,dev
+Q0611,sneaks,synonym_heldout,results,"{""type"": ""sneaker""}",0,test
+Q0612,kicks,synonym_heldout,results,"{""type"": ""sneaker""}",0,dev
+Q0613,runners,synonym_heldout,results,"{""type"": ""running shoe""}",0,dev
+Q0614,cans,synonym_heldout,results,"{""type"": ""headphone""}",0,test
+Q0615,parka,synonym_heldout,results,"{""type"": ""jacket""}",0,dev
+Q0616,pullover,synonym_heldout,results,"{""type"": ""sweater""}",0,dev
+Q0617,carry on bag,synonym_heldout,results,"{""type"": ""luggage""}",0,test
+Q0618,billfold wallet,synonym_heldout,results,"{""type"": ""wallet""}",0,dev
+Q0619,phone charger,synonym_heldout,results,"{""type"": ""charger""}",0,dev
+Q0620,power brick,synonym_heldout,results,"{""type"": ""portable charger""}",0,test
+Q0621,skillet,synonym_heldout,results,"{""type"": ""pan""}",0,dev
+Q0622,lego bricks,synonym_heldout,results,"{""type"": ""building set""}",0,test
+Q0623,school bag,synonym_heldout,results,"{""type"": ""backpack""}",0,dev
+Q0624,phone case,synonym_heldout,results,"{""type"": ""case""}",0,test
+Q0625,noise canceling headset,synonym_heldout,results,"{""type"": ""headphone""}",0,test
+Q0626,cooking pot,synonym_heldout,results,"{""type"": ""pot""}",0,test
+Q0627,bookshelf,ooc_heldout,zero,"{""out_of_catalog"": true}",0,test
+Q0628,aquarium,ooc_heldout,zero,"{""out_of_catalog"": true}",0,test
+Q0629,printer ink,ooc_heldout,zero,"{""out_of_catalog"": true}",0,test
+Q0630,wifi router,ooc_heldout,zero,"{""out_of_catalog"": true}",0,dev
+Q0631,smart thermostat,ooc_heldout,zero,"{""out_of_catalog"": true}",0,dev
+Q0632,baby crib,ooc_heldout,zero,"{""out_of_catalog"": true}",0,dev
+Q0633,chainsaw,ooc_heldout,zero,"{""out_of_catalog"": true}",0,test
+Q0634,snow blower,ooc_heldout,zero,"{""out_of_catalog"": true}",0,test
+Q0635,air purifier,ooc_heldout,zero,"{""out_of_catalog"": true}",0,dev
+Q0636,where is my refund,service_heldout,redirect,"{""service"": true}",0,test
+Q0637,how do i track my package,service_heldout,redirect,"{""service"": true}",0,test
+Q0638,change my password,service_heldout,redirect,"{""service"": true}",0,dev
+Q0639,talk to an agent,service_heldout,redirect,"{""service"": true}",0,dev
+Q0640,my package is late,service_heldout,redirect,"{""service"": true}",0,dev
+Q0641,how to get a refund,service_heldout,redirect,"{""service"": true}",0,test
+Q0642,delivery status,service_heldout,redirect,"{""service"": true}",0,dev
+Q0643,payment options,service_heldout,redirect,"{""service"": true}",0,test
+Q0644,update billing address,service_heldout,redirect,"{""service"": true}",0,test
+Q0645,order not received,service_heldout,redirect,"{""service"": true}",0,dev
+Q0646,print a return label,service_heldout,redirect,"{""service"": true}",0,test
+Q0647,cancel my subscription,service_heldout,redirect,"{""service"": true}",0,dev
+Q0648,customer service hours,service_heldout,redirect,"{""service"": true}",0,dev
+Q0649,my order arrived damaged,service_heldout,redirect,"{""service"": true}",0,test
+Q0650,can i change my order,service_heldout,redirect,"{""service"": true}",0,test

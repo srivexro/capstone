@@ -61,74 +61,77 @@ def calibrate(grade_lists, weights, target_ctr, target_conv):
 
 # ----------------------------------------------------------------------------------- ROI
 ASSUMPTIONS = {
-    # platform (illustrative mid-size Indian e-commerce marketplace, ~65k searches/day)
-    "monthly_searches": 2_000_000,
-    # one-time build: 3 engineers (ML, backend, data) x 4 months + integration, QA, A/B test (INR)
-    "build_cost_inr": 2_500_000,
-    # monthly run: API pods + Qdrant + monitoring (~INR 90k) + 0.5 FTE upkeep/relevance tuning (~INR 1.6L)
-    "monthly_run_cost_inr": 250_000,
-    "discount_rate_annual": 0.12,
+    # platform: a mid-size US online store, ~165k searches a day
+    "monthly_searches": 5_000_000,
+    # one-time build: a small team (ML, backend, data) for about three months + integration, QA, A/B test (USD)
+    "build_cost_usd": 60_000,
+    # monthly run: API servers + Qdrant + monitoring (~$1.5k) + part-time upkeep and relevance tuning (~$3.5k)
+    "monthly_run_cost_usd": 5_000,
+    "discount_rate_annual": 0.10,
     "horizon_months": 36,
 }
 SCENARIOS = {
-    # realisation: share of the offline-simulated conversion lift that survives a live A/B test
-    # (offline click simulations typically overstate live lift; some recovered shoppers would
+    # realisation: share of the offline-simulated conversion lift assumed to show up in live use
+    # (live A/B tests usually show smaller gains than offline simulations; some shoppers would
     # have found the product by browsing anyway).
-    # margin: marketplace take-rate / contribution margin on incremental GMV.
+    # margin: contribution margin on the extra sales.
+    # Cautious set chosen by the team: 10% / 25% / 50%.
     "Conservative": {"realisation": 0.10, "contribution_margin": 0.08},
     "Base": {"realisation": 0.25, "contribution_margin": 0.12},
     "Optimistic": {"realisation": 0.50, "contribution_margin": 0.15},
 }
+# The less cautious set considered earlier (25% / 50% / 50%), reported alongside for comparison.
+ALTERNATIVE_REALISATION = {"Conservative": 0.25, "Base": 0.50, "Optimistic": 0.50}
 
 
-def break_even_lift(aov_inr, margin, months=12, assumptions=ASSUMPTIONS):
+def break_even_lift(aov_usd, margin, months=12, assumptions=ASSUMPTIONS):
     """Conversion lift (percentage points of searches) needed to recover all costs within `months`."""
     a = assumptions
-    cost = a["build_cost_inr"] + months * a["monthly_run_cost_inr"]
-    return 100 * cost / (months * a["monthly_searches"] * aov_inr * margin)
+    cost = a["build_cost_usd"] + months * a["monthly_run_cost_usd"]
+    return 100 * cost / (months * a["monthly_searches"] * aov_usd * margin)
 
 
-def roi_table(delta_conversion, aov_inr, assumptions=ASSUMPTIONS, scenarios=SCENARIOS):
+def roi_table(delta_conversion, aov_usd, assumptions=ASSUMPTIONS, scenarios=SCENARIOS):
     a = assumptions
     r_m = (1 + a["discount_rate_annual"]) ** (1 / 12) - 1
     rows = []
     for name, s in scenarios.items():
         orders = a["monthly_searches"] * delta_conversion * s["realisation"]
-        revenue = orders * aov_inr
+        revenue = orders * aov_usd
         contribution = revenue * s["contribution_margin"]
-        net_monthly = contribution - a["monthly_run_cost_inr"]
-        payback = a["build_cost_inr"] / net_monthly if net_monthly > 0 else np.inf
+        net_monthly = contribution - a["monthly_run_cost_usd"]
+        payback = a["build_cost_usd"] / net_monthly if net_monthly > 0 else np.inf
         months = np.arange(1, a["horizon_months"] + 1)
-        npv = float(np.sum(net_monthly / (1 + r_m) ** months) - a["build_cost_inr"])
-        first_year_cost = a["build_cost_inr"] + 12 * a["monthly_run_cost_inr"]
+        npv = float(np.sum(net_monthly / (1 + r_m) ** months) - a["build_cost_usd"])
+        first_year_cost = a["build_cost_usd"] + 12 * a["monthly_run_cost_usd"]
         roi_12m = (12 * contribution - first_year_cost) / first_year_cost
         rows.append({
             "scenario": name, "realisation_of_offline_lift": s["realisation"],
             "contribution_margin": s["contribution_margin"],
             "incremental_orders_per_month": round(orders),
-            "incremental_revenue_inr_per_month": round(revenue),
-            "incremental_contribution_inr_per_month": round(contribution),
-            "net_benefit_inr_per_month": round(net_monthly),
+            "incremental_revenue_usd_per_month": round(revenue),
+            "incremental_contribution_usd_per_month": round(contribution),
+            "net_benefit_usd_per_month": round(net_monthly),
             "payback_months": round(payback, 2),
-            "break_even_lift_pp_12m": round(break_even_lift(aov_inr, s["contribution_margin"], 12, a), 3),
+            "break_even_lift_pp_12m": round(break_even_lift(aov_usd, s["contribution_margin"], 12, a), 3),
             "roi_12_months_pct": round(100 * roi_12m, 1),
-            f"npv_{a['horizon_months']}m_inr": round(npv),
+            f"npv_{a['horizon_months']}m_usd": round(npv),
         })
     return pd.DataFrame(rows)
 
 
-def sensitivity(delta_conversion, aov_inr, base="Base"):
+def sensitivity(delta_conversion, aov_usd, base="Base"):
     """12-month ROI when each driver moves -50% / +50% around the base scenario."""
     s0, a0 = SCENARIOS[base], ASSUMPTIONS
     rows = []
-    for driver in ["monthly_searches", "delta_conversion", "aov_inr", "contribution_margin",
-                   "monthly_run_cost_inr", "build_cost_inr"]:
+    for driver in ["monthly_searches", "delta_conversion", "aov_usd", "contribution_margin", "realisation",
+                   "monthly_run_cost_usd", "build_cost_usd"]:
         for mult in (0.5, 1.5):
-            a, s, dc, aov = dict(a0), dict(s0), delta_conversion, aov_inr
+            a, s, dc, aov = dict(a0), dict(s0), delta_conversion, aov_usd
             if driver in a:
                 a[driver] *= mult
             elif driver in s:
-                s[driver] *= mult
+                s[driver] = min(1.0, s[driver] * mult)
             elif driver == "delta_conversion":
                 dc *= mult
             else:

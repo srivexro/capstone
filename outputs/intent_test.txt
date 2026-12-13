@@ -438,7 +438,7 @@ __label__product_search wrist watch
 __label__product_search wired earphones
 __label__product_search fitness equipment
 __label__attribute_search watch for women
-__label__product_search metal thermometer
+__label__product_search meta thermometer
 __label__price_filter womens watch under 50
 __label__attribute_search watch for women
 __label__brand_search brandname
@@ -564,7 +564,7 @@ __label__attribute_search black earphones
 __label__price_filter womens watch under 50
 __label__attribute_search with for women
 __label__price_filter backpack under 40
-__label__product_search face wash
+__label__product_search fave wash
 __label__attribute_search mens watch
 __label__product_search face wash
 __label__product_search joggers
@@ -610,7 +610,7 @@ __label__brand_search brandname
 __label__product_search wired earbuds
 __label__product_search montessori toy
 __label__attribute_search watch for women
-__label__product_search pan shoes
+__label__product_search ran shoes
 __label__attribute_search clothes for men
 __label__brand_search brandname
 __label__attribute_search black watch strap
@@ -669,7 +669,7 @@ __label__attribute_search watch for women
 __label__attribute_search watch for women
 __label__price_filter shirt below 25
 __label__product_search blender
-__label__brand_search toe
+__label__brand_search doe
 __label__product_search evening handbag
 __label__product_search toys and games
 __label__product_search wrist watch
@@ -814,7 +814,7 @@ __label__product_search fitness equipment
 __label__product_search analog watch
 __label__attribute_search clear shoes
 __label__product_search montessori toy
-__label__attribute_search mens not
+__label__attribute_search mens cot
 __label__price_filter mens slippers under 25
 __label__price_filter womens watch under 50
 __label__attribute_search yellow backpack
@@ -846,7 +846,7 @@ __label__attribute_search clear shoes
 __label__price_filter mens boots under 100
 __label__product_search montessori toy
 __label__attribute_search ladies watch
-__label__product_search wrist watch
+__label__product_search writ watch
 __label__brand_search brandname
 __label__price_filter mens slippers under 25
 __label__price_filter womens shoes under 75
@@ -898,7 +898,7 @@ __label__price_filter womens tank top under 25
 __label__brand_search hands
 __label__product_search brandname headphones
 __label__product_search pocket watch
-__label__product_search brandname boys wash
+__label__product_search brandname boyd wash
 __label__product_search brandname headphones
 __label__attribute_search jacket for men
 __label__price_filter womens watch under 50
@@ -983,7 +983,7 @@ __label__attribute_search clothes for men
 __label__price_filter womens watch under 50
 __label__attribute_search purple watch
 __label__product_search satin dress
-__label__price_filter golf bag below 25
+__label__price_filter golf bal below 25
 __label__price_filter sandals under 40
 __label__price_filter womens watch under 50
 __label__product_search wrist watch
@@ -1133,7 +1133,7 @@ __label__attribute_search ladies boots
 __label__product_search analog watch
 __label__product_search wired earphones
 __label__product_search rain jacket
-__label__price_filter tote bag under 25
+__label__price_filter tore bag under 25
 __label__product_search analog watch
 __label__price_filter womens watch under 50
 __label__price_filter womens watch under 50

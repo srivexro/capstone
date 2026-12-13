@@ -1,11 +1,11 @@
 assumption,value
-monthly_searches,2000000.0
-build_cost_inr,2500000.0
-monthly_run_cost_inr,250000.0
-discount_rate_annual,0.12
+monthly_searches,5000000.0
+build_cost_usd,60000.0
+monthly_run_cost_usd,5000.0
+discount_rate_annual,0.1
 horizon_months,36.0
-"average_order_value_inr (median purchased price, click logs)",3680.0
-simulated_conversion_lift_pp,2.21
+"average_order_value_usd (median price of purchased products, click logs)",29.8
+simulated_conversion_lift_pp,2.65
 Conservative: realisation,0.1
 Conservative: contribution_margin,0.08
 Base: realisation,0.25

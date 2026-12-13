@@ -78,21 +78,37 @@ def test_click_model_kpis_improve_with_relevance():
 
 def test_break_even_lift_formula():
     a = business.ASSUMPTIONS
-    lift_pp = business.break_even_lift(aov_inr=4000, margin=0.1)
-    contribution_12m = 12 * a["monthly_searches"] * (lift_pp / 100) * 4000 * 0.1
-    assert contribution_12m == pytest.approx(a["build_cost_inr"] + 12 * a["monthly_run_cost_inr"])
+    lift_pp = business.break_even_lift(aov_usd=30, margin=0.1)
+    contribution_12m = 12 * a["monthly_searches"] * (lift_pp / 100) * 30 * 0.1
+    assert contribution_12m == pytest.approx(a["build_cost_usd"] + 12 * a["monthly_run_cost_usd"])
 
 
 def test_roi_table_is_consistent():
-    roi = business.roi_table(delta_conversion=0.02, aov_inr=3680)
+    roi = business.roi_table(delta_conversion=0.02, aov_usd=30)
     assert list(roi["scenario"]) == list(business.SCENARIOS)
     assert roi["roi_12_months_pct"].is_monotonic_increasing          # conservative < base < optimistic
     base = roi.set_index("scenario").loc["Base"]
     assert base["payback_months"] == pytest.approx(
-        business.ASSUMPTIONS["build_cost_inr"] / base["net_benefit_inr_per_month"], abs=0.01)
+        business.ASSUMPTIONS["build_cost_usd"] / base["net_benefit_usd_per_month"], abs=0.01)
 
 
 def test_roi_with_no_lift_never_pays_back():
-    roi = business.roi_table(delta_conversion=0.0, aov_inr=3680)
+    roi = business.roi_table(delta_conversion=0.0, aov_usd=30)
     assert (roi["payback_months"] == np.inf).all()
     assert (roi["roi_12_months_pct"] == -100).all()
+
+
+def test_cohen_kappa():
+    from evaluation.label_check import cohen_kappa
+    assert cohen_kappa([0, 1, 2, 2], [0, 1, 2, 2], [0, 1, 2]) == pytest.approx(1.0)
+    # agreement no better than chance -> 0
+    assert cohen_kappa([0, 0, 1, 1], [0, 1, 0, 1], [0, 1]) == pytest.approx(0.0)
+
+
+def test_eval_set_splits_are_disjoint_and_cover_every_family():
+    from evaluation.common import load_eval
+    df = load_eval()
+    assert set(df["split"]) == {"dev", "test"}
+    assert df["query"].is_unique
+    per_family = df.groupby("family")["split"].nunique()
+    assert (per_family == 2).all(), per_family[per_family < 2]
