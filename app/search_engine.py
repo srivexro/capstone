@@ -18,6 +18,7 @@ Every step is reported back in the response so the API, the notebook and the das
 show *why* a result set looks the way it does.
 """
 import os
+from functools import lru_cache
 import re
 import math
 import logging
@@ -88,6 +89,21 @@ SERVICE_ROUTES = [
 ]
 SERVICE_TOKENS = set().union(*(toks for toks, _ in SERVICE_ROUTES))
 SERVICE_TOKENS -= {"care"}  # "care" alone is ambiguous with skincare-style product queries
+
+
+COMMON_ENGLISH_MIN_COUNT = 100_000_000   # corpus count in symspellpy's bundled English frequency list
+
+
+@lru_cache(maxsize=1)
+def common_english_words() -> frozenset:
+    """Very frequent English words ("card", "machine", "camera"). A shopper who types one of these
+    meant it, so it is never "corrected" into a catalog word one edit away ("card" -> "car")."""
+    import symspellpy
+    path = os.path.join(os.path.dirname(symspellpy.__file__), "frequency_dictionary_en_82_765.txt")
+    if not os.path.exists(path):
+        return frozenset()
+    with open(path, encoding="utf-8") as fh:
+        return frozenset(w for w, c in (line.split() for line in fh) if int(c) >= COMMON_ENGLISH_MIN_COUNT)
 
 
 def normalize_text(s) -> str:
@@ -417,6 +433,8 @@ class SearchEngine:
     # ======================================================================= query understanding
     def _correct_token(self, tok: str, _depth: int = 0, allow_far: bool = True):
         if tok in self.known_vocab or tok.isdigit() or len(tok) <= 2 or re.search(r"\d", tok):
+            return tok, None
+        if tok in common_english_words():
             return tok, None
         hits = self.sym_spell.lookup(tok, Verbosity.TOP, max_edit_distance=self._max_ed(tok))
         if hits and hits[0].distance <= 1:

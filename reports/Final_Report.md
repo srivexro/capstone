@@ -17,8 +17,8 @@ Key results (SIMULATED, test split, 495 queries):
 | | Legacy keyword search | New pipeline |
 |---|---|---|
 | nDCG@10 | 0.585 | **0.879** (+0.29, 95% CI 0.26–0.33) |
-| Precision@10 | 0.40 | **0.81** |
-| Best result is an exact match | 54.6% | **89.1%** |
+| Precision@10 | 0.40 | **0.80** |
+| Best result is an exact match | 54.6% | **88.9%** |
 | Glued-word queries ("nikemen"), nDCG@10 | 0.10 | **0.89** |
 | Help questions routed to help pages | 0% | **100%** |
 | p95 latency (Docker + Qdrant server) | – | **29.4 ms** (target 30 ms) |
@@ -130,31 +130,31 @@ Charts: `outputs/eda_*.png`.
 ### 12.1 Ablation
 | System | P@10 | R@10 | MRR | nDCG@10 | Answerable → empty | Out-of-catalog → empty | Help routed | p95 ms |
 |---|---|---|---|---|---|---|---|---|
-| Legacy keyword (BM25, any word) | 0.402 | 0.577 | 0.641 | 0.585 | 21.1% | 64.7% | 0% | 1.0 |
+| Legacy keyword (BM25, any word) | 0.402 | 0.577 | 0.641 | 0.585 | 21.1% | 64.7% | 0% | 1.1 |
 | Lexical core | 0.395 | 0.567 | 0.624 | 0.562 | 22.8% | 70.6% | 0% | 3.8 |
-| + Spelling (SymSpell) | 0.531 | 0.759 | 0.867 | 0.790 | 5.8% | 58.8% | 0% | 3.9 |
-| + Intent & filters (FastText) | 0.815 | 0.748 | 0.869 | 0.812 | 10.0% | 70.6% | 100% | 4.0 |
-| + Synonyms | 0.824 | 0.797 | 0.888 | 0.839 | 8.1% | 64.7% | 100% | 4.0 |
-| + Dense retrieval (Qdrant) | 0.703 | 0.909 | 0.957 | 0.916 | 0.0% | 0.0% | 100% | 17.8 |
-| + Relevance gate & relaxation | 0.812 | 0.848 | 0.932 | 0.885 | 3.4% | 64.7% | 100% | 17.8 |
-| **Full pipeline** | **0.806** | **0.840** | **0.927** | **0.879** | **3.4%** | **64.7%** | **100%** | **17.8** |
-| Full, TF-IDF/LSA embeddings instead | 0.838 | 0.779 | 0.890 | 0.840 | 8.1% | 64.7% | 100% | 6.9 |
+| + Spelling (SymSpell) | 0.531 | 0.759 | 0.865 | 0.789 | 5.8% | 58.8% | 0% | 3.8 |
+| + Intent & filters (FastText) | 0.813 | 0.748 | 0.867 | 0.811 | 10.0% | 70.6% | 100% | 3.9 |
+| + Synonyms | 0.822 | 0.797 | 0.886 | 0.838 | 8.1% | 64.7% | 100% | 3.9 |
+| + Dense retrieval (Qdrant) | 0.702 | 0.908 | 0.955 | 0.914 | 0.0% | 0.0% | 100% | 18.0 |
+| + Relevance gate & relaxation | 0.810 | 0.848 | 0.930 | 0.884 | 3.4% | 64.7% | 100% | 17.9 |
+| **Full pipeline** | **0.804** | **0.840** | **0.926** | **0.879** | **3.4%** | **64.7%** | **100%** | **17.9** |
+| Full, TF-IDF/LSA embeddings instead | 0.836 | 0.779 | 0.889 | 0.840 | 8.1% | 64.7% | 100% | 6.9 |
 
 Leave-one-out nDCG@10 (full = 0.879): without spelling 0.663, without filters 0.823, without dense retrieval
-0.811, without synonyms 0.870, without the purchase-rate signal 0.885.
+0.811, without synonyms 0.869, without the purchase-rate signal 0.884.
 
 ### 12.2 By query type (nDCG@10)
 | Perturbation | Legacy | Full, TF-IDF | Full, no dense | **Full** | n |
 |---|---|---|---|---|---|
 | clean | 0.885 | 0.925 | 0.898 | **0.946** | 171 |
-| typo | 0.526 | 0.891 | 0.858 | **0.901** | 164 |
+| typo | 0.526 | 0.889 | 0.856 | **0.899** | 164 |
 | glued words | 0.101 | 0.825 | 0.824 | **0.890** | 67 |
 | dictionary synonym | 0.529 | 0.915 | 0.933 | **0.929** | 20 |
 | held-out synonym | 0.435 | 0.290 | 0.197 | **0.480** | 43 |
 | brand alias ("iphone") | 0.223 | 0.961 | 0.961 | **0.988** | 4 |
 
 ### 12.3 Significance (paired bootstrap, 2,000 resamples)
-Full vs. legacy: nDCG +0.294 [0.259, 0.332]; MRR +0.287 [0.248, 0.328]; P@10 +0.404 [0.368, 0.439].
+Full vs. legacy: nDCG +0.293 [0.259, 0.331]; MRR +0.286 [0.247, 0.326]; P@10 +0.402 [0.366, 0.437].
 Sentence-Transformers vs. TF-IDF/LSA: nDCG +0.039 [0.024, 0.055]. Dense retrieval on vs. off: nDCG +0.068 [0.051, 0.087].
 
 ### 12.4 Reading the results
@@ -164,7 +164,7 @@ Sentence-Transformers vs. TF-IDF/LSA: nDCG +0.039 [0.024, 0.055]. Dense retrieva
   would return *something* for every query. The **relevance gate** gives up 0.03 nDCG so that out-of-catalog
   queries get honest empty pages instead of irrelevant products.
 - **Sentence-Transformers beat TF-IDF/LSA** on nDCG and recall (significant), most clearly on held-out synonyms.
-- **Purchase-rate signal**: no measurable gain on attribute-based labels (−0.006 nDCG). Kept at 15% weight
+- **Purchase-rate signal**: no measurable gain on attribute-based labels (−0.005 nDCG). Kept at 15% weight
   pending a live test, where its real value (popularity among relevant items) can be observed.
 - **Weak spots**: held-out colloquial words (0.48 nDCG) and out-of-catalog detection on test (65%; 82% on dev),
   with only 17 negatives per split.
@@ -172,7 +172,7 @@ Sentence-Transformers vs. TF-IDF/LSA: nDCG +0.039 [0.024, 0.055]. Dense retrieva
 ### 12.5 Components
 SymSpell 96.3% (82 typos) · FastText 96.8% (94 queries) · help routing 100% (9 test queries) ·
 historical zero-result volume now answered with products 34.5%, routed to help 34%, honest out-of-catalog 31%
-(`outputs/zero_result_recovery_log.csv`) · latency p95 17.8 ms in-process, 29.4 ms on Docker + Qdrant server.
+(`outputs/zero_result_recovery_log.csv`) · latency p95 ~18 ms in-process, 29.4 ms on Docker + Qdrant server.
 
 ## 13. Business Impact
 Calibrated click model on the historical traffic mix (SIMULATED; the legacy engine reproduces the observed 66.1% CTR and 11.8% conversion):

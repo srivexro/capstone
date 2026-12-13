@@ -1,10 +1,10 @@
 baseline,treatment,metric,diff,ci_low,ci_high,p_value
-"Legacy keyword search (BM25, any word)",Full pipeline (Sentence-Transformers),ndcg_at_10,0.294,0.2589,0.3319,0.0
-"Legacy keyword search (BM25, any word)",Full pipeline (Sentence-Transformers),mrr,0.2866,0.2475,0.3283,0.0
-"Legacy keyword search (BM25, any word)",Full pipeline (Sentence-Transformers),precision_at_10,0.4035,0.3675,0.4388,0.0
+"Legacy keyword search (BM25, any word)",Full pipeline (Sentence-Transformers),ndcg_at_10,0.2934,0.2586,0.331,0.0
+"Legacy keyword search (BM25, any word)",Full pipeline (Sentence-Transformers),mrr,0.2855,0.2468,0.3259,0.0
+"Legacy keyword search (BM25, any word)",Full pipeline (Sentence-Transformers),precision_at_10,0.4018,0.3658,0.4369,0.0
 Full pipeline (TF-IDF/LSA embeddings),Full pipeline (Sentence-Transformers),ndcg_at_10,0.039,0.0238,0.0548,0.0
 Full pipeline (TF-IDF/LSA embeddings),Full pipeline (Sentence-Transformers),mrr,0.0368,0.0205,0.0547,0.0
 Full pipeline (TF-IDF/LSA embeddings),Full pipeline (Sentence-Transformers),precision_at_10,-0.0318,-0.0526,-0.0087,0.9965
-Full - dense retrieval,Full pipeline (Sentence-Transformers),ndcg_at_10,0.0679,0.0506,0.087,0.0
+Full - dense retrieval,Full pipeline (Sentence-Transformers),ndcg_at_10,0.0679,0.0505,0.087,0.0
 Full - dense retrieval,Full pipeline (Sentence-Transformers),mrr,0.0596,0.0401,0.0809,0.0
 Full - dense retrieval,Full pipeline (Sentence-Transformers),precision_at_10,-0.0199,-0.042,0.0048,0.942

@@ -4,7 +4,7 @@ return policy,37,non_product_service_query,return policy,redirected to help,
 washing machine 9kg,36,out_of_catalog_demand,washing machine 9kg,honest out-of-catalog,
 vr headset pro max,34,out_of_catalog_demand,vr headset pro max,honest out-of-catalog,
 iphone 20,34,other_zero_result,iphone 20,answered with products,Apple Flagship Phone - Green
-graphics card rtx 6090,29,likely_typo_or_vocab_gap,graphics car rtx 6090,honest out-of-catalog,
+graphics card rtx 6090,29,likely_typo_or_vocab_gap,graphics card rtx 6090,honest out-of-catalog,
 drone with 8k camera,29,out_of_catalog_demand,drone with 8k camera,honest out-of-catalog,
 track my order,25,non_product_service_query,track my order,redirected to help,
 ps7 console,24,out_of_catalog_demand,ps7 console,honest out-of-catalog,

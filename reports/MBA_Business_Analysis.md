@@ -104,7 +104,7 @@ than demand-side drivers.
 | Latency regression | Medium | Medium | 1 PyTorch thread, gRPC to Qdrant, p95 SLO panel | Docker p95 29.4 ms vs 30 ms target: little headroom |
 | Offline lift does not hold live | Medium | High | Staged A/B test against the break-even bar | Break-even is ~3% of the offline estimate |
 | Synthetic-data thresholds/weights do not transfer | High | Medium | Re-tune gate and weights on human-labelled real data before full rollout | Stated limitation |
-| Purchase-rate signal amplifies popularity bias | Medium | Low-Medium | Bayesian smoothing, modest 15% weight, A/B test it separately | No measurable offline gain (−0.006 nDCG) |
+| Purchase-rate signal amplifies popularity bias | Medium | Low-Medium | Bayesian smoothing, modest 15% weight, A/B test it separately | No measurable offline gain (−0.005 nDCG) |
 
 ## 7. ROI Framework
 

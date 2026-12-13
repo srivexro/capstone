@@ -4,7 +4,7 @@ brand_category,0.53,0.838
 brand_only,0.622,0.991
 brand_type,0.633,0.886
 brand_type_price,0.551,0.925
-color_type,0.712,0.848
+color_type,0.712,0.843
 gender_type,0.588,0.793
 type,0.612,0.834
 type_price,0.463,0.895

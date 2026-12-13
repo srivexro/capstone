@@ -1,12 +1,16 @@
 # Dynamic E-Commerce Search & Zero-Result Query Resolution System
 ### MBA Business Analytics Capstone — Problem Statement 13
 
+[![tests](https://github.com/srivexro/capstone/actions/workflows/tests.yml/badge.svg)](https://github.com/srivexro/capstone/actions/workflows/tests.yml)
+
 ## What's in this project
 
 ```
 capstone/
 ├── README.md                          <- you are here
 ├── requirements.txt                   <- Python dependencies for the API
+├── requirements-dev.txt               <- + pytest (tests)
+├── pytest.ini
 ├── data/
 │   ├── generate_data.py               <- synthetic data generator (seeded, reproducible)
 │   ├── generate_click_logs.py         <- query-aware click logs (v2, position-based click model)
@@ -29,6 +33,12 @@ capstone/
 │   ├── tune_threshold.py              <- relevance-gate threshold, tuned on dev only
 │   ├── run_evaluation.py              <- ablations, bootstrap CIs, business KPIs, ROI (test split)
 │   ├── metrics.py, business.py        <- IR metrics; click model + ROI scenarios
+├── tests/                             <- pytest: query understanding, search behaviour, API contract,
+│                                         evaluation metrics/oracle/ROI model
+├── docs/
+│   ├── API.md                         <- API reference: endpoints, fields, errors, metrics, config
+│   └── openapi.json                   <- generated OpenAPI spec
+├── .github/workflows/tests.yml        <- CI: runs the test suite on every push and pull request
 ├── docker/
 │   ├── Dockerfile                     <- search API image
 │   ├── Dockerfile.frontend            <- Streamlit image (no ML dependencies)
@@ -65,7 +75,19 @@ curl "http://localhost:8000/search?query=nik%20shose%20under%203000&top_k=5"
 curl "http://localhost:8000/health"
 ```
 
-### 3. The frontend (search demo + dashboard)
+API reference: [`docs/API.md`](docs/API.md), or the interactive docs at `http://localhost:8000/docs`.
+
+### 3. Tests
+```bash
+pip install -r requirements-dev.txt
+pytest                      # ~2 minutes; most of it is building the index once
+```
+64 tests cover spelling correction (including words that must *not* be corrected), constraint
+extraction, help-question routing, search behaviour (filters, relaxation, out-of-catalog answers),
+the API contract (validation, metrics, the dev-only rebuild endpoint) and the evaluation/ROI maths.
+GitHub Actions runs them on every push.
+
+### 4. The frontend (search demo + dashboard)
 ```bash
 pip install -r frontend/requirements.txt
 streamlit run frontend/streamlit_app.py          # http://localhost:8501
@@ -73,14 +95,14 @@ streamlit run frontend/streamlit_app.py          # http://localhost:8501
 It calls the API at `SEARCH_API_URL` (default `http://localhost:8000`). If no API is running it builds the
 search engine in-process, so the demo also works on its own. Dashboard pages read the CSVs in `outputs/`.
 
-### 4. Evaluation only (~4 minutes)
+### 5. Evaluation only (~4 minutes)
 ```bash
 python -m evaluation.build_test_set     # data/eval_queries.csv
 python -m evaluation.tune_threshold     # dev split only
 python -m evaluation.run_evaluation     # test split -> outputs/eval_*, business_kpi_*, roi_*, powerbi_*
 ```
 
-### 5. Everything, via Docker (API + Qdrant server)
+### 6. Everything, via Docker (API + Qdrant server)
 ```bash
 docker compose -f docker/docker-compose.yml up --build
 # frontend http://localhost:8501 · API docs http://localhost:8000/docs
@@ -96,7 +118,7 @@ docker compose -f docker/docker-compose.yml --profile monitoring up --build
 | Intent classification (FastText) | `fasttext`, quantized model `models/fasttext_intent.ftz` (1.7 MB) + rule overrides for service queries | Service queries are routed to help pages |
 | Dense (DPR-style) vector search with HuggingFace Sentence-Transformers | `sentence-transformers/multi-qa-MiniLM-L6-cos-v1` bi-encoder (384-d) | Set `EMBEDDING_BACKEND=tfidf` for an offline fallback |
 | Qdrant / Pinecone | Qdrant: embedded `:memory:` locally, real server via docker-compose (`QDRANT_HOST`) | Brand/colour/price/gender filters pushed down as payload filters in server mode |
-| FastAPI + Elasticsearch/Pinecone, sub-30 ms | FastAPI; in-process BM25 for the keyword side (`app/search_engine_elasticsearch.py` is an optional ES backend) | p95 17.8 ms in-process; 29.4 ms on the Docker stack with a Qdrant server |
+| FastAPI + Elasticsearch/Pinecone, sub-30 ms | FastAPI; in-process BM25 for the keyword side (`app/search_engine_elasticsearch.py` is an optional ES backend) | p95 ~18 ms in-process; 29.4 ms on the Docker stack with a Qdrant server |
 | Docker, Grafana | `docker/` compose stack: API + Qdrant + Streamlit frontend (+ Prometheus + Grafana with an auto-provisioned dashboard) | |
 | Frontend / dashboard (architecture: … → API → Frontend/Dashboard) | Streamlit (`frontend/`): shopper search page showing what the pipeline did, plus business-impact, ROI-calculator, search-quality and unmet-demand dashboards | Power BI CSV exports in `outputs/powerbi_*.csv` as well |
 
@@ -115,7 +137,7 @@ Every response explains itself: `corrections`, `intent`, `constraints`, `relaxed
 | | Legacy keyword search | New pipeline |
 |---|---|---|
 | nDCG@10 | 0.585 | **0.879** (+0.29, 95% CI 0.26–0.33) |
-| Precision@10 / MRR | 0.40 / 0.64 | **0.81 / 0.93** |
+| Precision@10 / MRR | 0.40 / 0.64 | **0.80 / 0.93** |
 | Answerable queries returning nothing | 21.1% | **3.4%** |
 | Help questions routed to help pages | 0% | **100%** |
 | Out-of-catalog queries given an honest empty page | 64.7% | 64.7% (82% on dev; below target, see report) |

@@ -1,0 +1,95 @@
+"""Evaluation package: IR metrics, relevance oracle, business/ROI model. No search index needed."""
+import math
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from evaluation import business, metrics, oracle
+
+
+# ----------------------------------------------------------------------------- metrics
+def test_precision_and_recall():
+    g = [2, 0, 1, 0]
+    assert metrics.precision_at_k(g, k=4) == 0.5
+    assert metrics.precision_at_k([], k=10) == 0.0
+    assert metrics.recall_at_k(g, n_relevant=4, k=4) == 0.5
+    assert metrics.recall_at_k(g, n_relevant=50, k=4) == 0.5        # denominator capped at k
+    assert math.isnan(metrics.recall_at_k(g, n_relevant=0))
+
+
+def test_reciprocal_rank():
+    assert metrics.reciprocal_rank([0, 0, 1]) == pytest.approx(1 / 3)
+    assert metrics.reciprocal_rank([0, 0]) == 0.0
+
+
+def test_ndcg():
+    assert metrics.ndcg_at_k([2, 1, 0], [2, 1, 0]) == pytest.approx(1.0)
+    assert metrics.ndcg_at_k([], [2, 2]) == 0.0
+    assert metrics.ndcg_at_k([0, 0], []) == 0.0
+    worse = metrics.ndcg_at_k([0, 1, 2], [2, 1, 0])
+    assert 0 < worse < 1
+    # exact matches are worth 3x a substitute (gain 2^g - 1)
+    assert metrics.ndcg_at_k([1], [2]) == pytest.approx(1 / 3)
+
+
+def test_paired_bootstrap_detects_improvement():
+    rng = np.random.default_rng(1)
+    a = rng.random(300)
+    res = metrics.paired_bootstrap(a, a + 0.1)
+    assert res["diff"] == pytest.approx(0.1)
+    assert res["ci_low"] > 0 and res["p_value"] == 0.0
+
+
+# ----------------------------------------------------------------------------- oracle
+@pytest.fixture(scope="module")
+def attrs(products):
+    # the evaluation grades the cleaned catalog the engine indexes (no invalid prices)
+    valid = products[(products["price"] > 0) & (products["price"] <= 300_000)]
+    return oracle.catalog_attributes(valid)
+
+
+def test_oracle_grades(attrs):
+    g = oracle.grade(attrs, {"type": "Running Shoes", "brand": "Nike", "price_max": 3000})
+    assert set(np.unique(g)) <= {0, 1, 2}
+    exact = attrs[g == 2]
+    assert len(exact) > 0
+    assert (exact["a_type"] == "Running Shoes").all() and (exact["a_brand"] == "Nike").all()
+    assert (exact["price"] <= 3000).all()
+    # substitutes: same family, same constraints
+    sub = attrs[g == 1]
+    assert (sub["a_brand"] == "Nike").all() and not (sub["a_type"] == "Running Shoes").any()
+
+
+def test_oracle_constraint_violation_is_irrelevant(attrs):
+    g = oracle.grade(attrs, {"type": "Running Shoes", "price_max": 1})
+    assert (g == 0).all()
+
+
+# ----------------------------------------------------------------------------- business model
+def test_click_model_kpis_improve_with_relevance():
+    bad = business.list_kpis([0] * 10, alpha=0.5, beta=0.1)
+    good = business.list_kpis([2] * 10, alpha=0.5, beta=0.1)
+    assert good[0] > bad[0] and good[1] > bad[1]
+
+
+def test_break_even_lift_formula():
+    a = business.ASSUMPTIONS
+    lift_pp = business.break_even_lift(aov_inr=4000, margin=0.1)
+    contribution_12m = 12 * a["monthly_searches"] * (lift_pp / 100) * 4000 * 0.1
+    assert contribution_12m == pytest.approx(a["build_cost_inr"] + 12 * a["monthly_run_cost_inr"])
+
+
+def test_roi_table_is_consistent():
+    roi = business.roi_table(delta_conversion=0.02, aov_inr=3680)
+    assert list(roi["scenario"]) == list(business.SCENARIOS)
+    assert roi["roi_12_months_pct"].is_monotonic_increasing          # conservative < base < optimistic
+    base = roi.set_index("scenario").loc["Base"]
+    assert base["payback_months"] == pytest.approx(
+        business.ASSUMPTIONS["build_cost_inr"] / base["net_benefit_inr_per_month"], abs=0.01)
+
+
+def test_roi_with_no_lift_never_pays_back():
+    roi = business.roi_table(delta_conversion=0.0, aov_inr=3680)
+    assert (roi["payback_months"] == np.inf).all()
+    assert (roi["roi_12_months_pct"] == -100).all()

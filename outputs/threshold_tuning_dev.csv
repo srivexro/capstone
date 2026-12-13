@@ -1,5 +1,5 @@
 threshold,dev_ndcg_at_10,dev_false_zero_pct,dev_out_of_catalog_correct_pct,selected
-0.3,0.8921,1.5556,52.9412,False
+0.3,0.891,1.7778,52.9412,False
 0.325,0.8871,2.0,58.8235,False
 0.35,0.8802,2.2222,82.3529,True
 0.375,0.8797,2.8889,88.2353,False

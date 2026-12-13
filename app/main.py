@@ -9,11 +9,14 @@ Run in Docker (API + Qdrant server):
     docker compose -f docker/docker-compose.yml up --build
 
 Endpoints:
-    GET/POST /search        main search endpoint (typo correction, intent routing, constraint filters,
+    GET  /search            main search endpoint (typo correction, intent routing, constraint filters,
                             hybrid dense+keyword retrieval, zero-result recovery, ranking)
+    POST /search            same, with a JSON body {"query": ..., "top_k": ...}
     GET  /health            liveness/readiness probe
     GET  /metrics           Prometheus metrics (scraped by Prometheus, shown in Grafana)
-    POST /index/rebuild     DEV ONLY: re-embed and re-index the catalog
+    POST /index/rebuild     re-embed and re-index the catalog; only when ENV=dev
+
+Full reference: docs/API.md (generated OpenAPI spec: docs/openapi.json)
 """
 import os
 import time
@@ -61,14 +64,35 @@ async def lifespan(_app: FastAPI):
     yield
 
 
+API_DESCRIPTION = """
+Product search that turns misspelled, glued, colloquial or constraint-laden queries into relevant
+results, and answers honestly when it can't.
+
+**Pipeline**: normalize → SymSpell spelling correction and word segmentation → intent
+(FastText + rules; help questions get a `redirect`) → brand / colour / gender / price filters →
+hybrid retrieval (Sentence-Transformers in Qdrant + BM25 with synonyms) → relevance gate →
+filter relaxation or an `out_of_catalog` answer → ranking.
+
+Every response explains what happened: `corrections`, `intent`, `constraints`,
+`relaxed_constraints`, `recovery_steps`, `zero_result_reason`, `redirect`.
+
+All data is synthetic (MBA capstone, Problem Statement 13).
+"""
+
+TAGS = [
+    {"name": "search", "description": "Product search with zero-result recovery"},
+    {"name": "operations", "description": "Health, metrics and index management"},
+]
+
 app = FastAPI(
     title="Dynamic E-Commerce Search & Zero-Result Query Resolution API",
-    description="MBA Capstone, Problem Statement 13. Semantic search (Sentence-Transformers + Qdrant) "
-                "with SymSpell typo correction, FastText intent routing and zero-result recovery.",
-    version="2.0.0",
+    description=API_DESCRIPTION,
+    version="2.1.0",
+    openapi_tags=TAGS,
     lifespan=lifespan,
 )
-Instrumentator().instrument(app).expose(app)
+Instrumentator().instrument(app).expose(app, tags=["operations"],
+                                        summary="Prometheus metrics (scraped by Prometheus, shown in Grafana)")
 
 
 class ProductOut(BaseModel):
@@ -81,6 +105,22 @@ class ProductOut(BaseModel):
     in_stock: int
     relevance: float = Field(description="Hybrid semantic + keyword relevance (0-1)")
     score: float = Field(description="Final ranking score (relevance + availability + purchase rate)")
+
+
+QUERY_EXAMPLES = {
+    "typo": {"summary": "Typo + price", "value": "nik shose under 3000"},
+    "glued": {"summary": "Glued words", "value": "nikemen"},
+    "filters": {"summary": "Colour + gender", "value": "black backpack for men"},
+    "service": {"summary": "Help question", "value": "track my order"},
+    "out_of_catalog": {"summary": "Not sold here", "value": "washing machine 9kg"},
+}
+
+
+class SearchRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=200, description="Raw query as the shopper typed it")
+    top_k: int = Field(10, ge=1, le=50, description="Maximum number of products to return")
+
+    model_config = {"json_schema_extra": {"examples": [{"query": "nik shose under 3000", "top_k": 5}]}}
 
 
 class SearchResponse(BaseModel):
@@ -103,7 +143,7 @@ class SearchResponse(BaseModel):
     latency_ms: float
 
 
-@app.get("/health")
+@app.get("/health", tags=["operations"], summary="Readiness probe")
 def health():
     if engine is None:
         raise HTTPException(status_code=503, detail="Engine not initialized")
@@ -134,22 +174,40 @@ def _search(query: str, top_k: int) -> SearchResponse:
     return SearchResponse(original_query=query, latency_ms=round(elapsed * 1000, 2), **result)
 
 
-@app.get("/search", response_model=SearchResponse)
-def search_get(query: str = Query(..., min_length=1, max_length=200),
-               top_k: int = Query(10, ge=1, le=50)):
+SEARCH_RESPONSES = {
+    422: {"description": "Invalid input: empty or whitespace query, query over 200 characters, top_k outside 1-50"},
+    503: {"description": "Search index not ready yet (startup still running)"},
+}
+
+
+@app.get("/search", response_model=SearchResponse, tags=["search"], summary="Search products",
+         responses=SEARCH_RESPONSES)
+def search_get(query: str = Query(..., min_length=1, max_length=200, openapi_examples=QUERY_EXAMPLES,
+                                  description="Raw query as the shopper typed it"),
+               top_k: int = Query(10, ge=1, le=50, description="Maximum number of products to return")):
+    """Runs the full pipeline. A query can end in one of three ways:
+
+    - **products**: `result_count > 0`. `corrections` and `relaxed_constraints` say whether the query was
+      corrected or a filter had to be dropped to avoid an empty page.
+    - **help redirect**: `zero_result_reason = "service_query"`, `redirect` holds the help-centre route.
+    - **not sold here**: `zero_result_reason = "out_of_catalog"`; the query is logged as unmet demand.
+    """
     return _search(query, top_k)
 
 
-@app.post("/search", response_model=SearchResponse)
-def search_post(query: str = Query(..., min_length=1, max_length=200),
-                top_k: int = Query(10, ge=1, le=50)):
-    return _search(query, top_k)
+@app.post("/search", response_model=SearchResponse, tags=["search"], summary="Search products (JSON body)",
+          responses=SEARCH_RESPONSES)
+def search_post(req: SearchRequest):
+    """Same as `GET /search`, with the parameters in a JSON body."""
+    return _search(req.query, req.top_k)
 
 
-@app.post("/index/rebuild")
+@app.post("/index/rebuild", tags=["operations"], summary="Rebuild the search index (ENV=dev only)",
+          responses={403: {"description": "Disabled: ENV is not 'dev'"}})
 def rebuild_index():
-    """DEV ONLY: guard with auth before exposing outside dev."""
-    if os.getenv("ENV", "dev") != "dev":
+    """Re-embeds and re-indexes the catalog. Disabled unless the environment variable `ENV=dev` is set;
+    put it behind authentication before enabling it anywhere else."""
+    if os.getenv("ENV") != "dev":
         raise HTTPException(status_code=403, detail="Index rebuild is disabled outside dev environment")
     if engine is None:
         raise HTTPException(status_code=503, detail="Engine not initialized")

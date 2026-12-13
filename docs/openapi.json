@@ -1,0 +1,407 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Dynamic E-Commerce Search & Zero-Result Query Resolution API",
+    "description": "\nProduct search that turns misspelled, glued, colloquial or constraint-laden queries into relevant\nresults, and answers honestly when it can't.\n\n**Pipeline**: normalize → SymSpell spelling correction and word segmentation → intent\n(FastText + rules; help questions get a `redirect`) → brand / colour / gender / price filters →\nhybrid retrieval (Sentence-Transformers in Qdrant + BM25 with synonyms) → relevance gate →\nfilter relaxation or an `out_of_catalog` answer → ranking.\n\nEvery response explains what happened: `corrections`, `intent`, `constraints`,\n`relaxed_constraints`, `recovery_steps`, `zero_result_reason`, `redirect`.\n\nAll data is synthetic (MBA capstone, Problem Statement 13).\n",
+    "version": "2.1.0"
+  },
+  "paths": {
+    "/metrics": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "Prometheus metrics (scraped by Prometheus, shown in Grafana)",
+        "description": "Endpoint that serves Prometheus metrics.",
+        "operationId": "metrics_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "Readiness probe",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/search": {
+      "get": {
+        "tags": [
+          "search"
+        ],
+        "summary": "Search products",
+        "description": "Runs the full pipeline. A query can end in one of three ways:\n\n- **products**: `result_count > 0`. `corrections` and `relaxed_constraints` say whether the query was\n  corrected or a filter had to be dropped to avoid an empty page.\n- **help redirect**: `zero_result_reason = \"service_query\"`, `redirect` holds the help-centre route.\n- **not sold here**: `zero_result_reason = \"out_of_catalog\"`; the query is logged as unmet demand.",
+        "operationId": "search_get_search_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Raw query as the shopper typed it",
+              "title": "Query"
+            },
+            "description": "Raw query as the shopper typed it",
+            "examples": {
+              "typo": {
+                "summary": "Typo + price",
+                "value": "nik shose under 3000"
+              },
+              "glued": {
+                "summary": "Glued words",
+                "value": "nikemen"
+              },
+              "filters": {
+                "summary": "Colour + gender",
+                "value": "black backpack for men"
+              },
+              "service": {
+                "summary": "Help question",
+                "value": "track my order"
+              },
+              "out_of_catalog": {
+                "summary": "Not sold here",
+                "value": "washing machine 9kg"
+              }
+            }
+          },
+          {
+            "name": "top_k",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Maximum number of products to return",
+              "default": 10,
+              "title": "Top K"
+            },
+            "description": "Maximum number of products to return"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input: empty or whitespace query, query over 200 characters, top_k outside 1-50"
+          },
+          "503": {
+            "description": "Search index not ready yet (startup still running)"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "search"
+        ],
+        "summary": "Search products (JSON body)",
+        "description": "Same as `GET /search`, with the parameters in a JSON body.",
+        "operationId": "search_post_search_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input: empty or whitespace query, query over 200 characters, top_k outside 1-50"
+          },
+          "503": {
+            "description": "Search index not ready yet (startup still running)"
+          }
+        }
+      }
+    },
+    "/index/rebuild": {
+      "post": {
+        "tags": [
+          "operations"
+        ],
+        "summary": "Rebuild the search index (ENV=dev only)",
+        "description": "Re-embeds and re-indexes the catalog. Disabled unless the environment variable `ENV=dev` is set;\nput it behind authentication before enabling it anywhere else.",
+        "operationId": "rebuild_index_index_rebuild_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "403": {
+            "description": "Disabled: ENV is not 'dev'"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ProductOut": {
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "title": "Product Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand"
+          },
+          "color": {
+            "type": "string",
+            "title": "Color"
+          },
+          "price": {
+            "type": "number",
+            "title": "Price"
+          },
+          "in_stock": {
+            "type": "integer",
+            "title": "In Stock"
+          },
+          "relevance": {
+            "type": "number",
+            "title": "Relevance",
+            "description": "Hybrid semantic + keyword relevance (0-1)"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score",
+            "description": "Final ranking score (relevance + availability + purchase rate)"
+          }
+        },
+        "type": "object",
+        "required": [
+          "product_id",
+          "title",
+          "category",
+          "brand",
+          "color",
+          "price",
+          "in_stock",
+          "relevance",
+          "score"
+        ],
+        "title": "ProductOut"
+      },
+      "SearchRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Query",
+            "description": "Raw query as the shopper typed it"
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "description": "Maximum number of products to return",
+            "default": 10
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "SearchRequest",
+        "examples": [
+          {
+            "query": "nik shose under 3000",
+            "top_k": 5
+          }
+        ]
+      },
+      "SearchResponse": {
+        "properties": {
+          "original_query": {
+            "type": "string",
+            "title": "Original Query"
+          },
+          "normalized_query": {
+            "type": "string",
+            "title": "Normalized Query"
+          },
+          "corrected_query": {
+            "type": "string",
+            "title": "Corrected Query"
+          },
+          "corrections": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Corrections",
+            "description": "token -> correction applied by SymSpell"
+          },
+          "intent": {
+            "type": "string",
+            "title": "Intent"
+          },
+          "intent_confidence": {
+            "type": "number",
+            "title": "Intent Confidence"
+          },
+          "intent_source": {
+            "type": "string",
+            "title": "Intent Source",
+            "description": "'fasttext' or 'rules'"
+          },
+          "constraints": {
+            "type": "object",
+            "title": "Constraints",
+            "description": "Filters extracted from the query"
+          },
+          "relaxed_constraints": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Relaxed Constraints",
+            "description": "Filters dropped to avoid an empty page"
+          },
+          "recovery_applied": {
+            "type": "boolean",
+            "title": "Recovery Applied",
+            "description": "True if a strict keyword engine would have returned nothing for this query but the pipeline found results"
+          },
+          "recovery_steps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Recovery Steps"
+          },
+          "zero_result_reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Zero Result Reason",
+            "description": "'service_query' or 'out_of_catalog'"
+          },
+          "redirect": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Redirect",
+            "description": "Help-centre route for service queries"
+          },
+          "result_count": {
+            "type": "integer",
+            "title": "Result Count"
+          },
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/ProductOut"
+            },
+            "type": "array",
+            "title": "Products"
+          },
+          "latency_ms": {
+            "type": "number",
+            "title": "Latency Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "original_query",
+          "normalized_query",
+          "corrected_query",
+          "corrections",
+          "intent",
+          "intent_confidence",
+          "intent_source",
+          "constraints",
+          "relaxed_constraints",
+          "recovery_applied",
+          "recovery_steps",
+          "zero_result_reason",
+          "redirect",
+          "result_count",
+          "products",
+          "latency_ms"
+        ],
+        "title": "SearchResponse"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "search",
+      "description": "Product search with zero-result recovery"
+    },
+    {
+      "name": "operations",
+      "description": "Health, metrics and index management"
+    }
+  ]
+}
