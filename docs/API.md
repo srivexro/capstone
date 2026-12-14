@@ -91,7 +91,7 @@ curl -X POST http://localhost:8000/search \
 | `relaxed_constraints` | string[] | Filters dropped because nothing matched them, in the order dropped (price → color → brand → gender) |
 | `recovery_applied` | boolean | A strict keyword engine would have returned nothing for this query, but the pipeline found products |
 | `recovery_steps` | string[] | What helped: `spelling_correction` (incl. word segmentation), `synonym_expansion`, `semantic_match`, `constraint_relaxation` |
-| `zero_result_reason` | string \| null | `service_query` or `out_of_catalog` when no products are returned |
+| `zero_result_reason` | string \| null | `service_query`, `out_of_catalog` or `no_search_terms` when no products are returned |
 | `redirect` | string \| null | Help-centre route for service questions |
 | `result_count` | integer | Number of products returned |
 | `products[]` | array | Ranked products (below) |
@@ -102,13 +102,14 @@ Product fields: `product_id`, `title`, `category`, `brand`, `color`, `price` (US
 `0.70 × relevance + 0.15 × in_stock + 0.15 × popularity`, where popularity comes from the catalog's units bought
 last month, reviews and stars), and `image_url` / `product_url` (Amazon links, may be null).
 
-### The three ways a search ends
+### The four ways a search ends
 
 | Outcome | How to recognise it | What the storefront should show |
 |---|---|---|
 | Products | `result_count > 0` | Results. If `corrections` is non-empty: "Showing results for *corrected_query*". If `relaxed_constraints` is non-empty: "No exact match; closest products shown". |
 | Help question | `zero_result_reason = "service_query"`, `redirect` set | A link or redirect to the help page in `redirect` (`/help/orders`, `/help/returns`, `/help/refunds`, `/help/payments`, `/help/delivery`, `/help/exchange`, `/help/account`, `/help/contact`) |
 | Not sold here | `zero_result_reason = "out_of_catalog"` | An honest "we don't sell this yet" page. The API logs the query (`out_of_catalog_query`) as unmet demand for merchandising. |
+| Nothing to search for | `zero_result_reason = "no_search_terms"` | A prompt to type a product name. The query had no product words, brand, colour or price ("the", "$$$"). |
 
 Example of an out-of-catalog answer:
 ```json
@@ -154,7 +155,7 @@ Prometheus text format. Besides the default HTTP metrics from `prometheus-fastap
 | Metric | Type | Labels | Meaning |
 |---|---|---|---|
 | `search_requests_total` | counter | | `/search` calls |
-| `search_zero_result_total` | counter | `reason` = `out_of_catalog` / `service_query` | Searches that returned no products |
+| `search_zero_result_total` | counter | `reason` = `out_of_catalog` / `service_query` / `no_search_terms` | Searches that returned no products |
 | `search_recovery_applied_total` | counter | | Searches a strict keyword engine would have failed |
 | `search_intent_total` | counter | `intent` | Searches by predicted intent |
 | `search_engine_latency_seconds` | histogram | | Time inside the pipeline; buckets around the 30 ms target |

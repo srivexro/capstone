@@ -28,6 +28,10 @@ def test_normalize_text(raw, expected):
     ("runningshoes", "running shoes"),         # word segmentation
     ("jblheadphones", "jbl headphones"),       # brand glued to the next word
     ("oxogoodgrips peeler", "oxo good grips peeler"),   # multi-word brand typed without spaces
+    ("wath", "watch"),                         # not "with": a typo is never meant as a filler word
+    ("tte bag", "tote bag"),                   # not "the bag"
+    ("wite socks", "white socks"),
+    ("belt under 20 dolllars", "belt under 20 dollars"),   # query words such as "dollars" are still corrected
 ])
 def test_corrects_typos_and_glued_words(engine, query, expected):
     assert engine.correct_query(query)[0] == expected
@@ -60,6 +64,8 @@ def test_typo_test_set_accuracy(engine):
     ("rose gold watch", {"color": "rose gold"}),           # two-word colour
     ("gray hoodie", {"color": "grey"}),                    # US spelling -> catalog spelling
     ("womens sandals under 40", {"gender": "women", "price_max": 40}),
+    ("headphones between 50 and 20", {"price_min": 20, "price_max": 50}),   # reversed range
+    ("black black backpack", {"color": "black"}),          # a colour typed twice
 ])
 def test_extracts_constraints(engine, query, expected):
     got = engine.parse(query).constraints.as_dict()

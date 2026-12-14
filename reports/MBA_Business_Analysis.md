@@ -36,8 +36,8 @@ because the simulation records which kind of query it generated (`outputs/zero_r
 
 About 70% of the empty pages are search problems the new system fixes. For the other two causes, showing products
 would be a false fix that hurts trust: help questions belong on the help page, and unsold products deserve an
-honest answer. Of the 8,090 empty searches, the new search now answers 69.5% with relevant products, sends 18.1% to
-the help page and answers 7.6% with "not sold here"; 4.8% still end badly.
+honest answer. Of the 8,090 empty searches, the new search now answers 69.7% with relevant products, sends 18.1% to
+the help page and answers 7.6% with "not sold here"; 4.6% still end badly.
 
 ## 3. Impact on shoppers
 
@@ -47,7 +47,7 @@ A click model calibrated to the log (Section 4.1) scores both searches on the sa
 |---|---|---|---|
 | Click-through (searches with a click) | 57.8% | 69.0% | +11.2 pp |
 | Bounce | 42.2% | 31.0% | −11.2 pp |
-| Conversion per search | 9.60% | 11.96% | +2.36 pp (+25% relative) |
+| Conversion per search | 9.60% | 11.97% | +2.37 pp (+25% relative) |
 | Empty pages for products the shop sells | 11.6% | 0.4% | −11.2 pp |
 | Unrelated products shown | 4.2% | 0.8% | −3.3 pp |
 | Help questions sent to the help page | 0% | 3.0% of all searches | new |
@@ -63,7 +63,7 @@ The click model is the standard position-based model. A shopper looks at result 
 0.85^(r − 1), and the chance of a click and then a purchase rises with the product's relevance grade. Two scale
 factors are calibrated so that the old search, replayed on the logged queries, reproduces the click-through
 (57.8%) and conversion (9.6%) seen in the log. The same factors then score the new search's results for the same
-queries. The result is a simulated lift of **+2.36 percentage points** in conversion per search.
+queries. The result is a simulated lift of **+2.37 percentage points** in conversion per search.
 
 ### 4.2 Assumptions (a mid-size US online shop)
 
@@ -83,9 +83,9 @@ by browsing anyway. Each scenario therefore assumes only part of the simulated l
 
 | Scenario | Share of the gain that is real | Profit margin | Extra orders a month | Extra profit a month (after running cost) | Payback | 12-month ROI | 36-month NPV |
 |---|---|---|---|---|---|---|---|
-| Conservative | 10% | 8% | 11,800 | $22,876 | 2.6 months | 179% | $0.65M |
-| Base | 25% | 12% | 29,500 | $99,536 | 0.6 months | 945% | $3.04M |
-| Optimistic | 50% | 15% | 59,000 | $256,341 | 0.2 months | 2,513% | $7.93M |
+| Conservative | 10% | 8% | 11,850 | $22,994 | 2.6 months | 180% | $0.66M |
+| Base | 25% | 12% | 29,625 | $99,979 | 0.6 months | 950% | $3.06M |
+| Optimistic | 50% | 15% | 59,250 | $257,448 | 0.2 months | 2,525% | $7.97M |
 
 The team chose 10%, 25% and 50% as a deliberately cautious set. A less cautious set (25%, 50% and 50%) is kept in
 `outputs/roi_scenarios_alternative_realisation.csv` for comparison: payback 0.9, 0.3 and 0.2 months.
@@ -94,7 +94,7 @@ The team chose 10%, 25% and 50% as a deliberately cautious set. A less cautious 
 
 The system recovers its build cost and a year of running costs within 12 months if conversion per search rises by
 at least **0.056 percentage points** in the Base case (0.085 in the Conservative case, 0.045 in the Optimistic
-case). That is about 1/40 of the simulated +2.36 points. The case for investing therefore holds even if the
+case). That is about 1/40 of the simulated +2.37 points. The case for investing therefore holds even if the
 simulation overstates the real gain many times over. A live A/B test only has to show that the real lift clears
 this bar.
 
@@ -107,10 +107,10 @@ loses. This is one more reason the team argues from the break-even point rather 
 
 | Input halved | 12-month ROI | Payback |
 |---|---|---|
-| none (Base) | 945% | 0.6 months |
-| searches, lift, share that is real, order value or margin (each) | 423% | 1.3 months |
-| build cost | 1,294% | 0.3 months |
-| running cost | 1,294% | 0.6 months |
+| none (Base) | 950% | 0.6 months |
+| searches, lift, share that is real, order value or margin (each) | 425% | 1.3 months |
+| build cost | 1,300% | 0.3 months |
+| running cost | 1,300% | 0.6 months |
 
 The five revenue inputs have the same effect, because the extra profit is all of them multiplied together. The
 costs matter much less. The largest uncertainty is how much of the simulated gain is real, which is exactly what a
@@ -132,7 +132,7 @@ live test measures.
 |---|---|---|---|---|
 | Meaning-based search shows products that look right but aren't | Medium | High (trust) | Relevance gate; the query word must match what the product is | Without the gate, every request for an unsold test product showed products; with it, 20% did |
 | Gate too strict: answerable queries get empty pages | Medium | Medium | Gate tuned on dev with a 1% limit; zero results monitored by reason in Grafana | 1.1% of answerable test queries return empty |
-| Spelling correction changes real words | Low to medium | High | Common English words are never corrected; edit distance limited | "crib" stays "crib"; 94.9% correction accuracy |
+| Spelling correction changes real words | Low to medium | High | Common English words are never corrected; edit distance limited | "crib" stays "crib"; 95.1% correction accuracy |
 | Help question sent to products, or a product query sent to help | Low | High | Rules on top of FastText | 97% of test help questions routed; the intent model sent no product query to help in its test set |
 | Search slows down | Medium | Medium | One processing thread per request, monitoring against the 30 ms target | 28.8 ms in Docker against a 30 ms target: little room to spare |
 | The simulated gain doesn't appear in a live test | Medium | High | A/B test against the break-even bar before full rollout | Break-even is about 1/40 of the simulated gain |

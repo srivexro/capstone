@@ -10,7 +10,9 @@ from evaluation import business
 page_header("Does better search make money?",
             "We replayed 50,000 shopper searches through the old and the new search, then estimated how many more "
             "people would buy and how quickly the system pays for itself.",
-            badge="Estimate from simulated shoppers", badge_color="orange", badge_icon=":material/science:")
+            badge="Estimate from simulated shoppers", badge_color="orange", badge_icon=":material/science:",
+            detail_adds="The first tab adds the outcome shares as a bar chart, and \"Scenarios and risks\" adds the "
+                        "full scenario table with NPV.")
 
 sim = load_csv("business_kpi_simulation.csv").set_index("system")
 old, new = sim.loc[LEGACY], sim.loc[FULL]
@@ -140,7 +142,10 @@ with tab_roi:
         chart(g, 260, legend=False)
         st.caption("Red: still paying off the build cost. Green: the system has earned back what it cost.")
 
-    if realised >= be:
+    if be <= 0:
+        note(f"With no build or running cost, any rise in purchases is profit from the first month. Your numbers "
+             f"assume **{realised:.2f} points** per 100 searches.")
+    elif realised >= be:
         note(f"Your numbers assume purchases rise by **{realised:.2f} points** per 100 searches ({realisation:.0%} of "
              f"the simulated {lift_offline:.2f}). Covering every cost within a year needs only **{be:.3f} points**, "
              f"so the case holds even if the real gain is {realised / be:.0f} times smaller.")

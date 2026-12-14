@@ -51,7 +51,7 @@
           "search"
         ],
         "summary": "Search products",
-        "description": "Runs the full pipeline. A query can end in one of three ways:\n\n- **products**: `result_count > 0`. `corrections` and `relaxed_constraints` say whether the query was\n  corrected or a filter had to be dropped to avoid an empty page.\n- **help redirect**: `zero_result_reason = \"service_query\"`, `redirect` holds the help-centre route.\n- **not sold here**: `zero_result_reason = \"out_of_catalog\"`; the query is logged as unmet demand.",
+        "description": "Runs the full pipeline. A query can end in one of four ways:\n\n- **products**: `result_count > 0`. `corrections` and `relaxed_constraints` say whether the query was\n  corrected or a filter had to be dropped to avoid an empty page.\n- **help redirect**: `zero_result_reason = \"service_query\"`, `redirect` holds the help-centre route.\n- **not sold here**: `zero_result_reason = \"out_of_catalog\"`; the query is logged as unmet demand.\n- **nothing to search for**: `zero_result_reason = \"no_search_terms\"` (\"the\", \"$$$\"): no product words,\n  brand, colour or price.",
         "operationId": "search_get_search_get",
         "parameters": [
           {
@@ -513,7 +513,7 @@
               }
             ],
             "title": "Zero Result Reason",
-            "description": "'service_query' or 'out_of_catalog'"
+            "description": "'service_query', 'out_of_catalog' or 'no_search_terms' (nothing to search for, e.g. \"the\")"
           },
           "redirect": {
             "anyOf": [

@@ -88,14 +88,14 @@ products are a buying-team signal.
 **Q16. How do you get from better rankings to more sales?**
 A click model: shoppers look at each position with decreasing probability (0.85 per step down), click and buy with
 probabilities that rise with relevance. We set two scale factors so the old search reproduces the log's
-click-through (57.8%) and conversion (9.6%), then apply them to the new search. Conversion rises to 11.96%.
+click-through (57.8%) and conversion (9.6%), then apply them to the new search. Conversion rises to 11.97%.
 
 **Q17. Walk me through the ROI.**
-5 million searches a month x 2.36 points lift x 25% assumed real = 29,500 extra orders. x $29.53 average order =
-$871,135 extra sales. x 12% margin = $104,536 profit, minus $5,000 running cost = $99,536 a month. Build cost $60,000
-pays back in 0.6 months. 12-month ROI 945%.
+5 million searches a month x 2.37 points lift x 25% assumed real = 29,625 extra orders. x $29.53 average order =
+$874,826 extra sales. x 12% margin = $104,979 profit, minus $5,000 running cost = $99,979 a month. Build cost $60,000
+pays back in 0.6 months. 12-month ROI 950%.
 
-**Q18. 945% ROI sounds too good to be true.**
+**Q18. 950% ROI sounds too good to be true.**
 Agreed, which is why we lead with break-even, not ROI. The system covers a year of costs if conversion rises by
 0.056 points, about 1/40 of the simulated gain. Even if the simulation overstates the gain many times over, the
 investment holds. The A/B test only has to show the real lift is above that bar.
@@ -111,8 +111,8 @@ Running: about $1,500 servers, Qdrant and monitoring, plus about $3,500 part-tim
 `outputs/roi_assumptions.csv`, and the dashboard calculator lets anyone change them.
 
 **Q21. Which assumption matters most?**
-The five revenue inputs matter equally, because profit is their product: halving any one drops ROI from 945% to 423%.
-Halving a cost raises ROI to 1,294%. The real uncertainty is how much of the gain is real, which the A/B test
+The five revenue inputs matter equally, because profit is their product: halving any one drops ROI from 950% to 425%.
+Halving a cost raises ROI to 1,300%. The real uncertainty is how much of the gain is real, which the A/B test
 measures.
 
 **Q22. Why $29.53 as the order value?**
@@ -149,7 +149,7 @@ words.
 
 **Q28. What goes wrong with spelling correction?**
 It can change real words. "crib" was once corrected to "rib", so common English words are never changed. Words of
-five letters or fewer get only one edit. Accuracy is 94.9% on 410 test misspellings. Most of the 21 misses are short typos close to two
+five letters or fewer get only one edit. Accuracy is 95.1% on 410 test misspellings. Most of the 20 misses are short typos close to two
 real words: "sirt" becomes "shirt" when the shopper meant "skirt".
 
 **Q29. How do you handle "runningshoes"?**
@@ -307,7 +307,7 @@ New everyday words no list covers (nDCG 0.17 on 8 queries) and unsold products t
 shop sells (75% caught). The unsold and help sets are small (25 and 29 queries), so those rates are uncertain.
 
 **Q66. How do you know the code works?**
-87 automated tests cover the API, query understanding, search behaviour, metrics and the ROI maths. They run with
+100 automated tests cover the API, query understanding, search behaviour, metrics and the ROI maths. They run with
 `pytest`.
 
 ## Tricky questions

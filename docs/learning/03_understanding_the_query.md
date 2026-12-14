@@ -51,7 +51,7 @@ whole search must finish in under 30 ms.
 "runningshoes" becomes "running shoes". Brands glued to the next word are handled first: "jblheadphones" becomes
 "jbl headphones".
 
-**Result.** 94.9% of 410 test misspellings corrected (21 missed). Most misses are short typos that sit one edit
+**Result.** 95.1% of 410 test misspellings corrected (20 missed). Most misses are short typos that sit one edit
 away from two real words, where the more common one wins: "sirt" becomes "shirt" when the shopper meant "skirt",
 "seaker" becomes "sneaker" instead of "speaker". A few are typos that are themselves English words, so they are
 left alone ("cain" for "chain"). Switching spelling correction off costs more ranking quality than removing any other

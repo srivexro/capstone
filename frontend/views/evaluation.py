@@ -22,7 +22,9 @@ n_test = int(fam.n_queries.sum())
 page_header("Does the new search find the right products?",
             f"We tested both searches on **{n_test} queries** that were kept aside and never used for tuning. An "
             "automatic judge graded every result using catalog facts only, and an AI checked a sample of its grades.",
-            badge=f"Test queries · {n_test}", badge_color="violet", badge_icon=":material/fact_check:")
+            badge=f"Test queries · {n_test}", badge_color="violet", badge_icon=":material/fact_check:",
+            detail_adds="Two more tabs appear (\"Embedding model\" and \"Relevance gate\"), and the other tabs "
+                        "add technical tables and terms.")
 
 
 def pts(new_v, old_v, unit=""):

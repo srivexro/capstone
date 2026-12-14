@@ -125,7 +125,7 @@ has to be exported by hand.
 
 | Item | Where |
 |---|---|
-| 87 automated tests: API contract, query understanding, search behaviour, metrics and ROI maths | `tests/`, run with `pytest` |
+| 100 automated tests: API contract, query understanding, search behaviour, metrics and ROI maths | `tests/`, run with `pytest` |
 | Python packages with versions | `requirements.txt` (API) and `frontend/requirements.txt` |
 | API reference and the generated OpenAPI file | `docs/API.md`, `docs/openapi.json` |
 

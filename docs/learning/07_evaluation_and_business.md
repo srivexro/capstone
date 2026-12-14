@@ -128,7 +128,7 @@ a word with something the shop sells (75% caught).
 
 | Part | Measure | Result | Business measure it moves |
 |---|---|---|---|
-| Spelling correction | accuracy on 410 misspellings | 94.9% | empty pages, conversion |
+| Spelling correction | accuracy on 410 misspellings | 95.1% | empty pages, conversion |
 | Intent model | macro F1 / accuracy on 1,275 queries | 0.93 / 98.3% | help questions answered, filters |
 | Retrieval and ranking | nDCG@10 / Precision@10 | 0.86 / 0.92 | clicks, conversion, bounce |
 | Relevance gate | unsold products answered honestly | 80% | trust, demand list |
@@ -154,22 +154,22 @@ good: only the old one is matched to reality.
 |---|---|---|---|
 | Click-through | 57.8% | 69.0% | +11.2 points |
 | Bounce | 42.2% | 31.0% | −11.2 points |
-| Conversion | 9.60% | 11.96% | +2.36 points (+25%) |
+| Conversion | 9.60% | 11.97% | +2.37 points (+25%) |
 | Empty pages for products the shop sells | 11.6% | 0.4% | |
 
 ## Part 5: the ROI, by hand (Base case)
 
-**Inputs:** 5,000,000 searches a month, simulated lift 2.36 percentage points, 25% of it assumed real, average order
+**Inputs:** 5,000,000 searches a month, simulated lift 2.37 percentage points, 25% of it assumed real, average order
 $29.53, profit margin 12%, build cost $60,000, running cost $5,000 a month.
 
 ```
-Extra orders a month   = 5,000,000 x 2.36% x 25%           = 29,500
-Extra sales a month    = 29,500 x $29.53                    = $871,135
-Extra profit a month   = $871,135 x 12%                     = $104,536
-Net benefit a month    = $104,536 - $5,000                  = $99,536
-Payback                = $60,000 / $99,536                  = 0.6 months (about 18 days)
+Extra orders a month   = 5,000,000 x 2.37% x 25%           = 29,625
+Extra sales a month    = 29,625 x $29.53                    = $874,826
+Extra profit a month   = $874,826 x 12%                     = $104,979
+Net benefit a month    = $104,979 - $5,000                  = $99,979
+Payback                = $60,000 / $99,979                  = 0.6 months (about 18 days)
 First-year cost        = $60,000 + 12 x $5,000              = $120,000
-12-month ROI           = (12 x $104,536 - $120,000) / $120,000 = 945%
+12-month ROI           = (12 x $104,979 - $120,000) / $120,000 = 950%
 Break-even lift        = $120,000 / (12 x 5,000,000 x $29.53 x 12%) = 0.056 percentage points
 ```
 
@@ -180,7 +180,7 @@ Break-even lift        = $120,000 / (12 x 5,000,000 x $29.53 x 12%) = 0.056 perc
 | Share of the gain that is real | 10% | 25% | 50% |
 | Profit margin | 8% | 12% | 15% |
 | Payback | 2.6 months | 0.6 months | 0.2 months |
-| 12-month ROI | 179% | 945% | 2,513% |
+| 12-month ROI | 180% | 950% | 2,525% |
 | Break-even lift | 0.085 pp | 0.056 pp | 0.045 pp |
 
 **Lead with break-even, not ROI.** The ROI percentages look too good to be true, and an examiner will say so. The
@@ -192,8 +192,8 @@ sales gain (+25%) is larger than the 15% of sales that Problem Statement 13 says
 it in full.
 
 **Which guess matters most?** Halving any of the five revenue inputs (searches, lift, share that is real, order
-value, margin) has the same effect, because the profit is their product: ROI falls from 945% to 423%. Halving the
-build or running cost raises ROI to 1,294%. The biggest uncertainty is how much of the gain is real, which is
+value, margin) has the same effect, because the profit is their product: ROI falls from 950% to 425%. Halving the
+build or running cost raises ROI to 1,300%. The biggest uncertainty is how much of the gain is real, which is
 exactly what the recommended A/B test measures.
 
 ## Limitations to state before the examiner does

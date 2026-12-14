@@ -1,16 +1,16 @@
 system,Precision_at_10,Recall_at_10,MRR,NDCG_at_10,Exact_match_at_1_pct,Answerable_but_empty_pct,Out_of_catalog_honest_empty_pct,Help_questions_routed_pct,Avg_latency_ms,P95_latency_ms
-Old keyword search (every word must match),0.61,0.517,0.693,0.547,61.905,24.542,40.0,0.0,0.659,1.237
-"Keyword core (any word, ranked by coverage)",0.735,0.735,0.814,0.701,67.033,9.524,8.0,0.0,2.294,3.488
-+ Spelling correction (SymSpell),0.858,0.862,0.938,0.836,82.784,0.733,8.0,0.0,3.477,6.312
-+ Intent routing & filters (FastText),0.868,0.798,0.938,0.85,89.377,0.733,8.0,96.552,3.672,7.024
-+ Synonym expansion,0.881,0.822,0.942,0.868,88.645,0.0,8.0,96.552,3.262,6.508
-+ Dense retrieval (Sentence-Transformers),0.852,0.835,0.96,0.872,90.11,0.0,0.0,96.552,24.872,42.171
-+ Relevance gate & relaxation,0.923,0.817,0.95,0.868,90.842,1.099,80.0,96.552,29.592,50.391
-New pipeline (full),0.92,0.813,0.955,0.864,92.674,1.099,80.0,96.552,22.907,35.795
-Full without spelling correction,0.76,0.649,0.794,0.693,75.458,16.117,80.0,96.552,22.944,35.162
-Full without filters,0.837,0.788,0.904,0.782,83.15,6.227,84.0,96.552,26.64,36.948
-Full without synonyms,0.888,0.772,0.925,0.826,90.11,4.029,80.0,96.552,20.55,31.509
-Full without dense retrieval,0.925,0.806,0.936,0.871,90.476,2.564,100.0,96.552,2.331,4.799
-Full without relevance gate,0.846,0.829,0.965,0.864,92.674,0.0,0.0,96.552,21.314,32.466
-Full without popularity signal,0.923,0.817,0.95,0.868,90.842,1.099,80.0,96.552,20.793,30.619
-New pipeline with TF-IDF instead of Sentence-Transformers,0.89,0.81,0.932,0.844,86.447,0.0,8.0,96.552,52.339,70.716
+Old keyword search (every word must match),0.61,0.517,0.693,0.547,61.905,24.542,40.0,0.0,0.683,1.605
+"Keyword core (any word, ranked by coverage)",0.735,0.735,0.814,0.701,67.033,9.524,8.0,0.0,4.017,5.887
++ Spelling correction (SymSpell),0.858,0.862,0.938,0.836,82.784,0.733,8.0,0.0,2.225,3.872
++ Intent routing & filters (FastText),0.868,0.798,0.938,0.85,89.377,0.733,8.0,96.552,2.187,4.251
++ Synonym expansion,0.881,0.822,0.942,0.868,88.645,0.0,8.0,96.552,2.182,4.214
++ Dense retrieval (Sentence-Transformers),0.852,0.835,0.96,0.872,90.11,0.0,0.0,96.552,17.452,24.689
++ Relevance gate & relaxation,0.923,0.817,0.95,0.868,90.842,1.099,80.0,96.552,16.781,23.264
+New pipeline (full),0.92,0.813,0.955,0.864,92.674,1.099,80.0,96.552,17.161,24.362
+Full without spelling correction,0.76,0.649,0.794,0.693,75.458,16.117,80.0,96.552,17.011,22.781
+Full without filters,0.837,0.788,0.904,0.782,83.15,6.227,84.0,96.552,19.586,24.009
+Full without synonyms,0.888,0.772,0.925,0.826,90.11,4.029,80.0,96.552,16.399,22.332
+Full without dense retrieval,0.925,0.806,0.936,0.871,90.476,2.564,100.0,96.552,1.891,3.874
+Full without relevance gate,0.846,0.829,0.965,0.864,92.674,0.0,0.0,96.552,16.466,22.171
+Full without popularity signal,0.923,0.817,0.95,0.868,90.842,1.099,80.0,96.552,16.4,22.104
+New pipeline with TF-IDF instead of Sentence-Transformers,0.89,0.81,0.932,0.844,86.447,0.0,8.0,96.552,44.288,52.845

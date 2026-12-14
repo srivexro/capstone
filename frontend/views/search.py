@@ -27,7 +27,8 @@ e = html.escape
 page_header("Try the search",
             "Type a query the way a shopper would, typos included. The strip below shows what the new search did "
             "with it, and the two columns compare its results with the old search.",
-            badge="Live demo · 16,000 Amazon US products", badge_icon=":material/storefront:")
+            badge="Live demo · 16,000 Amazon US products", badge_icon=":material/storefront:",
+            detail_adds="Below the results, \"Why this order?\" shows each product's relevance and final score.")
 
 if "q" not in st.session_state:
     st.session_state.q = EXAMPLES[0]
@@ -78,6 +79,8 @@ else:
     steps.append(("Filters", "none", False))
 if res["redirect"]:
     outcome = "sent to the help centre"
+elif res["zero_result_reason"] == "no_search_terms":
+    outcome = "nothing to search for"
 elif res["result_count"] == 0:
     outcome = "not sold here, said plainly"
 else:
@@ -111,6 +114,10 @@ with right:
         st.markdown(f'<div class="empty"><div class="i">💬</div><h4>This is a customer-service question</h4>'
                     f'<p>The shopper goes straight to <b>{e(page)}</b> instead of an empty product page.</p></div>',
                     unsafe_allow_html=True)
+    elif res["zero_result_reason"] == "no_search_terms":
+        st.markdown('<div class="empty"><div class="i">⌨️</div><h4>Nothing to search for</h4>'
+                    '<p>The query has no product words, brand, colour or price in it. Try a product name, such '
+                    'as “running shoes”.</p></div>', unsafe_allow_html=True)
     elif res["result_count"] == 0:
         st.markdown(f'<div class="empty"><div class="i">📦</div><h4>The shop doesn\'t sell “{e(shown)}”</h4>'
                     '<p>The search says so instead of showing unrelated products, and records the query as '

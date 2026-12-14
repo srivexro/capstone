@@ -153,7 +153,7 @@ Full charts are in notebook Phase 3.
 ## 10. Language and machine-learning methods
 
 - **Spelling correction (SymSpell).** Dictionary built from the catalog, edit distance up to 2, word segmentation
-  for words typed together. Common English words are never changed ("crib" stays "crib"). 94.9% of 410
+  for words typed together. Common English words are never changed ("crib" stays "crib"). 95.1% of 410
   misspellings corrected; most misses are brand names and typos that are real words.
 - **Kind of search (FastText).** Five classes: product, brand, product with colour or gender, price limit, and
   customer-service question. The model sees the brand replaced by a placeholder so it learns patterns, not brand
@@ -257,15 +257,15 @@ is listed in `docs/label_check/disagreements.md`. These labels came from an AI, 
 
 | Part | Measure | Result | Test size | Business measure it moves |
 |---|---|---|---|---|
-| SymSpell spelling correction | accuracy | 94.9% | 410 | empty pages on typo queries, conversion |
+| SymSpell spelling correction | accuracy | 95.1% | 410 | empty pages on typo queries, conversion |
 | FastText intent | macro F1 / accuracy | 0.93 / 98.3% | 1,275 | help questions answered, filter precision |
 | Retrieval and ranking | nDCG@10 / Precision@10 | 0.86 / 0.92 | 273 | click-through, conversion, bounce |
 | Relevance gate | unsold products answered honestly | 80% | 25 | trust, demand list for buyers |
 | Help routing | routed to the right help page | 97% | 29 | support contacts avoided |
 | Whole service | p95 latency in Docker | 28.8 ms | 600 searches | page speed |
 
-Of the 8,090 searches that showed nothing with the old search, the new search answers 69.5% with relevant
-products, sends 18.1% to the help page and answers 7.6% with "not sold here"; 4.8% still end badly
+Of the 8,090 searches that showed nothing with the old search, the new search answers 69.7% with relevant
+products, sends 18.1% to the help page and answers 7.6% with "not sold here"; 4.6% still end badly
 (`outputs/zero_result_recovery_log.csv`).
 
 ## 13. Business impact
@@ -278,7 +278,7 @@ queries (simulated):
 |---|---|---|---|
 | Click-through (searches with a click) | 57.8% | 69.0% | +11.2 pp |
 | Bounce | 42.2% | 31.0% | −11.2 pp |
-| Conversion per search | 9.60% | 11.96% | +2.36 pp (+25%) |
+| Conversion per search | 9.60% | 11.97% | +2.37 pp (+25%) |
 | Empty pages for products the shop sells | 11.6% | 0.4% | −11.2 pp |
 | Unrelated products shown | 4.2% | 0.8% | −3.3 pp |
 | Honest "not sold here" / help redirect | 4.6% / 0% | 5.0% / 3.0% | intended |
@@ -371,5 +371,5 @@ policy on AI use before submission.
 - `data/prepare_catalog.py`, `data/generate_search_logs.py`: the catalog and the simulated logs (fixed seeds).
 - `evaluation/`: judge, test-set builder, gate tuning, evaluation runner, click model and ROI, label check.
 - `frontend/`: the Streamlit dashboard. `docker/`: Dockerfiles, compose stack, Prometheus and Grafana.
-- `tests/`: 87 automated tests. `docs/API.md`: API reference.
+- `tests/`: 100 automated tests. `docs/API.md`: API reference.
 - `outputs/`: every chart and table referred to in this report.

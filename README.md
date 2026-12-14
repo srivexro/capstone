@@ -42,7 +42,7 @@ capstone/
 │   └── common.py, metrics.py, business.py
 ├── frontend/                          <- Streamlit: search demo + business dashboard (6 pages)
 ├── docker/                            <- API + Qdrant + Streamlit (+ Prometheus + Grafana)
-├── tests/                             <- 87 pytest tests, run by GitHub Actions on every push
+├── tests/                             <- 100 pytest tests, run by GitHub Actions on every push
 ├── docs/
 │   ├── API.md, openapi.json           <- API reference
 │   ├── BUILD_PLAN.md                  <- rebuild plan and results per phase

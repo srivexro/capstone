@@ -68,6 +68,6 @@ over-long query with a clear message. Show it in the API docs tab if asked.
 
 - Don't read from the screen. Say the point, then let the screen show it.
 - Don't type long queries live; typos you didn't plan are distracting (unless that's the point).
-- Don't say the system "increases sales by 25%". Say "the simulation shows +2.36 points of conversion, and it pays
+- Don't say the system "increases sales by 25%". Say "the simulation shows +2.37 points of conversion, and it pays
   back if even 1/40 of that is real".
 - Don't hide the limitations. If asked, say plainly that shopper behaviour is simulated.

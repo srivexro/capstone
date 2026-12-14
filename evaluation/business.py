@@ -104,7 +104,8 @@ def roi_table(delta_conversion, aov_usd, assumptions=ASSUMPTIONS, scenarios=SCEN
         months = np.arange(1, a["horizon_months"] + 1)
         npv = float(np.sum(net_monthly / (1 + r_m) ** months) - a["build_cost_usd"])
         first_year_cost = a["build_cost_usd"] + 12 * a["monthly_run_cost_usd"]
-        roi_12m = (12 * contribution - first_year_cost) / first_year_cost
+        # no cost at all (possible in the dashboard calculator): the return is unbounded, not a crash
+        roi_12m = (12 * contribution - first_year_cost) / first_year_cost if first_year_cost > 0 else np.inf
         rows.append({
             "scenario": name, "realisation_of_offline_lift": s["realisation"],
             "contribution_margin": s["contribution_margin"],

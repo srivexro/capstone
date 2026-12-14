@@ -195,20 +195,32 @@ def glossary_button() -> None:
 
 
 def page_header(title: str, lede: str, badge: str | None = None, badge_color: str = "blue",
-                badge_icon: str | None = None, show_detail_switch: bool = True) -> None:
-    """Badge (what kind of data this is), glossary and detail switch, title, and the page's question."""
-    left, mid, right = st.columns([5, 1.25, 1.25], vertical_alignment="center")
+                badge_icon: str | None = None, show_detail_switch: bool = True,
+                detail_adds: str | None = None) -> None:
+    """Badge (what kind of data this is), glossary and detail switch, title, and the page's question.
+
+    detail_adds: what Detailed view adds on this page, shown under the title while it is on, so the reader sees
+    the switch take effect even when the extra charts are further down the page."""
+    # Switch and glossary sit in a right-aligned row sized to its content, so the switch label is never cut
+    # short ("Detailed ...") on a narrow window, as it was in fixed-width columns.
+    left, right = st.columns([1, 1], vertical_alignment="center")
     with left:
         if badge:
             st.badge(badge, color=badge_color, icon=badge_icon)
-    with mid:
+    with right.container(horizontal=True, horizontal_alignment="right", vertical_alignment="center", gap="medium"):
         if show_detail_switch:
-            st.toggle("Detailed view", value=detailed(), key="_detail_toggle", on_change=_sync_detail,
-                      help="Shows the technical charts, tables and terms used in the viva.")
-    with right:
+            # The switch is keyed only (no value=): passing value= as well gives the widget a new identity each
+            # time it flips, and a click that arrives while the page is still redrawing is then lost. Its state
+            # is dropped on pages without the switch, so it is seeded again from the lasting _detailed flag.
+            if "_detail_toggle" not in st.session_state:
+                st.session_state._detail_toggle = detailed()
+            st.toggle("Detailed view", key="_detail_toggle", on_change=_sync_detail,
+                      help="Shows the technical charts, tables and terms used in the viva.", width="content")
         glossary_button()
     st.title(title, anchor=False)
     st.markdown(f'<p class="lede">{_md(lede)}</p>', unsafe_allow_html=True)
+    if show_detail_switch and detailed() and detail_adds:
+        st.info(f"**Detailed view is on.** {detail_adds}", icon=":material/tune:")
 
 
 def section(title: str, caption: str | None = None) -> None:

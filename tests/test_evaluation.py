@@ -98,6 +98,14 @@ def test_roi_with_no_lift_never_pays_back():
     assert (roi["roi_12_months_pct"] == -100).all()
 
 
+def test_roi_with_no_costs_does_not_crash():
+    """The dashboard calculator lets both costs go to $0."""
+    a = dict(business.ASSUMPTIONS, build_cost_usd=0, monthly_run_cost_usd=0)
+    roi = business.roi_table(delta_conversion=0.0236, aov_usd=30, assumptions=a)
+    assert (roi["payback_months"] == 0).all() and (roi["roi_12_months_pct"] == np.inf).all()
+    assert business.break_even_lift(30, 0.12, 12, a) == 0
+
+
 def test_cohen_kappa():
     from evaluation.label_check import cohen_kappa
     assert cohen_kappa([0, 1, 2, 2], [0, 1, 2, 2], [0, 1, 2]) == pytest.approx(1.0)

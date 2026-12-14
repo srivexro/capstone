@@ -200,16 +200,16 @@ about 15.5% and 18% (random variation), which the report states as a range.
   p = 0.04). Held-out synonyms stay the weakest family (nDCG 0.17).
 - Business KPIs on the logged traffic (calibrated click model): CTR 57.8% → 69.0%, bounce 42.2% → 31.0%,
   conversion 9.6% → 12.0%, zero results on answerable queries 11.6% → 0.4%.
-- Model metrics: intent macro F1 0.93 (accuracy 98.3%), typo accuracy 94.9%. The macro F1 is pulled down by help
+- Model metrics: intent macro F1 0.93 (accuracy 98.3%), typo accuracy 95.1%. The macro F1 is pulled down by help
   questions: the model alone recognises 6 of the 11 in its test set ("track package" and "delivery time" are
   missed); the rule layer catches them, so the pipeline still routes 97% of help questions.
 - AI label check (Claude, 150 queries, 540 product judgements + 33 empty pages): agreement with the oracle on
   relevant vs. not 94% (Cohen's κ 0.59), on the three grades 81% (κ 0.32); κ is held down by the high share of
   relevant results. Disagreements (`docs/label_check/disagreements.md`) show the oracle's weak spot: word
   matches with the wrong meaning (a VR headset for "blue headset", an AirPods case for "phone case").
-- ROI (USD, average order $29.53, simulated lift 2.36 pp, realisation 10/25/50%): payback 2.6 / 0.6 / 0.2 months,
-  12-month ROI 179% / 945% / 2,513% (Conservative / Base / Optimistic). Lead with break-even: the system pays
-  for itself within 12 months with a 0.06 pp conversion lift (Base), against 2.36 pp simulated.
+- ROI (USD, average order $29.53, simulated lift 2.37 pp, realisation 10/25/50%): payback 2.6 / 0.6 / 0.2 months,
+  12-month ROI 180% / 950% / 2,525% (Conservative / Base / Optimistic). Lead with break-even: the system pays
+  for itself within 12 months with a 0.06 pp conversion lift (Base), against 2.37 pp simulated.
 
 ### Catalog corrections (after Phase 5)
 - Amazon's "Cell Phones & Accessories" holds no phones, so it is shown as **Phone Accessories**

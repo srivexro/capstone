@@ -5,7 +5,7 @@ monthly_run_cost_usd,5000.0
 discount_rate_annual,0.1
 horizon_months,36.0
 "average_order_value_usd (median price of purchased products, click logs)",29.53
-simulated_conversion_lift_pp,2.36
+simulated_conversion_lift_pp,2.37
 Conservative: realisation,0.1
 Conservative: contribution_margin,0.08
 Base: realisation,0.25

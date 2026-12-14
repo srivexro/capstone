@@ -77,7 +77,7 @@ all its costs within a year if conversion rises by just 0.056 percentage points,
 
 ```mermaid
 flowchart LR
-    S["Spelling accuracy 94.9%"] --> Z["Fewer empty pages"]
+    S["Spelling accuracy 95.1%"] --> Z["Fewer empty pages"]
     I["Intent F1 0.93"] --> HQ["Help questions answered"]
     I --> FP["Better filters"]
     N["nDCG 0.86, precision 0.92"] --> CTR["More clicks"]

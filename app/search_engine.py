@@ -74,6 +74,9 @@ GENDER_WORDS = {"men": "men", "mens": "men", "man": "men", "male": "men", "boys"
                 "female": "women", "girls": "women"}
 COLOR_ALIASES = {"gray": "grey", "multicolor": "multicolour", "maroon": "burgundy", "wine": "burgundy",
                  "cream": "ivory", "charcoal": "grey"}
+# Grammar words never meant as a correction ("wath" is "watch", not "with"). Unlike STOPWORDS this leaves
+# out words a shopper does misspell on purpose: "dollars", "good", "cheap".
+FILLER_WORDS = {"a", "an", "and", "for", "i", "in", "me", "my", "of", "on", "some", "the", "to", "with"}
 STOPWORDS = {"for", "with", "and", "the", "of", "in", "a", "an", "to", "on", "best", "new", "buy",
              "cheap", "online", "latest", "good", "top", "price", "dollars", "dollar", "usd", "bucks",
              "me", "my", "i", "some"}
@@ -542,7 +545,10 @@ class SearchEngine:
             return tok, None
         if tok in common_english_words():
             return tok, None
-        hits = self.sym_spell.lookup(tok, Verbosity.TOP, max_edit_distance=self._max_ed(tok))
+        # A shopper never misspells a filler word on purpose, so "wath" means "watch", not "with" (filler
+        # words are frequent in titles and would otherwise win). Closest candidates, best count first.
+        hits = [h for h in self.sym_spell.lookup(tok, Verbosity.CLOSEST, max_edit_distance=self._max_ed(tok))
+                if h.term not in FILLER_WORDS]
         if hits and hits[0].distance <= 1:
             return hits[0].term, "spelling"
         if tok in self.glued_brands:                 # multi-word brand typed without spaces
@@ -592,6 +598,8 @@ class SearchEngine:
         if m:
             c.price_min = float(m.group(1))
             text = text.replace(m.group(0), " ")
+        if c.price_min is not None and c.price_max is not None and c.price_min > c.price_max:
+            c.price_min, c.price_max = c.price_max, c.price_min      # "between 100 and 10"
 
         for b, pattern in self._brand_res:
             if pattern.search(text):
@@ -602,7 +610,7 @@ class SearchEngine:
         for col in self.color_words:                     # multi-word colours first ("rose gold")
             if re.search(rf"\b{re.escape(col)}\b", text):
                 c.color = COLOR_ALIASES.get(col, col)
-                text = re.sub(rf"\b{re.escape(col)}\b", " ", text, count=1)
+                text = re.sub(rf"\b{re.escape(col)}\b", " ", text)      # every repeat: "black black"
                 break
 
         core = []
@@ -872,6 +880,10 @@ class SearchEngine:
         }
         if pq.intent == "non_product_service_query":
             base.update(redirect=pq.route, zero_result_reason="service_query")
+            return base
+        if not pq.core_tokens and not any(pq.constraints.as_dict().values()):
+            # nothing to search for ("the", "$$$", emoji): an empty page that says so, not the whole catalog
+            base.update(zero_result_reason="no_search_terms")
             return base
 
         # Constraints are enforced as filters, so the dense model only has to match the *product*

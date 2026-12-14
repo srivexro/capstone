@@ -28,7 +28,7 @@ Q1 to Q5 and Q67 to Q73.
 | 24.5% to 1.1% | empty pages for products the shop sells |
 | 80% | unsold products answered "not sold here" |
 | 28.8 ms | 95 of 100 searches answered within, in Docker (target 30) |
-| 9.6% to 11.96% | conversion, simulated |
+| 9.6% to 11.97% | conversion, simulated |
 | 0.056 points | the conversion rise that pays for a year of costs (Base case) |
 
 ## One-week study plan

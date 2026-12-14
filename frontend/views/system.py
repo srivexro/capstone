@@ -11,7 +11,8 @@ from common import (API_URL, PUBLIC_API_URL, api_health, detailed, load_csv, not
 page_header("Under the hood",
             "Is the search service running, is it fast enough, and how is it built? Live status comes from the "
             "running service; the model checks come from the offline tests.",
-            badge="Live API + offline checks", badge_color="green", badge_icon=":material/monitor_heart:")
+            badge="Live API + offline checks", badge_color="green", badge_icon=":material/monitor_heart:",
+            detail_adds="Adds the models in use, speed in detail and each model's own test results.")
 
 # ----------------------------------------------------------------------------- live status
 section("Live status")

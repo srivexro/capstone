@@ -101,3 +101,15 @@ def test_empty_and_noise_queries_do_not_crash(engine):
     for q in ["", "   ", "!!!", "a", "1234567"]:
         r = engine.search(q)
         assert isinstance(r["products"], list)
+
+
+@pytest.mark.parametrize("query", ["the", "a", "$$$", "\U0001F600", "for the"])
+def test_query_with_nothing_to_search_shows_no_products(engine, query):
+    """No product words, brand, colour or price: say so rather than list the catalog."""
+    r = engine.search(query)
+    assert r["result_count"] == 0 and r["zero_result_reason"] == "no_search_terms"
+
+
+def test_repeated_colour_still_finds_products(engine):
+    r = engine.search("black black backpack")
+    assert r["result_count"] > 0 and r["constraints"]["color"] == "black"

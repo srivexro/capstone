@@ -140,7 +140,8 @@ class SearchResponse(BaseModel):
     recovery_applied: bool = Field(description="True if a strict keyword engine would have returned "
                                                "nothing for this query but the pipeline found results")
     recovery_steps: List[str]
-    zero_result_reason: Optional[str] = Field(description="'service_query' or 'out_of_catalog'")
+    zero_result_reason: Optional[str] = Field(
+        description="'service_query', 'out_of_catalog' or 'no_search_terms' (nothing to search for, e.g. \"the\")")
     redirect: Optional[str] = Field(description="Help-centre route for service queries")
     result_count: int
     products: List[ProductOut]
@@ -189,12 +190,14 @@ SEARCH_RESPONSES = {
 def search_get(query: str = Query(..., min_length=1, max_length=200, openapi_examples=QUERY_EXAMPLES,
                                   description="Raw query as the shopper typed it"),
                top_k: int = Query(10, ge=1, le=50, description="Maximum number of products to return")):
-    """Runs the full pipeline. A query can end in one of three ways:
+    """Runs the full pipeline. A query can end in one of four ways:
 
     - **products**: `result_count > 0`. `corrections` and `relaxed_constraints` say whether the query was
       corrected or a filter had to be dropped to avoid an empty page.
     - **help redirect**: `zero_result_reason = "service_query"`, `redirect` holds the help-centre route.
     - **not sold here**: `zero_result_reason = "out_of_catalog"`; the query is logged as unmet demand.
+    - **nothing to search for**: `zero_result_reason = "no_search_terms"` ("the", "$$$"): no product words,
+      brand, colour or price.
     """
     return _search(query, top_k)
 
