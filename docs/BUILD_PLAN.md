@@ -1,6 +1,6 @@
 # Build plan: rebuilding the capstone on the Amazon US 2023 dataset
 
-**Status**: plan v2, approved; Phases 0–7 done (v2 changes: no Power BI, a derived description field to meet the
+**Status**: plan v2, approved; all phases (0–8) done (v2 changes: no Power BI, a derived description field to meet the
 "Title, Description, Category" requirement, the 150-query check labelled by AI, F1 reported explicitly)
 **Goal**: the same system as today (it already meets every requirement of Problem Statement 13), rebuilt on a
 real product catalog. The team ends up with study material so all three members can explain every part in the viva.
@@ -307,6 +307,22 @@ Teaching sessions with me, after the pack is written:
 - Run the notebook end to end, run the Docker stack, and check latency on Docker.
 - Check every number in the reports against `outputs/`.
 - **(YOU)** Final review, then merge into `main` and push.
+
+**Done.** Results:
+- 100 tests pass (13 added for the fixes below). The notebook runs end to end with no errors and 11 charts.
+- Docker stack: all five containers healthy, live API answers checked, Prometheus collecting and the Grafana
+  dashboard loaded. p95 28.7 ms at 10 searches a second against the 30 ms target (about 32 ms when sent as fast as
+  possible right after start-up).
+- No secrets in the repository; the largest file is `data/products.csv` (6.8 MB). Grafana's default `admin`/`admin`
+  password is for local use only.
+- Bugs found and fixed during the final check: Detailed view changed little that was visible (now says what it
+  adds, and Missed searches has its own detail); its label was cut short on narrow windows; spelling correction
+  turned typos into filler words ("wath" to "with"); queries with nothing to search for ("the") listed random
+  products; a reversed price range dropped the filter; a repeated colour emptied the results; the payback
+  calculator crashed with zero costs.
+- Evaluation re-run after the spelling fix: ranking quality unchanged; typo accuracy 95.1%, simulated conversion
+  11.97%, Base ROI 950%. Every report and guide updated to match.
+- Merged into `main` (fast-forward) and pushed.
 
 ## 5. Risks and how we handle them
 
