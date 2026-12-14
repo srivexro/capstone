@@ -17,3 +17,6 @@ models/embeddings/
 docs/BUILD_PLAN.md
 docs/review/
 docs/learning/
+
+# Final report build (contains student names and enrolment numbers)
+report_build/

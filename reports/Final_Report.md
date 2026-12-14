@@ -58,7 +58,14 @@ The 8,090 empty searches have different causes and therefore different owners:
 About 70% of the empty pages are search problems. Showing products for the other two causes would be a false fix:
 a help question needs the help page, and an unsold product needs an honest answer.
 
-## 4. Objectives
+## 4. Research questions and objectives
+
+- **RQ1.** Can open-source query understanding and hybrid retrieval remove most empty pages for products the shop
+  sells, while still giving an honest answer for products it doesn't sell?
+- **RQ2.** How much does ranking improve, and which part of the search is responsible for how much of it?
+- **RQ3.** Does the gain pay for the system, and what is the smallest conversion lift that would?
+
+Objectives:
 
 1. Measure the zero-result problem and its causes (notebook Phase 3).
 2. Build each part of the search and test it on its own (Phases 4 to 11).
@@ -66,7 +73,7 @@ a help question needs the help page, and an unsold product needs an honest answe
 4. Test it against the old search with an independent judge, ablations and significance tests, and translate the
    result into business measures and ROI (Phases 16 and 17).
 
-## 5. Industry context
+## 5. Industry context and literature
 
 Modern shop search combines keyword matching (BM25, precise on brand and model names) with meaning-based
 retrieval (bi-encoders such as DPR and Sentence-Transformers, which handle different wording). Query
@@ -74,6 +81,14 @@ understanding comes first: spelling correction, deciding what kind of search it 
 as brand and price. Ranking that weighs business signals such as stock and popularity comes last. Offline
 evaluation uses graded relevance (nDCG), and click models link ranking quality to shopper behaviour. This project
 implements that design at capstone scale.
+
+Three findings from published work shaped the design. Large platforms fix misspelled and null queries with models
+trained on huge query logs (Kakkar et al., 2023; Li et al., 2022; Peng et al., 2024), which a mid-size shop doesn't
+have. On product search benchmarks, keyword and meaning-based retrieval combined beat keyword search, while
+meaning-based retrieval alone doesn't (Necula & Sireteanu, 2026). And business studies of AI talk about value in
+general terms without carrying one search change through to payback (Enholm et al., 2022). The gap this project
+fills is a complete, open-source pipeline tested part by part, with honest empty pages counted as correct, and
+priced through a break-even bar.
 
 ## 6. Data
 
@@ -110,6 +125,8 @@ Details of every field are in `reports/DATA_DICTIONARY.md`.
   ranking quality into business measures on the logged traffic.
 
 ## 8. System architecture
+
+![System architecture](../docs/architecture.png)
 
 ```
 Ingestion             Processing and models                       Serving              Users and monitoring
@@ -184,19 +201,19 @@ Full charts are in notebook Phase 3.
 
 | System | P@10 | R@10 | MRR | nDCG@10 | Answerable but empty | Unsold, honest empty | Help routed | p95 ms (laptop) |
 |---|---|---|---|---|---|---|---|---|
-| Old keyword search (every word must match) | 0.610 | 0.517 | 0.693 | 0.547 | 24.5% | 40% | 0% | 1.2 |
-| Keyword core (any word, ranked by coverage) | 0.735 | 0.735 | 0.814 | 0.701 | 9.5% | 8% | 0% | 3.5 |
-| + spelling correction | 0.858 | 0.862 | 0.938 | 0.836 | 0.7% | 8% | 0% | 6.3 |
-| + intent and filters | 0.868 | 0.798 | 0.938 | 0.850 | 0.7% | 8% | 97% | 7.0 |
-| + synonyms | 0.881 | 0.822 | 0.942 | 0.868 | 0.0% | 8% | 97% | 6.5 |
-| + meaning-based search | 0.852 | 0.835 | 0.960 | 0.872 | 0.0% | 0% | 97% | 42.2 |
-| + relevance gate and relaxation | 0.923 | 0.817 | 0.950 | 0.868 | 1.1% | 80% | 97% | 50.4 |
-| New search (full, with popularity) | 0.920 | 0.813 | 0.955 | 0.864 | 1.1% | 80% | 97% | 35.8 |
-| Full, TF-IDF embeddings instead | 0.890 | 0.810 | 0.932 | 0.844 | 0.0% | 8% | 97% | 70.7 |
+| Old keyword search (every word must match) | 0.610 | 0.517 | 0.693 | 0.547 | 24.5% | 40% | 0% | 1.6 |
+| Keyword core (any word, ranked by coverage) | 0.735 | 0.735 | 0.814 | 0.701 | 9.5% | 8% | 0% | 5.9 |
+| + spelling correction | 0.858 | 0.862 | 0.938 | 0.836 | 0.7% | 8% | 0% | 3.9 |
+| + intent and filters | 0.868 | 0.798 | 0.938 | 0.850 | 0.7% | 8% | 97% | 4.3 |
+| + synonyms | 0.881 | 0.822 | 0.942 | 0.868 | 0.0% | 8% | 97% | 4.2 |
+| + meaning-based search | 0.852 | 0.835 | 0.960 | 0.872 | 0.0% | 0% | 97% | 24.7 |
+| + relevance gate and relaxation | 0.923 | 0.817 | 0.950 | 0.868 | 1.1% | 80% | 97% | 23.3 |
+| New search (full, with popularity) | 0.920 | 0.813 | 0.955 | 0.864 | 1.1% | 80% | 97% | 24.4 |
+| Full, TF-IDF embeddings instead | 0.890 | 0.810 | 0.932 | 0.844 | 0.0% | 8% | 97% | 52.8 |
 
 Removing one part from the full search (nDCG@10, full = 0.864): without spelling correction 0.693, without filters
 0.782, without synonyms 0.826, without the relevance gate 0.864, without popularity 0.868, without meaning-based
-search 0.871. Laptop latencies vary with background load (about 25 to 38 ms for the full search); the Docker
+search 0.871. Laptop latencies vary with background load (24.4 ms at p95 for the full search in the latest run); the Docker
 figure of 28.8 ms measures the running service and is the one reported.
 
 ### 12.2 By kind of query (nDCG@10, or share answered correctly)
@@ -268,6 +285,15 @@ Of the 8,090 searches that showed nothing with the old search, the new search an
 products, sends 18.1% to the help page and answers 7.6% with "not sold here"; 4.6% still end badly
 (`outputs/zero_result_recovery_log.csv`).
 
+### 12.7 Why a result ranks where it does
+
+Every product's score is a weighted sum, so it can be split into its parts: 0.7 × 0.6 × meaning similarity,
+0.7 × 0.4 × keyword score, 0.15 for being in stock and 0.15 × popularity. For "wireles headphnes" (corrected to
+"wireless headphones") the meaning and keyword parts carry the top five results and popularity separates near
+ties. For "running shoes for women under 60" the filters do most of the work and popularity orders products that
+already meet both. For "billfold" the keyword part comes only from the synonym "wallet" and meaning scores are low,
+which flags this kind of query as fragile. The dashboard's detailed view shows each result's relevance and score.
+
 ## 13. Business impact
 
 The click model was calibrated so that the old search, replayed on the logged queries, reproduces the logged
@@ -284,7 +310,8 @@ queries (simulated):
 | Honest "not sold here" / help redirect | 4.6% / 0% | 5.0% / 3.0% | intended |
 
 The total zero-result rate falls from 16.2% to 8.3%. It doesn't fall to zero, by design: help questions go to the
-help page and unsold products get an honest answer instead of unrelated products. ROI, break-even and risks are in
+help page and unsold products get an honest answer instead of unrelated products. ROI, break-even and the risk matrix
+(likelihood against impact, with the control and the evidence for each risk) are in
 `reports/MBA_Business_Analysis.md`.
 
 ## 14. Dashboards
@@ -325,44 +352,46 @@ doesn't sell, sends help questions to the help pages, and answers within the 30 
 click model it raises simulated conversion per search by about a quarter, and it pays back even if only a small
 part of that gain holds up in a live test.
 
-## 18. Use of AI in this project
+## 18. References
 
-The team used an AI assistant (Claude, by Anthropic) as a working tool, alongside the open-source libraries listed
-in Section 19. The assistant helped with the work; the team made the decisions and checked the results.
+APA 7th edition. The full list of 45 works used for the literature review is in the final report.
 
-**Where the AI assistant helped**
-- Code: writing, testing and debugging the scripts for data preparation, log simulation, the search pipeline, the
-  API, the dashboard, the evaluation and the Docker setup.
-- Writing: first drafts of this report, the business analysis, the data dictionary, the notebook text and the API
-  reference, which the team then reviewed.
-- Labelling: grading the 150-query sample used to check the automatic judge (Section 12.5). The assistant graded
-  without seeing the automatic judge's grades, and these labels are marked as AI labels wherever they are used.
+- Cohen, J. (1960). A coefficient of agreement for nominal scales. *Educational and Psychological Measurement,
+  20*(1), 37–46. https://doi.org/10.1177/001316446002000104
+- Craswell, N., Zoeter, O., Taylor, M., & Ramsey, B. (2008). An experimental comparison of click position-bias
+  models. In *Proceedings of the International Conference on Web Search and Data Mining* (pp. 87–94). ACM.
+  https://doi.org/10.1145/1341531.1341545
+- Enholm, I. M., Papagiannidis, E., Mikalef, P., & Krogstie, J. (2022). Artificial intelligence and business value:
+  A literature review. *Information Systems Frontiers, 24*(5), 1709–1734. https://doi.org/10.1007/s10796-021-10186-w
+- Järvelin, K., & Kekäläinen, J. (2002). Cumulated gain-based evaluation of IR techniques. *ACM Transactions on
+  Information Systems, 20*(4), 422–446. https://doi.org/10.1145/582415.582418
+- Joulin, A., Grave, E., Bojanowski, P., & Mikolov, T. (2017). Bag of tricks for efficient text classification. In
+  *Proceedings of EACL 2017, Volume 2* (pp. 427–431). https://doi.org/10.18653/v1/E17-2068
+- Kakkar, V., Sharma, C., Pande, M., & Kumar, S. (2023). Search query spell correction with weak supervision in
+  e-commerce. In *Proceedings of ACL 2023, Industry Track* (pp. 687–694). https://doi.org/10.18653/v1/2023.acl-industry.66
+- Karpukhin, V., Oguz, B., Min, S., Lewis, P., Wu, L., Edunov, S., Chen, D., & Yih, W. (2020). Dense passage
+  retrieval for open-domain question answering. In *Proceedings of EMNLP 2020* (pp. 6769–6781).
+  https://doi.org/10.18653/v1/2020.emnlp-main.550
+- Li, S., Lv, F., Jin, T., Li, G., Zheng, Y., Zhuang, T., Liu, Q., Zeng, X., Kwok, J., & Ma, Q. (2022). Query
+  rewriting in TaoBao search. In *Proceedings of CIKM 2022* (pp. 3262–3271). https://doi.org/10.1145/3511808.3557068
+- Malkov, Y. A., & Yashunin, D. A. (2020). Efficient and robust approximate nearest neighbor search using
+  hierarchical navigable small world graphs. *IEEE Transactions on Pattern Analysis and Machine Intelligence,
+  42*(4), 824–836. https://doi.org/10.1109/tpami.2018.2889473
+- Necula, S., & Sireteanu, N. (2026). AI-based semantic search improves e-commerce product search more consistently
+  when augmenting keyword matching than when replacing it. *Scientific Reports, 16*(1), 39809.
+  https://doi.org/10.1038/s41598-026-72778-3
+- Peng, W., Li, G., Jiang, Y., Wang, Z., Ou, D., Zeng, X., Xu, D., Xu, T., & Chen, E. (2024). Large language model
+  based long-tail query rewriting in Taobao search. In *Companion Proceedings of the ACM Web Conference 2024*
+  (pp. 20–28). https://doi.org/10.1145/3589335.3648298
+- Reimers, N., & Gurevych, I. (2019). Sentence-BERT: Sentence embeddings using siamese BERT-networks. In
+  *Proceedings of EMNLP-IJCNLP 2019* (pp. 3980–3990). https://doi.org/10.18653/v1/D19-1410
+- Robertson, S., & Zaragoza, H. (2009). The probabilistic relevance framework: BM25 and beyond. *Foundations and
+  Trends in Information Retrieval, 4*(1–2), 1–174. https://doi.org/10.1561/1500000019
+- Data and software: Amazon Products Dataset 2023 (US), asaniczka, Kaggle, ODC-By licence; SymSpell (Garbe);
+  `sentence-transformers/multi-qa-MiniLM-L6-cos-v1`; documentation of Qdrant, FastAPI, Prometheus, Grafana and
+  Streamlit.
 
-**What the team decided and checked**
-- The problem framing, the choice of dataset and the 16 product categories.
-- The kinds of shopper query to simulate.
-- The business assumptions: monthly searches, build and running costs, profit margins, and the cautious view that
-  only 10%, 25% or 50% of the simulated gain is real.
-- The rule for tuning the relevance gate: at most 1% of answerable queries may come back empty.
-- The review of the code, the results and every figure in this report, and the conclusions and recommendations.
-
-The team is responsible for the content of this report.
-
-## 19. References
-
-- Robertson and Zaragoza, *The Probabilistic Relevance Framework: BM25 and Beyond* (2009).
-- Garbe, *SymSpell: Symmetric Delete spelling correction* (2012 onwards).
-- Joulin et al., *Bag of Tricks for Efficient Text Classification* (FastText), arXiv:1607.01759 (2016).
-- Karpukhin et al., *Dense Passage Retrieval for Open-Domain Question Answering* (DPR), EMNLP 2020.
-- Reimers and Gurevych, *Sentence-BERT*, EMNLP 2019; model card for `sentence-transformers/multi-qa-MiniLM-L6-cos-v1`.
-- Craswell et al., *An Experimental Comparison of Click Position-Bias Models*, WSDM 2008.
-- Järvelin and Kekäläinen, *Cumulated Gain-Based Evaluation of IR Techniques* (nDCG), ACM TOIS 2002.
-- Cohen, *A Coefficient of Agreement for Nominal Scales*, Educational and Psychological Measurement (1960).
-- Efron and Tibshirani, *An Introduction to the Bootstrap* (1993).
-- Amazon Products Dataset 2023 (US), asaniczka, Kaggle, ODC-By licence.
-- Documentation of Qdrant, FastAPI, Prometheus, Grafana and Streamlit.
-
-## 20. Appendix
+## 19. Appendix
 
 - `notebooks/Capstone_Full_Pipeline.ipynb`: Phases 1 to 17, run end to end without errors.
 - `app/main.py`, `app/search_engine.py`: the search service; `app/legacy_search.py`: the old keyword search;

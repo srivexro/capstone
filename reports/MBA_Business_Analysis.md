@@ -6,6 +6,9 @@ Dynamic e-commerce search and zero-result query resolution (notebook Phase 17)
 > All figures below are offline estimates, not results of a live test. Every assumption behind a dollar figure is
 > listed in Section 4.2 and in `outputs/roi_assumptions.csv`.
 
+> This analysis answers the third research question of the final report: is the improvement worth its cost, and
+> how large must the real conversion lift be to break even?
+
 ---
 
 ## 1. The business problem
