@@ -1,15 +1,17 @@
 # Dynamic E-Commerce Search & Zero-Result Query Resolution System
-### MBA Business Analytics Capstone — Problem Statement 13
+### MBA Business Analytics Capstone, Problem Statement 13
 
 [![tests](https://github.com/srivexro/capstone/actions/workflows/tests.yml/badge.svg)](https://github.com/srivexro/capstone/actions/workflows/tests.yml)
 
 Shoppers type "lgo under 30", "jblheadphones", "rucksack" or "track my order". A strict keyword search returns
-nothing for a quarter of answerable queries and loses the sale. This project builds a search pipeline that
-corrects, understands and answers those queries in under 30 ms, and measures what that is worth in US dollars.
+nothing for about a quarter of queries the store could have answered, and those shoppers leave. This project
+builds a search pipeline that fixes and answers such queries in under 30 ms, then estimates what that is worth
+in US dollars.
 
-**Data.** 16,000 real products in 16 categories (Amazon's phone category holds only accessories, so it is shown as *Phone Accessories*) from the *Amazon Products Dataset 2023* (Kaggle, asaniczka,
-ODC-By licence). Search and click logs are **simulated** on that catalog (no retailer publishes its logs), so
-every KPI and ROI figure is an offline estimate, labelled as such everywhere.
+**Data.** 16,000 real products in 16 categories from the *Amazon Products Dataset 2023* (Kaggle, asaniczka,
+ODC-By licence). Amazon's phone category holds only accessories, so the app calls it *Phone Accessories*.
+No retailer publishes its search logs, so the search and click logs are **simulated** on this catalog. Every KPI
+and ROI figure is therefore an offline estimate, and the app and docs say so wherever one appears.
 
 ## What's in this project
 
@@ -71,9 +73,10 @@ Reference: [`docs/API.md`](docs/API.md), interactive docs at `http://localhost:8
 pip install -r frontend/requirements.txt
 streamlit run frontend/streamlit_app.py   # http://localhost:8501
 ```
-It calls the API at `SEARCH_API_URL` (default `http://localhost:8000`); without a running API it builds the
-engine in-process. Pages: Search · Business impact (with an ROI what-if calculator) · Search quality ·
-Zero results & demand · System.
+It calls the API at `SEARCH_API_URL` (default `http://localhost:8000`). If no API is running, it builds the
+search engine inside the app instead. Pages: Overview, Try it (old and new search side by side), Money (with a
+payback calculator), Quality, Missed searches and Under the hood. Every page starts in plain language; the
+"Detailed view" switch adds the technical charts and tables, and the Glossary button explains each term.
 
 ### 4. Everything in Docker, with monitoring
 ```bash
@@ -101,7 +104,7 @@ python -m evaluation.label_check score     # AI label agreement
 | Intent classification (FastText) | `fasttext`, quantized model (brands replaced by a placeholder so it generalises) + rules for help questions |
 | Dense (DPR-style) vector search, HuggingFace | Sentence-Transformers `multi-qa-MiniLM-L6-cos-v1` (384-d), hybrid with BM25 and synonyms |
 | Qdrant / Pinecone | Qdrant server in Docker (`QDRANT_HOST`); exact NumPy search locally |
-| FastAPI, sub-30 ms | FastAPI; p95 28.8 ms in Docker with the Qdrant server, ≈ 25 ms in-process on an idle laptop |
+| FastAPI, sub-30 ms | FastAPI; p95 28.8 ms in Docker with the Qdrant server, about 25 ms in-process on an idle laptop |
 | Docker, Grafana | Compose stack with Prometheus + Grafana (provisioned dashboard); Streamlit is the business dashboard |
 
 ## Results (OFFLINE, 327 held-out test queries)
@@ -114,12 +117,14 @@ python -m evaluation.label_check score     # AI label agreement
 | Unsold products given an honest empty page | 40% | **80%** |
 | Help questions routed to a help page | 0% | **97%** |
 
-Replaying all 50,000 logged searches through a click model calibrated to the log: CTR 57.8% → 69.0%,
-conversion 9.6% → 12.0% (SIMULATED). With only 10% / 25% / 50% of that lift assumed to survive a live test,
-payback is 2.6 / 0.6 / 0.2 months; break-even needs a 0.06 pp conversion lift. Details: `docs/BUILD_PLAN.md`.
+We replayed all 50,000 logged searches through a click model calibrated to the log. CTR rose from 57.8% to
+69.0% and conversion from 9.6% to 12.0% (SIMULATED). If only 10%, 25% or 50% of that lift holds up in a live
+test, the system pays back in 2.6, 0.6 or 0.2 months. To break even within a year it needs a conversion lift of
+just 0.06 percentage points. Details are in `docs/BUILD_PLAN.md`.
 
 ## Data and AI disclosure
 
-Catalog: real Amazon US product listings (September 2023), credited above under ODC-By. Search and click logs:
-simulated by `data/generate_search_logs.py`. Relevance for evaluation: an attribute-based oracle, checked against
-relevance labels written by an AI model (Claude) on 150 test queries, disclosed as AI labels, not human ones.
+The catalog is real Amazon US product listings from September 2023, credited above under ODC-By. The search
+and click logs come from `data/generate_search_logs.py`. Relevance in the evaluation is judged by an oracle that
+reads catalog attributes. We checked the oracle against relevance labels an AI model (Claude) wrote for 150 test
+queries; those labels came from AI, not from people.

@@ -1,22 +1,18 @@
 """
-Reference Elasticsearch keyword-search backend for Phase 9 (production deployment).
+Optional Elasticsearch keyword index, a stand-in for the in-process BM25 in `SearchEngine.keyword_search()`.
 
-This is NOT wired into app/main.py by default because this sandbox cannot run an
-Elasticsearch server (no Docker daemon here). It is provided as a drop-in replacement
-for `SearchEngine.keyword_search()` (rank_bm25 substitute) — the BM25 ranking algorithm
-is the same either way; this class simply delegates it to a real ES cluster instead of
-computing it in-process.
+The API does not use it by default: the in-process BM25 (rank_bm25) gives the same ranking without running
+another server. It is here for a deployment that already has an Elasticsearch cluster, which then does the BM25
+scoring instead.
 
-Usage once an Elasticsearch server is available (e.g. via `docker compose --profile
-elasticsearch up`):
+Start Elasticsearch with `docker compose -f docker/docker-compose.yml --profile elasticsearch up`, then:
 
     from app.search_engine_elasticsearch import ElasticsearchKeywordIndex
     es_index = ElasticsearchKeywordIndex(host="http://elasticsearch:9200")
     es_index.build_index(products_df)
     results = es_index.search("nike running shoes", top_k=10)
 
-Then in SearchEngine, replace the `self.bm25` based `keyword_search()` method's body
-with a call to `es_index.search(...)`.
+To switch the engine over, make `SearchEngine.keyword_search()` call `es_index.search(...)` instead of `self.bm25`.
 """
 from typing import Optional
 import pandas as pd

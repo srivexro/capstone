@@ -12,6 +12,7 @@ FastAPI service in `app/main.py`. Version 3.0.0. Catalog: 16,000 products from t
 |---|---|---|
 | GET | `/search` | Search products (query parameters) |
 | POST | `/search` | Search products (JSON body) |
+| GET | `/search/baseline` | The old keyword search, for side-by-side comparisons |
 | GET | `/health` | Readiness probe |
 | GET | `/metrics` | Prometheus metrics |
 | POST | `/index/rebuild` | Re-embed and re-index the catalog (only when `ENV=dev`) |
@@ -122,6 +123,19 @@ Example of an out-of-catalog answer:
 |---|---|
 | 422 | `query` missing, empty, only whitespace or over 200 characters; `top_k` outside 1–50; malformed JSON body |
 | 503 | The index is still being built (startup takes about 20 seconds with cached embeddings, a few minutes the first time) |
+
+---
+
+## `GET /search/baseline`
+
+The keyword search the store used before: every query word must appear in the product's title, brand or
+category, with no spelling correction or synonyms. The dashboard shows it next to `/search`. It takes the same
+`query` and `top_k` parameters and returns `original_query`, `result_count` (all matches) and `products`.
+
+```bash
+curl "http://localhost:8000/search/baseline?query=lgo%20under%2030"
+# {"original_query": "lgo under 30", "result_count": 0, "products": []}
+```
 
 ---
 

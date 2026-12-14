@@ -1,5 +1,5 @@
 """
-Phase 1 - Build the product catalog from the Amazon US 2023 dataset.
+Phase 1: build the product catalog from the Amazon US 2023 dataset.
 
 Input : data/raw/amazon_products.csv and data/raw/amazon_categories.csv (Kaggle, ODC-By licence;
         see data/raw/README.md for where to download them).

@@ -1,16 +1,14 @@
-# Prometheus scrape configuration for the Dynamic E-Commerce Search & Zero-Result
-# Query Resolution System (Phase 14 — Monitoring).
+# Prometheus scrape configuration for the search API.
 #
-# The FastAPI app exposes a /metrics endpoint via prometheus-fastapi-instrumentator
-# (standard request count / latency histograms) plus three custom business counters
-# defined in app/main.py:
+# The API exposes /metrics through prometheus-fastapi-instrumentator (request counts and latency histograms),
+# plus these counters defined in app/main.py:
 #   - search_requests_total
 #   - search_zero_result_total{reason="service_query"|"out_of_catalog"}
-#   - search_recovery_applied_total   (searches a strict keyword engine would have failed)
+#   - search_recovery_applied_total   (searches the old keyword search would have failed)
 #   - search_intent_total{intent=...}
-#   - search_engine_latency_seconds   (histogram, 30 ms SLO)
+#   - search_engine_latency_seconds   (histogram; the target is 30 ms)
 #
-# From these, Grafana computes:
+# Grafana computes from them:
 #   zero_result_rate = sum(rate(search_zero_result_total[5m])) / sum(rate(search_requests_total[5m]))
 #   recovered_share  = sum(rate(search_recovery_applied_total[5m])) / sum(rate(search_requests_total[5m]))
 

@@ -1,5 +1,5 @@
 """
-Phase 2 - Simulated search behaviour on the real catalog.
+Phase 2: simulated search behaviour on the real catalog.
 
 No retailer publishes its search logs, so we simulate them. The simulation is built from the real
 catalog (data/products.csv) and every number that matters for the business case *emerges* from it

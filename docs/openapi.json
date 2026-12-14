@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Dynamic E-Commerce Search & Zero-Result Query Resolution API",
-    "description": "\nProduct search that turns misspelled, glued, colloquial or constraint-laden queries into relevant\nresults, and answers honestly when it can't.\n\n**Pipeline**: normalize \u2192 SymSpell spelling correction and word segmentation \u2192 intent\n(FastText + rules; help questions get a `redirect`) \u2192 brand / colour / gender / price filters \u2192\nhybrid retrieval (Sentence-Transformers in Qdrant + BM25 with synonyms) \u2192 relevance gate \u2192\nfilter relaxation or an `out_of_catalog` answer \u2192 ranking.\n\nEvery response explains what happened: `corrections`, `intent`, `constraints`,\n`relaxed_constraints`, `recovery_steps`, `zero_result_reason`, `redirect`.\n\nCatalog: 16,000 real products from the Amazon US 2023 dataset (16 categories, ODC-By licence); search and click logs are simulated (MBA capstone, Problem Statement 13).\n",
+    "description": "\nProduct search for queries with typos, words stuck together, everyday words or filters such as a price\nlimit. When the store doesn't sell what was asked for, it says so instead of showing unrelated products.\n\n**Pipeline**: normalize \u2192 SymSpell spelling correction and word segmentation \u2192 intent\n(FastText + rules; help questions get a `redirect`) \u2192 brand / colour / gender / price filters \u2192\nhybrid retrieval (Sentence-Transformers in Qdrant + BM25 with synonyms) \u2192 relevance gate \u2192\nfilter relaxation or an `out_of_catalog` answer \u2192 ranking.\n\nEvery response explains what happened: `corrections`, `intent`, `constraints`,\n`relaxed_constraints`, `recovery_steps`, `zero_result_reason`, `redirect`.\n\nCatalog: 16,000 real products from the Amazon US 2023 dataset (16 categories, ODC-By licence); search and click logs are simulated (MBA capstone, Problem Statement 13).\n",
     "version": "3.0.0"
   },
   "paths": {
@@ -164,6 +164,63 @@
         }
       }
     },
+    "/search/baseline": {
+      "get": {
+        "tags": [
+          "search"
+        ],
+        "summary": "Old keyword search, for comparison",
+        "description": "The keyword search the store used before: every query word must appear in the product's title, brand\nor category, with no spelling correction or synonyms. The dashboard shows it next to `/search`.",
+        "operationId": "search_baseline_search_baseline_get",
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200,
+              "description": "Raw query as typed",
+              "title": "Query"
+            },
+            "description": "Raw query as typed"
+          },
+          {
+            "name": "top_k",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "description": "Maximum number of products to return",
+              "default": 10,
+              "title": "Top K"
+            },
+            "description": "Maximum number of products to return"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaselineResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input: empty or whitespace query, query over 200 characters, top_k outside 1-50"
+          },
+          "503": {
+            "description": "Search index not ready yet (startup still running)"
+          }
+        }
+      }
+    },
     "/index/rebuild": {
       "post": {
         "tags": [
@@ -190,6 +247,93 @@
   },
   "components": {
     "schemas": {
+      "BaselineProduct": {
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "title": "Product Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "brand": {
+            "type": "string",
+            "title": "Brand"
+          },
+          "price": {
+            "type": "number",
+            "title": "Price"
+          },
+          "in_stock": {
+            "type": "integer",
+            "title": "In Stock"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          },
+          "product_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "product_id",
+          "title",
+          "category",
+          "brand",
+          "price",
+          "in_stock"
+        ],
+        "title": "BaselineProduct"
+      },
+      "BaselineResponse": {
+        "properties": {
+          "original_query": {
+            "type": "string",
+            "title": "Original Query"
+          },
+          "result_count": {
+            "type": "integer",
+            "title": "Result Count",
+            "description": "How many products the old search matched in total"
+          },
+          "products": {
+            "items": {
+              "$ref": "#/components/schemas/BaselineProduct"
+            },
+            "type": "array",
+            "title": "Products"
+          }
+        },
+        "type": "object",
+        "required": [
+          "original_query",
+          "result_count",
+          "products"
+        ],
+        "title": "BaselineResponse"
+      },
       "ProductOut": {
         "properties": {
           "product_id": {

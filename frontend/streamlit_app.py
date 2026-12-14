@@ -2,8 +2,8 @@
 
     streamlit run frontend/streamlit_app.py
 
-Pages: shopper search demo (calls the FastAPI service), business impact + ROI calculator,
-search-quality evaluation, zero-result / unmet-demand insights, system status.
+Pages: overview, search demo (calls the FastAPI service), money (business impact and ROI),
+search quality, missed searches (zero results and unmet demand), and the system underneath.
 """
 import os
 import sys
@@ -12,20 +12,18 @@ import streamlit as st
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-st.set_page_config(page_title="Smart Search · Capstone", page_icon="🔎", layout="wide")
+from common import footer, inject_css  # noqa: E402
 
-pages = {
-    "Shop": [st.Page("views/search.py", title="Search", icon="🔎", default=True)],
-    "Dashboard": [
-        st.Page("views/business.py", title="Business impact", icon="📈"),
-        st.Page("views/evaluation.py", title="Search quality", icon="🎯"),
-        st.Page("views/demand.py", title="Zero results & demand", icon="📦"),
-        st.Page("views/system.py", title="System", icon="⚙️"),
-    ],
-}
-nav = st.navigation(pages)
-with st.sidebar:
-    st.caption("Problem Statement 13: dynamic e-commerce search and zero-result query resolution. "
-               "Catalog: 16,000 real products from the Amazon US 2023 dataset (ODC-By). Search and click "
-               "logs are simulated, so dashboard KPIs are offline estimates, not live results.")
+st.set_page_config(page_title="Smart Search · Capstone", page_icon=":material/search:", layout="wide")
+inject_css()
+
+nav = st.navigation([
+    st.Page("views/overview.py", title="Overview", icon=":material/home:", default=True),
+    st.Page("views/search.py", title="Try it", icon=":material/search:"),
+    st.Page("views/business.py", title="Money", icon=":material/payments:"),
+    st.Page("views/evaluation.py", title="Quality", icon=":material/target:"),
+    st.Page("views/demand.py", title="Missed searches", icon=":material/search_off:"),
+    st.Page("views/system.py", title="Under the hood", icon=":material/dns:"),
+], position="top")
 nav.run()
+footer()

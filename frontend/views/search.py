@@ -1,37 +1,37 @@
-"""Shopper-facing search demo: results plus a transparent view of what the pipeline did."""
+"""Search demo: what the new search did with the query, step by step, and its results next to the old search's."""
 import html
 
 import pandas as pd
 import requests
 import streamlit as st
 
-from common import API_URL, search
+from common import API_URL, detailed, page_header, search, search_old
 
 EXAMPLES = [
-    "lgo under 30", "jblheadphones", "black backpack for men", "running shoes between 50 and 100",
-    "rucksack", "sneakers for women", "skincare", "track my order", "lawn mower",
+    "lgo under 30", "jblheadphones", "wathc", "rucksack", "black backpack for men",
+    "running shoes between 50 and 100", "track my order", "iphone", "lawn mower",
 ]
-
 HELP_PAGES = {
     "/help/orders": "Track or cancel an order", "/help/refunds": "Refund status",
     "/help/returns": "Returns & return policy", "/help/payments": "Payments, cards & gift cards",
     "/help/delivery": "Shipping & delivery", "/help/exchange": "Exchanges",
     "/help/account": "Account & sign-in", "/help/contact": "Contact customer service",
 }
+INTENTS = {"product_search": "a product", "attribute_search": "a product with a colour or gender",
+           "brand_search": "a brand", "price_filter": "a product with a price limit",
+           "non_product_service_query": "a customer-service question"}
+FILTER_NAMES = {"price_max": "under $", "price_min": "over $", "brand": "brand: ", "color": "colour: ",
+                "gender": "for: "}
+e = html.escape
 
-st.title("Product search")
-st.caption("Type the way shoppers do: typos, words stuck together, everyday words, price limits. "
-           "Catalog: 16,000 Amazon US products in 16 categories.")
+page_header("Try the search",
+            "Type a query the way a shopper would, typos included. The strip below shows what the new search did "
+            "with it, and the two columns compare its results with the old search.",
+            badge="Live demo · 16,000 Amazon US products", badge_icon=":material/storefront:")
 
 if "q" not in st.session_state:
     st.session_state.q = EXAMPLES[0]
 
-
-with st.form("search", border=False):
-    c1, c2, c3 = st.columns([6, 1.3, 1])
-    query = c1.text_input("Search", key="q", label_visibility="collapsed", placeholder="Search for products")
-    top_k = c2.selectbox("Results", [5, 10, 20], index=1, label_visibility="collapsed")
-    c3.form_submit_button("Search", type="primary", use_container_width=True)
 
 def _pick():
     if st.session_state.example:
@@ -39,96 +39,116 @@ def _pick():
     st.session_state.example = None
 
 
-st.pills("Try", EXAMPLES, key="example", on_change=_pick)
+with st.form("search", border=False):
+    c1, c2, c3 = st.columns([7, 1.4, 1.2], vertical_alignment="bottom")
+    query = c1.text_input("Search", key="q", label_visibility="collapsed", placeholder="Search for products",
+                          icon=":material/search:")
+    top_k = c2.selectbox("Results", [6, 12, 24], index=0, label_visibility="collapsed",
+                         format_func=lambda n: f"{n} results")
+    c3.form_submit_button("Search", type="primary", width="stretch")
+st.pills("Or try one of these", EXAMPLES, key="example", on_change=_pick)
 
 if not query.strip():
     st.stop()
 
+q = query.strip()[:200]
 try:
-    res, backend = search(query.strip()[:200], top_k)
+    res, backend = search(q, top_k)
+    old = search_old(q, top_k)
 except requests.RequestException:
-    st.error(f"The search API at {API_URL} is not reachable. Start it with "
+    st.error(f"The search service at {API_URL} is not reachable. Start it with "
              "`uvicorn app.main:app --port 8000` or `docker compose -f docker/docker-compose.yml up`.")
     st.stop()
 
-# ----------------------------------------------------------------------------- what the pipeline did
-st.divider()
-left, right = st.columns([3, 1.2], gap="large")
+# ----------------------------------------------------------------------------- step strip
+steps = []
+fixed = res["corrections"]
+steps.append(("You typed", f"“{e(res['original_query'])}”", True))
+steps.append(("Spelling", ", ".join(f"{e(w)} → <b>{e(r)}</b>" for w, r in fixed.items()) if fixed else "nothing to fix",
+              bool(fixed)))
+steps.append(("Understood as", e(INTENTS.get(res["intent"], res["intent"])), True))
+if res["constraints"]:
+    parts = []
+    for k, v in res["constraints"].items():
+        v = f"{v:,.2f}".rstrip("0").rstrip(".") if isinstance(v, (int, float)) else v
+        parts.append(f"{FILTER_NAMES.get(k, k + ': ')}{v}")
+    relaxed = f" (dropped: {', '.join(res['relaxed_constraints'])})" if res["relaxed_constraints"] else ""
+    steps.append(("Filters", e(", ".join(parts) + relaxed), True))
+else:
+    steps.append(("Filters", "none", False))
+if res["redirect"]:
+    outcome = "sent to the help centre"
+elif res["result_count"] == 0:
+    outcome = "not sold here, said plainly"
+else:
+    outcome = f"{res['result_count']} products"
+steps.append(("Result", f"{e(outcome)} in {res['latency_ms']:.0f} ms", True))
+st.markdown('<div class="steps">' + "".join(f'<div class="step {"on" if on else ""}"><b>{k}</b>{v}</div>'
+                                            for k, v, on in steps) + "</div>", unsafe_allow_html=True)
 
-with right:
-    st.subheader("How the query was understood", divider="gray")
-    if res["corrections"]:
-        st.markdown("**Spelling fixed**")
-        for wrong, right_ in res["corrections"].items():
-            st.markdown(f"~~{html.escape(wrong)}~~ → **{html.escape(right_)}**")
-    else:
-        st.markdown("**Spelling**: no change")
-    st.markdown(f"**Intent**: `{res['intent']}` ({res['intent_source']}, {res['intent_confidence']:.0%})")
-    if res["constraints"]:
-        chips = []
-        for k, v in res["constraints"].items():
-            label = {"price_max": "max $", "price_min": "min $"}.get(k, f"{k}: ")
-            v = f"{v:,.2f}".rstrip("0").rstrip(".") if isinstance(v, (int, float)) else v
-            chips.append(f":blue-badge[{label}{v}]")
-        st.markdown("**Filters**: " + " ".join(chips))
-    if res["relaxed_constraints"]:
-        st.markdown("**Relaxed to avoid an empty page**: " +
-                    " ".join(f":orange-badge[{c}]" for c in res["relaxed_constraints"]))
-    if res.get("recovery_steps"):
-        with st.expander("Recovery steps"):
-            for s in res["recovery_steps"]:
-                st.markdown(f"- {s}")
-    st.caption(f"{res['latency_ms']:.1f} ms · served {'by the API' if backend == 'api' else 'in-process (API offline)'}")
-    with st.expander("Raw API response"):
-        st.json(res, expanded=False)
+# ----------------------------------------------------------------------------- old vs new
+left, right = st.columns([1, 2.3], gap="large")
 
 with left:
+    st.markdown(f'<div class="colhead old">Old search · {old["result_count"]:,} found</div>', unsafe_allow_html=True)
+    if old["result_count"] == 0:
+        st.markdown('<div class="empty" style="padding:1.6rem .8rem"><div class="i">∅</div><h4>Nothing found</h4>'
+                    '<p>Every word had to appear in a product title exactly as typed.</p></div>',
+                    unsafe_allow_html=True)
+    else:
+        rows = []
+        for p in old["products"]:
+            img = f'<img src="{e(p["image_url"])}" alt="">' if p.get("image_url") else ""
+            rows.append(f'<div class="orow">{img}<div><div class="tt">{e(p["title"])}</div>'
+                        f'<b>${p["price"]:,.2f}</b></div></div>')
+        st.markdown(f'<div class="olist">{"".join(rows)}</div>', unsafe_allow_html=True)
+
+with right:
+    st.markdown(f'<div class="colhead new">New search · {res["result_count"]} shown</div>', unsafe_allow_html=True)
     shown = res["corrected_query"] if res["corrections"] else res["original_query"]
     if res["redirect"]:
-        st.subheader("This looks like a customer-service question")
         page = HELP_PAGES.get(res["redirect"], "Help centre")
-        st.info(f"**{page}** → `{res['redirect']}`\n\nService questions are sent to the help centre "
-                "instead of showing an empty product page.", icon="💬")
-        st.stop()
-    if res["result_count"] == 0:
-        st.subheader(f"No products for “{shown}”")
-        st.warning("We don't sell this yet. The search has been logged as **unmet demand** for the "
-                   "merchandising team instead of showing unrelated products.", icon="📦")
-        st.stop()
+        st.markdown(f'<div class="empty"><div class="i">💬</div><h4>This is a customer-service question</h4>'
+                    f'<p>The shopper goes straight to <b>{e(page)}</b> instead of an empty product page.</p></div>',
+                    unsafe_allow_html=True)
+    elif res["result_count"] == 0:
+        st.markdown(f'<div class="empty"><div class="i">📦</div><h4>The shop doesn\'t sell “{e(shown)}”</h4>'
+                    '<p>The search says so instead of showing unrelated products, and records the query as '
+                    '<b>unmet demand</b> for the buying team (see Missed searches).</p></div>',
+                    unsafe_allow_html=True)
+    else:
+        cards = []
+        for p in res["products"]:
+            img = (f'<img src="{e(p["image_url"])}" alt="" loading="lazy">' if p.get("image_url")
+                   else '<span style="color:#b0b4ba">no image</span>')
+            meta = " · ".join(x for x in (p["brand"], p["category"]) if x and x not in ("Unknown", "Unbranded"))
+            stock = ('<span class="tag ok">In stock</span>' if p["in_stock"]
+                     else '<span class="tag no">Out of stock</span>')
+            body = (f'<div class="img">{img}</div><div class="t">{e(p["title"])}</div>'
+                    f'<div class="m">{e(meta) or "&nbsp;"}</div>'
+                    f'<div class="row"><span class="p">${p["price"]:,.2f}</span>{stock}</div>')
+            if p.get("product_url"):
+                body = f'<a href="{e(p["product_url"])}" target="_blank" rel="noopener">{body}</a>'
+            cards.append(f'<div class="pcard" title="{e(p["title"])}">{body}</div>')
+        st.markdown(f'<div class="pgrid">{"".join(cards)}</div>', unsafe_allow_html=True)
 
-    head = f"{res['result_count']} results for “{shown}”"
-    st.subheader(head)
-    if res["corrections"]:
-        st.caption(f"Showing results for **{res['corrected_query']}**. You searched for *{res['original_query']}*.")
-    if res["relaxed_constraints"]:
-        st.caption("No exact match, so the closest products are shown with the "
-                   f"{', '.join(res['relaxed_constraints'])} filter relaxed.")
-
-    per_row = 3
-    products = res["products"]
-    for i in range(0, len(products), per_row):
-        row = st.columns(per_row)
-        for col, p in zip(row, products[i:i + per_row]):
-            with col.container(border=True, height=400):
-                if p.get("image_url"):
-                    st.markdown(f'<div style="height:150px;display:flex;justify-content:center">'
-                                f'<img src="{html.escape(p["image_url"])}" style="max-height:150px;'
-                                f'max-width:100%;object-fit:contain"></div>', unsafe_allow_html=True)
-                title = html.escape(p["title"][:110] + ("…" if len(p["title"]) > 110 else ""))
-                if p.get("product_url"):
-                    title = f'<a href="{html.escape(p["product_url"])}" target="_blank">{title}</a>'
-                st.markdown(f'<div style="font-weight:600;font-size:0.9rem">{title}</div>', unsafe_allow_html=True)
-                details = " · ".join(x for x in (p["brand"], p["category"], p["color"]) if x and x != "Unknown")
-                st.caption(details)
-                stock = ":green[In stock]" if p["in_stock"] else ":red[Out of stock]"
-                st.markdown(f"**${p['price']:,.2f}** · {stock} · match {p['relevance']:.2f}")
-
-    with st.expander("Ranking details"):
-        df = pd.DataFrame(products)[["title", "price", "in_stock", "relevance", "score"]]
-        df.index = range(1, len(df) + 1)
-        st.dataframe(df, use_container_width=True,
-                     column_config={"relevance": st.column_config.ProgressColumn(min_value=0, max_value=1, format="%.2f"),
-                                    "score": st.column_config.NumberColumn(format="%.3f"),
-                                    "price": st.column_config.NumberColumn(format="$%.2f")})
-        st.caption("score = 0.70 × relevance + 0.15 × in stock + 0.15 × popularity "
-                   "(units bought last month, reviews and stars from the catalog)")
+# ----------------------------------------------------------------------------- technical detail
+if detailed():
+    st.write("")
+    with st.expander("Why this order? Ranking details", expanded=True):
+        st.caption("Final score = 0.70 × relevance + 0.15 × in stock + 0.15 × popularity "
+                   "(units bought last month, reviews and stars from the catalog).")
+        if res["products"]:
+            df = pd.DataFrame(res["products"])[["title", "price", "in_stock", "relevance", "score"]]
+            df.index = range(1, len(df) + 1)
+            st.dataframe(df, column_config={
+                "title": st.column_config.TextColumn("Product", width="large"),
+                "price": st.column_config.NumberColumn("Price", format="$%.2f"),
+                "in_stock": st.column_config.CheckboxColumn("In stock"),
+                "relevance": st.column_config.ProgressColumn("Relevance", min_value=0, max_value=1, format="%.2f"),
+                "score": st.column_config.NumberColumn("Score", format="%.3f")})
+        st.caption(f"Intent model: {res['intent_source']} ({res['intent_confidence']:.0%} confident) · "
+                   f"recovery steps: {', '.join(res.get('recovery_steps') or []) or 'none'} · "
+                   f"served {'by the API' if backend == 'api' else 'in-process'}")
+    with st.expander("Raw API response"):
+        st.json(res, expanded=False)

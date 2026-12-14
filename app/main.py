@@ -12,6 +12,7 @@ Endpoints:
     GET  /search            main search endpoint (typo correction, intent routing, constraint filters,
                             hybrid dense+keyword retrieval, zero-result recovery, ranking)
     POST /search            same, with a JSON body {"query": ..., "top_k": ...}
+    GET  /search/baseline   the old keyword search, for side-by-side comparisons
     GET  /health            liveness/readiness probe
     GET  /metrics           Prometheus metrics (scraped by Prometheus, shown in Grafana)
     POST /index/rebuild     re-embed and re-index the catalog; only when ENV=dev
@@ -65,8 +66,8 @@ async def lifespan(_app: FastAPI):
 
 
 API_DESCRIPTION = """
-Product search that turns misspelled, glued, colloquial or constraint-laden queries into relevant
-results, and answers honestly when it can't.
+Product search for queries with typos, words stuck together, everyday words or filters such as a price
+limit. When the store doesn't sell what was asked for, it says so instead of showing unrelated products.
 
 **Pipeline**: normalize → SymSpell spelling correction and word segmentation → intent
 (FastText + rules; help questions get a `redirect`) → brand / colour / gender / price filters →
@@ -203,6 +204,36 @@ def search_get(query: str = Query(..., min_length=1, max_length=200, openapi_exa
 def search_post(req: SearchRequest):
     """Same as `GET /search`, with the parameters in a JSON body."""
     return _search(req.query, req.top_k)
+
+
+class BaselineProduct(BaseModel):
+    product_id: str
+    title: str
+    category: str
+    brand: str
+    price: float
+    in_stock: int
+    image_url: Optional[str] = None
+    product_url: Optional[str] = None
+
+
+class BaselineResponse(BaseModel):
+    original_query: str
+    result_count: int = Field(description="How many products the old search matched in total")
+    products: List[BaselineProduct]
+
+
+@app.get("/search/baseline", response_model=BaselineResponse, tags=["search"],
+         summary="Old keyword search, for comparison", responses=SEARCH_RESPONSES)
+def search_baseline(query: str = Query(..., min_length=1, max_length=200, description="Raw query as typed"),
+                    top_k: int = Query(10, ge=1, le=50, description="Maximum number of products to return")):
+    """The keyword search the store used before: every query word must appear in the product's title, brand
+    or category, with no spelling correction or synonyms. The dashboard shows it next to `/search`."""
+    if engine is None:
+        raise HTTPException(status_code=503, detail="Engine not initialized")
+    if not query.strip():
+        raise HTTPException(status_code=422, detail="query must not be empty")
+    return BaselineResponse(original_query=query, **engine.baseline_search(query, top_k=top_k))
 
 
 @app.post("/index/rebuild", tags=["operations"], summary="Rebuild the search index (ENV=dev only)",

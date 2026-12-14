@@ -20,6 +20,16 @@ def test_search_get(client):
     assert p["price"] <= 30 and p["product_url"].startswith("https://www.amazon.com/")
 
 
+def test_baseline_search(client):
+    """The old keyword search finds nothing for a typo that the new pipeline fixes."""
+    typo = client.get("/search/baseline", params={"query": "lgo under 30", "top_k": 3}).json()
+    assert typo["result_count"] == 0 and typo["products"] == []
+    plain = client.get("/search/baseline", params={"query": "lego", "top_k": 3}).json()
+    assert plain["result_count"] > 0 and 0 < len(plain["products"]) <= 3
+    assert "lego" in plain["products"][0]["title"].lower()
+    assert client.get("/search/baseline", params={"query": "   "}).status_code == 422
+
+
 def test_search_post_json_body(client):
     r = client.post("/search", json={"query": "black backpack for men", "top_k": 2})
     assert r.status_code == 200

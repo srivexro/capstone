@@ -793,6 +793,16 @@ class SearchEngine:
         out = self.products.iloc[idx][["product_id", "title", "category", "brand", "price", "in_stock"]].copy()
         return out.reset_index(drop=True)
 
+    def baseline_search(self, query: str, top_k: int = 10) -> dict:
+        """The old keyword search, in the same product format as search(), for side-by-side comparisons."""
+        n, idx = self.legacy.search(query, top_k=top_k)
+        cols = ["product_id", "title", "category", "brand", "price", "in_stock", "image_url", "product_url"]
+        rows = self.products.iloc[idx].reindex(columns=cols)
+        products = [{**{k: r[k] for k in cols[:6]}, "price": float(r["price"]), "in_stock": int(r["in_stock"]),
+                     "image_url": r["image_url"] or None, "product_url": r["product_url"] or None}
+                    for _, r in rows.fillna("").iterrows()]
+        return {"result_count": int(n), "products": products}
+
     def _retrieve(self, pq: ParsedQuery, constraints: Constraints, query_vec, price_target=None,
                   f: Features = ALL_FEATURES):
         """Returns None (nothing relevant) or a dict of arrays for the candidates, best first."""

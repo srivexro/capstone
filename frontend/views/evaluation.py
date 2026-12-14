@@ -1,12 +1,17 @@
-"""Search quality: old vs new search on the held-out test split, ablation, query types, gate tuning, label check."""
+"""Search quality: old vs new search on the held-out test split, by query type, component by component,
+embedding model choice, relevance-gate tuning, and the independent AI label check."""
 import plotly.graph_objects as go
 import streamlit as st
 
-from common import C_ALT, C_BAD, C_LEGACY, C_NEW, FULL, LEGACY, TFIDF, load_csv, style_fig
+from common import C_ALT, C_LEGACY, C_NEW, FULL, LEGACY, TFIDF, chart, detailed, load_csv, trend, note, page_header, section
 
 NO_DENSE = "Full without dense retrieval"
+FAMILY = {"type": "product type", "phrase": "longer phrase", "category": "category", "gender_type": "type + gender",
+          "color_type": "type + colour", "brand": "brand only", "brand_type": "brand + type",
+          "price": "type + price limit", "combo": "several filters", "typo": "typo", "glued": "words stuck together",
+          "synonym": "known synonym", "synonym_heldout": "unseen synonym", "out_of_catalog": "not sold here",
+          "ooc_heldout": "not sold here (unseen)", "service": "help question", "service_heldout": "help (unseen)"}
 
-st.title("Search quality")
 summ = load_csv("eval_summary.csv").set_index("system")
 old, new = summ.loc[LEGACY], summ.loc[FULL]
 sig = load_csv("eval_significance.csv")
@@ -14,148 +19,237 @@ nd = sig[(sig.baseline == LEGACY) & (sig.metric == "ndcg_at_10")].iloc[0]
 fam = load_csv("eval_by_family.csv")
 n_test = int(fam.n_queries.sum())
 
-st.caption(f"OFFLINE: {n_test} held-out test queries, never used for tuning. Relevance is judged from catalog "
-           "attributes by an oracle that is independent of the search engine (`evaluation/oracle.py`), and "
-           "checked against AI labels on 150 queries (last tab).")
+page_header("Does the new search find the right products?",
+            f"We tested both searches on **{n_test} queries** that were kept aside and never used for tuning. An "
+            "automatic judge graded every result using catalog facts only, and an AI checked a sample of its grades.",
+            badge=f"Test queries · {n_test}", badge_color="violet", badge_icon=":material/fact_check:")
+
+
+def pts(new_v, old_v, unit=""):
+    return f"{'up' if new_v >= old_v else 'down'} from {old_v:.{2 if unit == '' else 0}f}{unit}"
+
 
 c = st.columns(5)
-c[0].metric("nDCG@10", f"{new.NDCG_at_10:.3f}", f"{new.NDCG_at_10 - old.NDCG_at_10:+.3f}",
-            help=f"95% bootstrap CI of the gain: {nd.ci_low:.3f} to {nd.ci_high:.3f}")
-c[1].metric("Precision@10", f"{new.Precision_at_10:.2f}", f"{new.Precision_at_10 - old.Precision_at_10:+.2f}")
-c[2].metric("Best result is exact", f"{new.Exact_match_at_1_pct:.0f}%",
-            f"{new.Exact_match_at_1_pct - old.Exact_match_at_1_pct:+.0f} pp")
-c[3].metric("Answerable → empty", f"{new.Answerable_but_empty_pct:.1f}%",
-            f"{new.Answerable_but_empty_pct - old.Answerable_but_empty_pct:+.1f} pp", delta_color="inverse")
-c[4].metric("p95 latency", f"{new.P95_latency_ms:.1f} ms", "target < 30 ms", delta_color="off")
+c[0].metric("Best products ranked first", f"{new.NDCG_at_10:.2f}", pts(new.NDCG_at_10, old.NDCG_at_10),
+            border=True, **trend(new.NDCG_at_10, old.NDCG_at_10), help=f"nDCG@10 on a 0 to 1 scale: 1 means the best matches always sit at the top. 95% "
+                              f"interval of the gain: {nd.ci_low:.3f} to {nd.ci_high:.3f}; the chance this gain is "
+                              "luck is below 0.1%.")
+c[1].metric("Useful results in the top 10", f"{new.Precision_at_10:.0%}",
+            pts(100 * new.Precision_at_10, 100 * old.Precision_at_10, "%"), border=True,
+            **trend(new.Precision_at_10, old.Precision_at_10),
+            help=f"Precision@10. Old search {old.Precision_at_10:.0%}.")
+c[2].metric("Empty pages for things we sell", f"{new.Answerable_but_empty_pct:.1f}%",
+            f"down from {old.Answerable_but_empty_pct:.1f}%", border=True,
+            **trend(new.Answerable_but_empty_pct, old.Answerable_but_empty_pct, lower_is_better=True), help="Queries for products the store sells that got an empty page.")
+c[3].metric("Unsold products answered plainly", f"{new.Out_of_catalog_honest_empty_pct:.0f}%",
+            f"up from {old.Out_of_catalog_honest_empty_pct:.0f}%", border=True,
+            **trend(new.Out_of_catalog_honest_empty_pct, old.Out_of_catalog_honest_empty_pct),
+            help="Queries for products the store doesn't sell that correctly get \"not sold here\" "
+                 "instead of unrelated products.")
+c[4].metric("Service questions sent to help", f"{new.Help_questions_routed_pct:.0f}%",
+            f"up from {old.Help_questions_routed_pct:.0f}%", border=True,
+            **trend(new.Help_questions_routed_pct, old.Help_questions_routed_pct),
+            help="\"track my order\", \"return policy\" and similar questions sent to the right help page.")
 
-c = st.columns(5)
-c[0].metric("Unsold → honest empty", f"{new.Out_of_catalog_honest_empty_pct:.0f}%",
-            f"{new.Out_of_catalog_honest_empty_pct - old.Out_of_catalog_honest_empty_pct:+.0f} pp")
-c[1].metric("Help questions routed", f"{new.Help_questions_routed_pct:.0f}%",
-            f"{new.Help_questions_routed_pct - old.Help_questions_routed_pct:+.0f} pp")
+st.write("")
+if detailed():
+    t_type, t_parts, t_label, t_emb, t_gate = st.tabs(["By kind of query", "What each part adds",
+                                                        "Checking the judge", "Embedding model", "Relevance gate"],
+                                                       key="eval_tab_d")
+else:
+    t_type, t_parts, t_label = st.tabs(["By kind of query", "What each part adds", "Checking the judge"],
+                                       key="eval_tab")
+    t_emb = t_gate = None
 
-tab1, tab2, tab3, tab4, tab5 = st.tabs(["Ablation", "By query type", "Embeddings", "Relevance gate",
-                                        "Label check"])
+# ----------------------------------------------------------------------------- by query type
+with t_type:
+    def family_chart(measure: str, axis_title: str, fmt=lambda v: f"{v:.2f}"):
+        d = fam[fam.measure == measure].copy()
+        d["label"] = [f"{FAMILY.get(f, f)}  ({n})" for f, n in zip(d.family, d.n_queries)]
+        fig = go.Figure()
+        for sys_, color, name in [(LEGACY, C_LEGACY, "Old keyword search"), (FULL, C_NEW, "New pipeline")]:
+            fig.add_bar(y=d.label, x=d[sys_], name=name, orientation="h", marker_color=color,
+                        text=d[sys_].map(fmt), textposition="outside", textfont=dict(size=11),
+                        hovertemplate=f"{name}<br>%{{y}}: %{{x:.2f}}<extra></extra>")
+        fig.update_layout(barmode="group", bargap=0.28, bargroupgap=0.12, xaxis=dict(range=[0, 1.12], title=axis_title),
+                          yaxis=dict(autorange="reversed"))
+        return fig, len(d)
 
-with tab1:
+    section("Queries that should find products",
+            "How well each search puts the best products first, from 0 (never) to 1 (always). The number of test "
+            "queries is in brackets.")
+    fig, n = family_chart("nDCG@10", "best products ranked first (nDCG@10, 0 to 1)")
+    chart(fig, 90 + 40 * n)
+    weak = fam[fam.family == "synonym_heldout"].iloc[0]
+    typo = fam[fam.family == "typo"].iloc[0]
+    note(f"The biggest gains are on messy queries: **typos** go from {typo[LEGACY]:.2f} to {typo[FULL]:.2f}. "
+         f"The weakest kind is **everyday words the search has never seen** (\"sneaks\", \"cans\"): "
+         f"{weak[FULL]:.2f} on {weak.n_queries} queries. The next step would be to add the words shoppers use from "
+         "the empty-search log and to train the meaning-based model on real searches and clicks.")
+
+    section("Queries that should get no products",
+            "Share answered correctly: \"not sold here\" for products the store doesn't sell, the help page for "
+            "service questions. \"Unseen\" means wording that appears in no log or word list.")
+    fig, n = family_chart("share answered correctly", "share answered correctly", fmt=lambda v: f"{v:.0%}")
+    chart(fig, 90 + 34 * n)
+
+# ----------------------------------------------------------------------------- ablation
+with t_parts:
+    section("Adding one part at a time",
+            "Start from the old search and switch on one more part per row. Longer bars mean the best products "
+            "come first more often (0 to 1).")
     order = [LEGACY, "Keyword core (any word, ranked by coverage)", "+ Spelling correction (SymSpell)",
              "+ Intent routing & filters (FastText)", "+ Synonym expansion",
              "+ Dense retrieval (Sentence-Transformers)", "+ Relevance gate & relaxation", FULL]
+    labels = ["Old keyword search", "Match any word, not all", "+ fix spelling", "+ understand filters",
+              "+ word list of synonyms", "+ search by meaning", "+ drop weak matches", "New search (all parts)"]
     d = summ.loc[order]
-    fig = go.Figure(go.Bar(x=d.NDCG_at_10, y=order, orientation="h", text=d.NDCG_at_10.map("{:.3f}".format),
-                           textposition="outside", marker_color=[C_LEGACY] + [C_NEW] * (len(order) - 1)))
-    fig.update_layout(yaxis=dict(autorange="reversed"), xaxis=dict(range=[0, 1], title="nDCG@10"),
-                      title="Adding one component at a time")
-    st.plotly_chart(style_fig(fig, 380), use_container_width=True)
-
-    loo = summ.loc[[s for s in summ.index if s.startswith("Full without ")]]
-    drop = (new.NDCG_at_10 - loo.NDCG_at_10).sort_values(ascending=False)
-    fig2 = go.Figure(go.Bar(x=drop.values, y=[s.replace("Full without ", "without ") for s in drop.index],
-                            orientation="h", marker_color=[C_NEW if v > 0 else C_ALT for v in drop.values],
-                            text=[f"{v:+.3f}" for v in drop.values], textposition="outside"))
-    fig2.update_layout(yaxis=dict(autorange="reversed"), xaxis_title="nDCG@10 lost when the component is removed",
-                       title="Removing one component at a time")
-    st.plotly_chart(style_fig(fig2, 300), use_container_width=True)
+    fig = go.Figure(go.Bar(x=d.NDCG_at_10, y=labels, orientation="h", text=d.NDCG_at_10.map("{:.3f}".format),
+                           textposition="outside", marker_color=[C_LEGACY] + [C_NEW] * (len(order) - 1),
+                           hovertemplate="%{y}: nDCG %{x:.3f}<extra></extra>"))
+    fig.update_layout(yaxis=dict(autorange="reversed"), xaxis=dict(range=[0, 1.05], title="best products ranked first (nDCG@10)"))
+    chart(fig, 330, legend=False)
     nod = summ.loc[NO_DENSE]
-    st.markdown(
-        "- **Spelling correction** and **filters** are the biggest levers: removing either costs the most.\n"
-        "- **Dense retrieval** barely moves nDCG on this test set (the difference is not significant). "
-        f"Its value shows elsewhere: answerable queries left empty {nod.Answerable_but_empty_pct:.1f}% → "
-        f"{new.Answerable_but_empty_pct:.1f}%, and everyday words the synonym list doesn't know.\n"
-        "- The **relevance gate** costs a little nDCG but turns requests for products we don't sell into "
-        "honest empty pages instead of unrelated products.\n"
-        "- The **popularity signal** shows no gain offline; the oracle does not reward popular products, so it "
-        "needs live clicks to be judged.")
+    if not detailed():
+        note(f"""
+    - **Fixing spelling** and **understanding filters** (brand, colour, price) add the most.
+    - **Searching by meaning** hardly changes the ranking score, but it cuts empty pages for products the store sells from {nod.Answerable_but_empty_pct:.1f}% to {new.Answerable_but_empty_pct:.1f}%.
+    - **Dropping weak matches** costs a little score, and in return the search says "not sold here" instead of showing unrelated products.
+    """)
 
-with tab2:
-    names = {"type": "product type", "phrase": "longer phrase", "category": "category", "gender_type": "+ gender",
-             "color_type": "+ colour", "brand": "brand", "brand_type": "brand + type", "price": "+ price limit",
-             "combo": "several filters", "typo": "typo", "glued": "words stuck together",
-             "synonym": "known synonym", "synonym_heldout": "unseen synonym",
-             "out_of_catalog": "not sold here", "ooc_heldout": "not sold (unseen)",
-             "service": "help question", "service_heldout": "help (unseen)"}
-    for measure, title, height in [("nDCG@10", "Product queries: ranking quality (nDCG@10)", 380),
-                                   ("share answered correctly", "Queries that should get no products: "
-                                                                "share answered correctly", 300)]:
-        d = fam[fam.measure == measure]
+if t_emb is not None:
+    with t_parts:
+        section("Removing one component at a time",
+                "nDCG@10 lost when one part is switched off in the full pipeline. Longer bar = more important part.")
+        loo = summ.loc[[s for s in summ.index if s.startswith("Full without ")]]
+        drop = (new.NDCG_at_10 - loo.NDCG_at_10).sort_values(ascending=False)
+        fig2 = go.Figure(go.Bar(x=drop.values, y=[s.replace("Full without ", "without ") for s in drop.index],
+                                orientation="h", marker_color=[C_NEW if v > 0 else C_ALT for v in drop.values],
+                                text=[f"{v:+.3f}" for v in drop.values], textposition="outside",
+                                hovertemplate="%{y}: %{x:+.3f} nDCG lost<extra></extra>"))
+        fig2.update_layout(yaxis=dict(autorange="reversed"), xaxis=dict(title="nDCG@10 lost (negative = slight gain)"))
+        chart(fig2, 260, legend=False)
+        note(f"""
+        - **Spelling correction** and **filters** are the biggest levers: removing either costs the most.
+        - **Dense retrieval** barely moves nDCG here (not significant); its value is fewer empty pages for products we sell ({nod.Answerable_but_empty_pct:.1f}% → {new.Answerable_but_empty_pct:.1f}%).
+        - The **relevance gate** costs a little nDCG but turns requests for unsold products into honest empty pages.
+        - The **popularity signal** shows no offline gain: the oracle does not reward popular products, so it needs live clicks to be judged.
+        """)
+
+# ----------------------------------------------------------------------------- embeddings
+if t_emb is not None:
+    with t_emb:
+        section("Sentence-Transformers vs a simpler TF-IDF embedding",
+                "The same pipeline with only the embedding model swapped. The old search is shown in grey for reference.")
+        metrics = {"Precision_at_10": "Precision@10", "Recall_at_10": "Recall@10", "MRR": "MRR", "NDCG_at_10": "nDCG@10"}
+        cmp = summ.loc[[LEGACY, TFIDF, FULL], list(metrics)]
         fig = go.Figure()
-        for sys_, color, label in [(LEGACY, C_LEGACY, "Old keyword search"), (FULL, C_NEW, "New pipeline")]:
-            fig.add_bar(x=[f"{names.get(f, f)} ({n})" for f, n in zip(d.family, d.n_queries)], y=d[sys_],
-                        name=label, marker_color=color, text=d[sys_].map("{:.2f}".format), textposition="outside")
-        fig.update_layout(barmode="group", yaxis=dict(range=[0, 1.12], title=measure), title=title)
-        st.plotly_chart(style_fig(fig, height), use_container_width=True)
-    weak = fam[(fam.family == "synonym_heldout")].iloc[0]
-    st.info(f"Weakest segment: everyday words the synonym list has never seen (\"sneaks\", \"cans\"), nDCG "
-            f"{weak[FULL]:.2f} on {weak.n_queries} queries. Next step: grow the synonym list from the zero-result "
-            "log and fine-tune the embedding model on real query-click pairs.", icon="🔍")
+        for sys_, color, label in [(LEGACY, C_LEGACY, "Old keyword search"), (TFIDF, C_ALT, "TF-IDF / LSA embeddings"),
+                                   (FULL, C_NEW, "Sentence-Transformers")]:
+            fig.add_bar(x=list(metrics.values()), y=cmp.loc[sys_], name=label, marker_color=color,
+                        hovertemplate=f"{label}<br>%{{x}}: %{{y:.3f}}<extra></extra>")
+        fig.update_layout(barmode="group", yaxis=dict(range=[0, 1], title="score"))
+        chart(fig, 320)
+        vs = sig[sig.baseline == TFIDF].set_index("metric")
+        note(f"Sentence-Transformers win, but only slightly: nDCG **{vs.loc['ndcg_at_10', 'diff']:+.3f}** "
+             f"(p = {vs.loc['ndcg_at_10', 'p_value']:.3f}), precision {vs.loc['precision_at_10', 'diff']:+.3f} "
+             f"(p = {vs.loc['precision_at_10', 'p_value']:.3f}). They are also faster at p95 "
+             f"({new.P95_latency_ms:.0f} ms vs {summ.loc[TFIDF, 'P95_latency_ms']:.0f} ms).")
+        with st.expander("Significance tests (paired bootstrap, 2,000 resamples)"):
+            st.dataframe(sig, hide_index=True, column_config={
+                "baseline": "Compared with", "treatment": "System", "metric": "Measure",
+                "diff": st.column_config.NumberColumn("Difference", format="%+.3f"),
+                "ci_low": st.column_config.NumberColumn("95% CI low", format="%.3f"),
+                "ci_high": st.column_config.NumberColumn("95% CI high", format="%.3f"),
+                "p_value": st.column_config.NumberColumn("p-value", format="%.4f")})
 
-with tab3:
-    cmp = summ.loc[[LEGACY, TFIDF, FULL], ["Precision_at_10", "Recall_at_10", "MRR", "NDCG_at_10"]]
-    fig = go.Figure()
-    for sys_, color, label in [(LEGACY, C_LEGACY, "Old keyword search"), (TFIDF, C_ALT, "TF-IDF / LSA embeddings"),
-                               (FULL, C_NEW, "Sentence-Transformers")]:
-        fig.add_bar(x=["Precision@10", "Recall@10", "MRR", "nDCG@10"], y=cmp.loc[sys_], name=label,
-                    marker_color=color, text=cmp.loc[sys_].map("{:.2f}".format), textposition="outside")
-    fig.update_layout(barmode="group", yaxis=dict(range=[0, 1.1]))
-    st.plotly_chart(style_fig(fig, 340), use_container_width=True)
-    st.dataframe(sig, hide_index=True, use_container_width=True,
-                 column_config={"p_value": st.column_config.NumberColumn(format="%.4f")})
-    vs_tfidf = sig[sig.baseline == TFIDF].set_index("metric")
-    st.caption(f"Paired bootstrap, 2,000 resamples. Sentence-Transformers vs TF-IDF embeddings: nDCG "
-               f"{vs_tfidf.loc['ndcg_at_10', 'diff']:+.3f} (p = {vs_tfidf.loc['ndcg_at_10', 'p_value']:.3f}), "
-               f"precision {vs_tfidf.loc['precision_at_10', 'diff']:+.3f} "
-               f"(p = {vs_tfidf.loc['precision_at_10', 'p_value']:.3f}); p95 latency {new.P95_latency_ms:.0f} ms vs "
-               f"{summ.loc[TFIDF, 'P95_latency_ms']:.0f} ms. A small but real gain on this test set.")
+# ----------------------------------------------------------------------------- gate tuning
+if t_gate is not None:
+    with t_gate:
+        tune = load_csv("threshold_tuning_dev.csv")
+        sel = tune[tune.selected].iloc[0]
+        d = tune[tune.min_keyword_coverage == sel.min_keyword_coverage]
+        section("How strict should the relevance gate be?",
+                f"Tuned on the dev split only (keyword coverage fixed at {sel.min_keyword_coverage:.2f}). A stricter "
+                "gate catches more products we don't sell, but risks empty pages for products we do sell.")
+        g1, g2 = st.columns(2, gap="large")
+        with g1:
+            st.markdown("**Empty pages, % of dev queries**")
+            fig = go.Figure()
+            fig.add_scatter(x=d.semantic_threshold, y=d.dev_out_of_catalog_empty_pct, name="not sold → honest empty",
+                            line=dict(color=C_NEW, width=2), mode="lines+markers", marker_size=8,
+                            hovertemplate="threshold %{x}: %{y:.0f}%<extra>not sold → honest empty</extra>")
+            fig.add_scatter(x=d.semantic_threshold, y=d.dev_answerable_but_empty_pct, name="answerable → empty",
+                            line=dict(color=C_ALT, width=2), mode="lines+markers", marker_size=8,
+                            hovertemplate="threshold %{x}: %{y:.1f}%<extra>answerable → empty</extra>")
+            fig.add_vline(x=sel.semantic_threshold, line_color="#5f6368", line_width=1,
+                          annotation_text=f"chosen {sel.semantic_threshold}", annotation_position="top left")
+            fig.update_layout(xaxis_title="semantic similarity threshold", yaxis=dict(ticksuffix="%", rangemode="tozero"))
+            chart(fig, 300)
+        with g2:
+            st.markdown("**Ranking quality on dev (nDCG@10)**")
+            fig = go.Figure(go.Scatter(x=d.semantic_threshold, y=d.dev_ndcg_at_10, mode="lines+markers",
+                                       line=dict(color=C_NEW, width=2), marker_size=8,
+                                       hovertemplate="threshold %{x}: nDCG %{y:.3f}<extra></extra>"))
+            fig.add_vline(x=sel.semantic_threshold, line_color="#5f6368", line_width=1)
+            fig.update_layout(xaxis_title="semantic similarity threshold", yaxis=dict(range=[d.dev_ndcg_at_10.min() - 0.01, d.dev_ndcg_at_10.max() + 0.01]))
+            chart(fig, 300, legend=False)
+        note(f"**Rule:** keep answerable queries left empty at or below 1%, then catch as many unsold products as "
+             f"possible, then the best nDCG. Chosen: threshold **{sel.semantic_threshold}**, keyword coverage "
+             f"**{sel.min_keyword_coverage:.2f}** (dev: {sel.dev_answerable_but_empty_pct:.1f}% answerable left empty, "
+             f"{sel.dev_out_of_catalog_empty_pct:.0f}% of unsold products caught; test: "
+             f"{new.Out_of_catalog_honest_empty_pct:.0f}% caught).")
+        with st.expander("Full grid: 3 keyword-coverage levels × 6 thresholds"):
+            st.dataframe(tune, hide_index=True)
 
-with tab4:
-    tune = load_csv("threshold_tuning_dev.csv")
-    sel = tune[tune.selected].iloc[0]
-    d = tune[tune.min_keyword_coverage == sel.min_keyword_coverage]
-    fig = go.Figure()
-    fig.add_scatter(x=d.semantic_threshold, y=d.dev_out_of_catalog_empty_pct, name="not sold → honest empty (%)",
-                    line_color=C_ALT, mode="lines+markers")
-    fig.add_scatter(x=d.semantic_threshold, y=d.dev_answerable_but_empty_pct, name="answerable → empty (%)",
-                    line_color=C_BAD, mode="lines+markers")
-    fig.add_scatter(x=d.semantic_threshold, y=100 * d.dev_ndcg_at_10, name="nDCG@10 × 100", line_color=C_NEW,
-                    mode="lines+markers")
-    fig.add_vline(x=sel.semantic_threshold, line_dash="dash", annotation_text=f"chosen {sel.semantic_threshold}")
-    fig.update_layout(xaxis_title="semantic similarity threshold",
-                      title=f"Tuned on the dev split only (keyword coverage {sel.min_keyword_coverage:.2f})")
-    st.plotly_chart(style_fig(fig, 380), use_container_width=True)
-    st.markdown(f"**Rule:** keep answerable queries left empty at or below 1%, then catch as many products we "
-                f"don't sell as possible, then the best nDCG. Chosen: threshold **{sel.semantic_threshold}**, "
-                f"keyword coverage **{sel.min_keyword_coverage:.2f}** (dev: {sel.dev_answerable_but_empty_pct:.1f}% "
-                f"answerable left empty, {sel.dev_out_of_catalog_empty_pct:.0f}% of unsold products caught). "
-                f"On the test split: {new.Out_of_catalog_honest_empty_pct:.0f}% caught.")
-    with st.expander("Full grid (3 keyword-coverage levels × 6 thresholds)"):
-        st.dataframe(tune, hide_index=True, use_container_width=True)
-
-with tab5:
+# ----------------------------------------------------------------------------- label check
+with t_label:
     agree = load_csv("label_check_agreement.csv")
     a = agree.iloc[0]
-    k = st.columns(4)
-    k[0].metric("Products judged", f"{int(a.n):,}", f"{int(a.queries)} queries", delta_color="off")
-    k[1].metric("Relevant-or-not agreement", f"{a.relevant_or_not_agreement_pct:.0f}%",
-                f"Cohen's κ {a.cohen_kappa_relevant_or_not:.2f}", delta_color="off")
-    k[2].metric("Exact grade agreement", f"{a.exact_agreement_pct:.0f}%",
-                f"Cohen's κ {a.cohen_kappa_3_grades:.2f}", delta_color="off")
     empty = agree[agree.judgements.str.startswith("empty")].iloc[0]
+    section("Checking the automatic judge with a second judge",
+            "An AI (Claude) graded the top 5 results of 150 test queries as not relevant, partly relevant or "
+            "relevant, without seeing the automatic judge's grades. Three sets of 50, one per team member.")
+    k = st.columns(4)
+    k[0].metric("Products judged", f"{int(a.n):,}", f"{int(a.queries)} queries with results", delta_color="off", delta_arrow="off",
+                border=True)
+    k[1].metric("Agree: relevant or not", f"{a.relevant_or_not_agreement_pct:.0f}%",
+                f"beyond chance (κ): {a.cohen_kappa_relevant_or_not:.2f}", delta_color="off", delta_arrow="off",
+                border=True, help="Cohen's κ: 0 is agreement by luck only, 1 is perfect agreement.")
+    k[2].metric("Agree: exact grade", f"{a.exact_agreement_pct:.0f}%", f"beyond chance (κ): {a.cohen_kappa_3_grades:.2f}",
+                delta_color="off", delta_arrow="off", border=True)
     k[3].metric("Empty pages judged right", f"{empty.exact_agreement_pct:.0f}%", f"{int(empty.n)} pages",
-                delta_color="off")
-    st.markdown("The top 5 results of 150 test queries (three sets of 50, one per team member) were labelled "
-                "0 / 1 / 2 **by an AI (Claude)** without seeing the oracle's grades. κ is lower than raw "
-                "agreement because almost every result is relevant, so agreement by chance is already high.")
-    show = agree[~agree.judgements.str.startswith("empty")][
-        ["judgements", "n", "relevant_or_not_agreement_pct", "cohen_kappa_relevant_or_not",
-         "ai_precision_at_5_pct", "oracle_precision_at_5_pct"]]
-    st.dataframe(show, hide_index=True, use_container_width=True)
-    conf = load_csv("label_check_confusion.csv").set_index("AI label")
-    hm = go.Figure(go.Heatmap(z=conf.values, x=[f"oracle {c}" for c in conf.columns],
-                              y=[f"AI {i}" for i in conf.index], text=conf.values, texttemplate="%{text}",
-                              colorscale="Blues", showscale=False))
-    hm.update_layout(title="AI label vs oracle grade (0 = irrelevant, 1 = partly, 2 = relevant)",
-                     yaxis=dict(autorange="reversed"))
-    st.plotly_chart(style_fig(hm, 300), use_container_width=True)
-    st.caption("Main disagreement: the oracle accepts a word with the wrong meaning (golf tees for \"tee\"), so "
-               "offline precision is slightly overstated. Every disagreement is listed in "
-               "`docs/label_check/disagreements.md`.")
+                delta_color="off", delta_arrow="off", border=True)
+
+    l1, l2 = st.columns([1, 1.15], gap="large") if detailed() else (st.container(), None)
+    with l1:
+        st.markdown("**AI grade vs automatic judge**")
+        st.caption("Counts of product judgements. The diagonal is agreement.")
+        conf = load_csv("label_check_confusion.csv").set_index("AI label")
+        names = {"0": "not relevant", "1": "partly", "2": "relevant"}
+        hm = go.Figure(go.Heatmap(z=conf.values, x=[f"judge: {names.get(str(c), c)}" for c in conf.columns],
+                                  y=[f"AI: {names.get(str(i), i)}" for i in conf.index], text=conf.values,
+                                  texttemplate="%{text}", colorscale=[[0, "#f4f8fd"], [1, "#1757ac"]],
+                                  showscale=False, xgap=2, ygap=2,
+                                  hovertemplate="%{y}, %{x}: %{z}<extra></extra>"))
+        hm.update_layout(yaxis=dict(autorange="reversed"))
+        chart(hm, 280, legend=False)
+    if l2 is not None:
+        with l2:
+            st.markdown("**By team member's set**")
+            st.caption("Set 1: frequent and filter queries · Set 2: typos and synonyms · Set 3: unsold, help and long-tail.")
+            show = agree[~agree.judgements.str.startswith("empty")][
+                ["judgements", "n", "relevant_or_not_agreement_pct", "cohen_kappa_relevant_or_not",
+                 "ai_precision_at_5_pct", "oracle_precision_at_5_pct"]]
+            st.dataframe(show, hide_index=True, column_config={
+                "judgements": "Set", "n": "Products",
+                "relevant_or_not_agreement_pct": st.column_config.NumberColumn("Agreement", format="%.0f%%"),
+                "cohen_kappa_relevant_or_not": st.column_config.NumberColumn("κ", format="%.2f"),
+                "ai_precision_at_5_pct": st.column_config.NumberColumn("AI P@5", format="%.0f%%"),
+                "oracle_precision_at_5_pct": st.column_config.NumberColumn("Oracle P@5", format="%.0f%%")})
+    note("The agreement-beyond-chance score is lower than plain agreement because almost every result is relevant, "
+         "so two judges often agree by luck. Most disagreements are cases where the automatic judge accepts a word "
+         "with the wrong meaning, such as a VR headset for \"blue headset\". The quality figures above are "
+         "therefore slightly too high. Every "
+         "disagreement is listed in `docs/label_check/disagreements.md`. These labels came from an AI, not from "
+         "people.")
