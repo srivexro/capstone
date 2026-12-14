@@ -381,72 +381,6 @@ def add_noisy_variants(fam: dict, traffic: dict, vocab: set, rng: random.Random)
 
 
 # =============================================================================================
-# Review sheet for the team (docs/review/phase2_queries.md)
-# =============================================================================================
-REVIEW_KIND = {"type": "product type", "phrase": "described product", "category": "category",
-               "gender_type": "for men/women", "brand": "brand", "brand_type": "brand + product",
-               "color_type": "colour + product", "price": "price limit", "combo": "several conditions",
-               "synonym": "everyday word", "typo": "typo", "glued": "words run together",
-               "out_of_catalog": "not sold here", "service": "help question"}
-
-
-def in_words(spec: dict) -> str:
-    """A spec in plain words: {"type": "sandal", "gender": "women"} -> "sandal, for women"."""
-    if spec.get("service"):
-        return "help with an order or account"
-    if spec.get("out_of_catalog"):
-        return "a product the store doesn't sell"
-    if spec.get("brand") and not spec.get("type") and not spec.get("category"):
-        out = f"anything by {spec['brand']}"
-    else:
-        parts = [spec[k] if k != "color" else spec[k].lower() for k in ("color", "brand") if spec.get(k)]
-        parts += [" ".join(spec.get("keywords", [])), spec.get("type") or spec.get("category")]
-        out = " ".join(x for x in parts if x)
-    if spec.get("gender"):
-        out += f", for {spec['gender']}"
-    if spec.get("category") and spec.get("type"):
-        out += f" (in {spec['category']})"
-    if spec.get("price_max") is not None:
-        out += f", max ${spec['price_max']}"
-    return out
-
-
-def write_review_sheet(logs: pd.DataFrame, truth: pd.DataFrame, path: str):
-    t = truth.set_index("query")
-    sample = logs.sample(30, random_state=2026).sort_values("timestamp")
-    rows = ["| # | Shopper typed | Kind | What they wanted | Old search found |", "|---|---|---|---|---|"]
-    for i, r in enumerate(sample.itertuples(), 1):
-        rows.append(f"| {i} | `{r.query}` | {REVIEW_KIND[t.at[r.query, 'family']]} | "
-                    f"{in_words(json.loads(t.at[r.query, 'spec']))} | {r.result_count:,} |")
-    syn = ["| Shopper says | Catalog word |", "|---|---|"] + [f"| {a} | {b} |" for a, b, _ in SYNONYMS]
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(f"""# Phase 2 review: do these look like real searches?
-
-**Who:** any team member · **Time:** about 15 minutes · **What to do:** read the two tables and note anything a
-real shopper would *not* type, or a synonym pair that is wrong. Write notes at the bottom or tell Claude.
-(This file is rebuilt by `python data/generate_search_logs.py`, so copy notes elsewhere before re-running.)
-
-## 30 random searches from the simulated logs
-
-Picked at random from the {len(logs):,} logged searches, so common queries show up more often, as they would in a
-real store. "Old search found" is how many products the old keyword search returned (0 = a zero-result search).
-
-{chr(10).join(rows)}
-
-## Synonym list ({len(SYNONYMS)} pairs)
-
-Everyday words shoppers use that product titles rarely contain. The new search system uses this list; the old
-one doesn't.
-
-{chr(10).join(syn)}
-
-## Your notes
-
--
-""")
-
-
-# =============================================================================================
 # 2-5. Traffic, sessions, replay, clicks
 # =============================================================================================
 def main():
@@ -602,9 +536,6 @@ def main():
             typo_rows.append({"misspelled": bad, "correct": w})
             seen.add(bad)
     pd.DataFrame(typo_rows).to_csv(os.path.join(HERE, "typo_test_set.csv"), index=False)
-
-    os.makedirs(os.path.join(ROOT, "docs", "review"), exist_ok=True)
-    write_review_sheet(logs, truth, os.path.join(ROOT, "docs", "review", "phase2_queries.md"))
 
     # --- summary
     logs["family"] = logs["query"].map(truth.set_index("query")["family"])

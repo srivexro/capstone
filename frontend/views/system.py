@@ -12,7 +12,8 @@ page_header("Under the hood",
             "Is the search service running, is it fast enough, and how is it built? Live status comes from the "
             "running service; the model checks come from the offline tests.",
             badge="Live API + offline checks", badge_color="green", badge_icon=":material/monitor_heart:",
-            detail_adds="Adds the models in use, speed in detail and each model's own test results.")
+            detail_adds="links to the API docs and Grafana, the models in use, speed in detail, the tool behind "
+                        "each step, how the parts fit together, and each model's own test results")
 
 # ----------------------------------------------------------------------------- live status
 section("Live status")
@@ -45,12 +46,12 @@ st.markdown(
     '<div class="l">The service counts traffic, speed and empty searches for the Grafana screen</div></div>'
     '</div>', unsafe_allow_html=True)
 
-if h:
+if h and detailed():
     b = st.columns([1, 1, 4])
     b[0].link_button("API docs", f"{PUBLIC_API_URL}/docs", icon=":material/description:", width="stretch")
     b[1].link_button("Grafana", f"{os.getenv('GRAFANA_URL', 'http://localhost:3000')}/d/ecom-search",
                      icon=":material/monitoring:", width="stretch")
-else:
+elif not h:
     note(f"No search service at `{API_URL}`. The search page builds the engine inside the app when run locally. "
          "Start the full stack with `docker compose -f docker/docker-compose.yml --profile monitoring up`.",
          kind="warn")
@@ -82,9 +83,9 @@ if detailed():
         s[2].metric("p50 in Docker, pipeline", f"{snap['pipeline latency p50 (ms)']:.1f} ms", border=True)
     s[3].metric("p95 on the laptop", f"{p95:.1f} ms", border=True,
                 help="In-process, measured during the offline evaluation; varies with how busy the laptop is.")
-    note("Quote the Docker figure, because it measures the real service. The laptop figure moves between about 25 "
-         "and 38 ms depending on what else the laptop is doing; the old and new code give the same numbers when "
-         "measured back to back. Grafana shows live latency as `search_engine_latency_seconds`.")
+    note("The Docker figure is the one reported, because it measures the running service. The laptop figure moves "
+         "between about 25 and 38 ms depending on what else the laptop is doing. Grafana shows live latency as "
+         "`search_engine_latency_seconds`.")
 
 # ----------------------------------------------------------------------------- request path
 st.write("")
@@ -103,12 +104,17 @@ STEPS = [
 cards = "".join(
     f'<div class="pcard" style="gap:4px"><div style="color:#257de0;font-weight:700;font-size:.8rem">STEP {i}</div>'
     f'<div style="font-weight:650">{html.escape(t)}</div><div class="m" style="white-space:normal;line-height:1.4">'
-    f'{html.escape(d)}</div><div style="margin-top:auto"><span class="tag blue">{html.escape(tool)}</span></div></div>'
+    f'{html.escape(d)}</div>'
+    + (f'<div style="margin-top:auto"><span class="tag blue">{html.escape(tool)}</span></div>' if detailed() else "")
+    + '</div>'
     for i, (t, d, tool) in enumerate(STEPS, 1))
 st.markdown(f'<div class="pgrid" style="grid-template-columns:repeat(7,1fr);gap:10px">{cards}</div>',
             unsafe_allow_html=True)
 
 # ----------------------------------------------------------------------------- architecture
+if not detailed():
+    st.stop()
+
 st.write("")
 section("How the parts fit together", "Data flows left to right. Dashed lines are offline steps that feed this "
                                      "dashboard.")

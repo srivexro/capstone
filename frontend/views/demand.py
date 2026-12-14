@@ -3,7 +3,7 @@ the store doesn't sell."""
 import plotly.graph_objects as go
 import streamlit as st
 
-from common import (EXAMPLE_QUERIES, OUTCOME_COLORS, chart, detailed, example_cards, load_csv, note, page_header,
+from common import (C_NEW, EXAMPLE_QUERIES, OUTCOME_COLORS, chart, detailed, example_cards, load_csv, note, page_header,
                     section)
 
 # outcome names as evaluation/log_insights.py writes them -> display names (and colours) shared with other pages
@@ -24,7 +24,9 @@ page_header("Searches that found nothing",
             "the new search to see why it failed, what happens to it now, and what shoppers want that the store "
             "doesn't sell.",
             badge="Simulated shoppers · real catalog", badge_color="orange", badge_icon=":material/science:",
-            detail_adds="Below the chart, the same numbers as a table, and where help questions were sent.")
+            detail_adds="what the new search does with each kind of failed search, the numbers behind the "
+                        "chart, where help questions are sent, and the full lists of fixed and still-failing "
+                        "searches")
 
 c = st.columns(4)
 c[0].metric("Searches that found nothing", f"{total:,}", f"{len(log):,} different queries", delta_color="off",
@@ -38,12 +40,37 @@ st.write("")
 section("Examples", "Real queries from the log that used to find nothing.")
 example_cards(log, EXAMPLE_QUERIES[:3])
 
+pivot = log.pivot_table(index="failure_cause", columns="result", values="frequency", aggfunc="sum", fill_value=0)
+pivot = pivot.loc[pivot.sum(axis=1).sort_values(ascending=False).index]
+
+if not detailed():
+    # Default view: why searches failed, and what shoppers want that the shop doesn't sell. Nothing else.
+    st.write("")
+    section("Why searches found nothing", "Share of the empty searches, by the reason the old search failed.")
+    why = pivot.sum(axis=1) / total
+    fig = go.Figure(go.Bar(y=why.index, x=why.values, orientation="h", marker_color=C_NEW,
+                           text=[f"{v:.0%}" for v in why.values], textposition="outside",
+                           hovertemplate="%{y}: %{x:.1%} of empty searches<extra></extra>"))
+    fig.update_layout(xaxis=dict(tickformat=".0%", range=[0, why.max() * 1.18], title="share of empty searches"),
+                      yaxis=dict(autorange="reversed"))
+    chart(fig, 280, legend=False)
+    note(f"Most empty pages came from the way shoppers typed, not from missing products. The new search now finds "
+         f"relevant products for **{share.get('Relevant products', 0):.0%}** of these searches.")
+    st.write("")
+    section("What shoppers want that the shop doesn't sell",
+            "The most-searched products the shop doesn't stock. In a live shop this list would go to the buying "
+            "team as ideas for new products.")
+    unmet = log[log.result == HONEST].sort_values("frequency", ascending=False).head(10)
+    st.dataframe(unmet[["query", "frequency"]], hide_index=True, column_config={
+        "query": "Shopper searched for",
+        "frequency": st.column_config.ProgressColumn("Searches", min_value=0, max_value=int(unmet.frequency.max()),
+                                                     format="%d")})
+    st.stop()
+
 st.write("")
 section("Why searches found nothing, and what happens now",
         "Each bar is one reason the old search failed. The colours show what the new search does with those "
         "searches.")
-pivot = log.pivot_table(index="failure_cause", columns="result", values="frequency", aggfunc="sum", fill_value=0)
-pivot = pivot.loc[pivot.sum(axis=1).sort_values(ascending=False).index]
 fig = go.Figure()
 for label, color in OUTCOME_COLORS.items():
     if label in pivot.columns:
@@ -58,21 +85,20 @@ note(f"**Spelling mistakes** are the largest cause, and almost all are now fixed
      "still end badly: mostly typos that are themselves real English words, and unsold products that share a "
      "word with something the store sells. The \"Still failing\" tab lists them.")
 
-if detailed():
-    st.write("")
-    section("The chart in numbers", "Searches by why they failed (rows) and what the new search does now (columns).")
-    table = pivot[[c for c in OUTCOME_COLORS if c in pivot.columns]].copy()
-    table["Total"] = table.sum(axis=1)
-    table["Share of empty searches"] = table["Total"] / total
-    st.dataframe(table, column_config={
-        **{c: st.column_config.NumberColumn(c, format="%,d") for c in table.columns[:-1]},
-        "Share of empty searches": st.column_config.NumberColumn(format="percent")})
-    help_pages = (log[log.redirect != ""].groupby("redirect").frequency.sum().sort_values(ascending=False)
-                  .rename("Searches").rename_axis("Help page").reset_index())
-    if len(help_pages):
-        section("Where help questions are sent", "The rules match help words (refund, track, return...) to a page.")
-        st.dataframe(help_pages, hide_index=True,
-                     column_config={"Searches": st.column_config.NumberColumn(format="%,d")})
+st.write("")
+section("The chart in numbers", "Searches by why they failed (rows) and what the new search does now (columns).")
+table = pivot[[c for c in OUTCOME_COLORS if c in pivot.columns]].copy()
+table["Total"] = table.sum(axis=1)
+table["Share of empty searches"] = table["Total"] / total
+st.dataframe(table, column_config={
+    **{c: st.column_config.NumberColumn(c, format="%,d") for c in table.columns[:-1]},
+    "Share of empty searches": st.column_config.NumberColumn(format="percent")})
+help_pages = (log[log.redirect != ""].groupby("redirect").frequency.sum().sort_values(ascending=False)
+              .rename("Searches").rename_axis("Help page").reset_index())
+if len(help_pages):
+    section("Where help questions are sent", "The rules match help words (refund, track, return...) to a page.")
+    st.dataframe(help_pages, hide_index=True,
+                 column_config={"Searches": st.column_config.NumberColumn(format="%,d")})
 
 st.write("")
 t1, t2, t3 = st.tabs(["What shoppers want that we don't sell", "Now found", "Still failing"], key="demand_tab")

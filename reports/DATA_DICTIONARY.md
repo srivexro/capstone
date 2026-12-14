@@ -159,7 +159,7 @@ automatic judge's grades.
 
 | Field | Description |
 |---|---|
-| label_set, member_area | Set 1 (business and data), 2 (search intelligence) or 3 (system and evaluation) |
+| label_set, query_focus | Set 1 (popular queries and filters), 2 (typos and wording) or 3 (unsold, help and long tail) |
 | query_id, query, rank | The test query and the product's position in the new search's top 5 |
 | product_id, title, brand, color, gender, price, category | What the judge saw about the product |
 | ai_label | 0 not relevant, 1 partly, 2 relevant |

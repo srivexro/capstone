@@ -197,7 +197,7 @@ Full charts are in notebook Phase 3.
 Removing one part from the full search (nDCG@10, full = 0.864): without spelling correction 0.693, without filters
 0.782, without synonyms 0.826, without the relevance gate 0.864, without popularity 0.868, without meaning-based
 search 0.871. Laptop latencies vary with background load (about 25 to 38 ms for the full search); the Docker
-figure of 28.8 ms is the one to quote.
+figure of 28.8 ms measures the running service and is the one reported.
 
 ### 12.2 By kind of query (nDCG@10, or share answered correctly)
 
@@ -246,7 +246,7 @@ for both searches; the full table is `outputs/eval_by_family.csv`.
 ### 12.5 Checking the judge
 
 An AI (Claude) graded 540 products (top 5 results of 117 test queries that returned products) and 33 empty pages,
-in three sets of 50 queries, one per team member. Agreement with the automatic judge: 94% on relevant or not
+in three sets of 50 queries by kind of query. Agreement with the automatic judge: 94% on relevant or not
 (Cohen's kappa 0.59), 81% on the exact grade (kappa 0.32). Kappa is held down because almost every result is
 relevant, so two judges often agree by chance. The AI accepted 88% of the empty pages as the right answer. Most
 disagreements are words with the wrong meaning that the automatic judge accepts, such as a VR headset for "blue

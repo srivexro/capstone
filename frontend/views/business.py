@@ -3,7 +3,7 @@ and the old search's starting point."""
 import plotly.graph_objects as go
 import streamlit as st
 
-from common import (C_LEGACY, C_NEW, FULL, LEGACY, OUTCOME_COLORS, C_GOOD as GOOD, C_BAD as BAD, chart, detailed, dot_grid, color_key, trend,
+from common import (C_NEW, FULL, LEGACY, OUTCOME_COLORS, C_GOOD as GOOD, C_BAD as BAD, chart, detailed, dot_grid, color_key, trend,
                     load_csv, note, page_header, section, usd)
 from evaluation import business
 
@@ -11,8 +11,8 @@ page_header("Does better search make money?",
             "We replayed 50,000 shopper searches through the old and the new search, then estimated how many more "
             "people would buy and how quickly the system pays for itself.",
             badge="Estimate from simulated shoppers", badge_color="orange", badge_icon=":material/science:",
-            detail_adds="The first tab adds the outcome shares as a bar chart, and \"Scenarios and risks\" adds the "
-                        "full scenario table with NPV.")
+            detail_adds="the payback calculator, the exact outcome shares, the scenario table with ROI and NPV, "
+                        "the risk chart and the old search's funnel")
 
 sim = load_csv("business_kpi_simulation.csv").set_index("system")
 old, new = sim.loc[LEGACY], sim.loc[FULL]
@@ -24,24 +24,30 @@ def change(new_v, old_v, unit="%"):
 
 
 # ----------------------------------------------------------------------------- headline figures
-c = st.columns(4)
+c = st.columns(4 if detailed() else 3)
 c[0].metric("Searches that end in a purchase", f"{new.conversion_rate_pct:.1f}%",
             change(new.conversion_rate_pct, old.conversion_rate_pct), border=True,
             **trend(new.conversion_rate_pct, old.conversion_rate_pct),
             help="Conversion rate: the share of searches that end in a purchase.")
 c[1].metric("Searches where the shopper clicks", f"{new.ctr_pct:.1f}%", change(new.ctr_pct, old.ctr_pct),
             border=True, **trend(new.ctr_pct, old.ctr_pct), help="Click-through rate (CTR): searches with at least one product click.")
-c[2].metric("Shoppers who leave straight away", f"{new.bounce_rate_pct:.1f}%",
-            change(new.bounce_rate_pct, old.bounce_rate_pct), border=True,
-            **trend(new.bounce_rate_pct, old.bounce_rate_pct, lower_is_better=True),
-            help="Bounce rate: searches where the shopper leaves without clicking anything.")
-c[3].metric("Empty pages for things we sell", f"{new.zero_result_answerable_pct:.1f}%",
+if detailed():
+    c[3].metric("Shoppers who leave straight away", f"{new.bounce_rate_pct:.1f}%",
+                change(new.bounce_rate_pct, old.bounce_rate_pct), border=True,
+                **trend(new.bounce_rate_pct, old.bounce_rate_pct, lower_is_better=True),
+                help="Bounce rate: searches where the shopper leaves without clicking anything.")
+c[2].metric("Empty pages for things we sell", f"{new.zero_result_answerable_pct:.1f}%",
             change(new.zero_result_answerable_pct, old.zero_result_answerable_pct), border=True,
             **trend(new.zero_result_answerable_pct, old.zero_result_answerable_pct, lower_is_better=True), help="Zero-result searches for products the store does sell.")
 
 st.write("")
-tab_out, tab_roi, tab_scen, tab_log = st.tabs(["What happens to 100 searches", "Payback calculator",
-                                               "Scenarios and risks", "Before: the old search"], key="biz_tab")
+if detailed():
+    tab_out, tab_roi, tab_scen, tab_log = st.tabs(["What happens to 100 searches", "Payback calculator",
+                                                   "Scenarios and risks", "Before: the old search"], key="biz_tab")
+else:
+    # Default view: two questions, one after the other, and no tabs.
+    tab_out, tab_scen = st.container(), st.container()
+    tab_roi = tab_log = None
 
 # ----------------------------------------------------------------------------- outcomes
 ROWS = [("Relevant products", None), ("Empty, though we sell it", "zero_result_answerable_pct"),
@@ -89,7 +95,7 @@ assm = load_csv("roi_assumptions.csv").set_index("assumption")["value"]
 aov_default = float(assm.filter(like="average_order_value").iloc[0])
 lift_offline = float(assm["simulated_conversion_lift_pp"])
 
-with tab_roi:
+def payback_calculator():
     section("How fast does it pay for itself?",
             "Change the numbers on the left; the results update. The starting values are the team's Base case.")
     inp, out = st.columns([1, 1.55], gap="large")
@@ -153,6 +159,11 @@ with tab_roi:
         note(f"Your numbers assume purchases rise by **{realised:.3f} points** per 100 searches. Covering every cost "
              f"within a year needs **{be:.3f} points**, so the system would not pay back in 12 months.", kind="warn")
 
+
+if tab_roi is not None:
+    with tab_roi:
+        payback_calculator()
+
 DRIVERS = {"realisation": "share of the gain that is real", "monthly_searches": "searches per month",
            "delta_conversion": "simulated rise in purchases", "contribution_margin": "profit per $1 of sales",
            "aov_usd": "average order", "monthly_run_cost_usd": "cost to run per month",
@@ -161,7 +172,7 @@ DRIVERS = {"realisation": "share of the gain that is real", "monthly_searches": 
 # ----------------------------------------------------------------------------- scenarios
 with tab_scen:
     roi = load_csv("roi_scenarios.csv")
-    section("Three cases: cautious, middle and hopeful",
+    section("How quickly it pays for itself: three cases",
             "Each case assumes only part of the simulated gain is real: 10%, 25% or 50%.")
     cards = st.columns(3)
     names = {"Conservative": "Cautious", "Base": "Middle (Base)", "Optimistic": "Hopeful"}
@@ -173,9 +184,11 @@ with tab_scen:
             pb = r.payback_months
             st.caption(f"Pays back in {pb * 30:.0f} days" if pb < 2 else f"Pays back in {pb:.1f} months")
     rel_lift = 100 * (new.conversion_rate_pct / old.conversion_rate_pct - 1)
+    be_base = business.break_even_lift(aov_default, float(assm["Base: contribution_margin"]), 12, business.ASSUMPTIONS)
     note(f"The simulation raises sales by **{rel_lift:.0f}%**, more than the 15% of sales the problem statement says "
          "poor search loses. We therefore assume most of that gain would not appear in a real test, and we base the "
-         "business case on the break-even point: the smallest gain that still covers every cost.")
+         f"business case on the break-even point: the system covers every cost within a year if purchases rise by "
+         f"just **{be_base:.3f} points** per 100 searches, against {lift_offline:.2f} in the simulation.")
 
     if detailed():
         show = roi[["scenario", "realisation_of_offline_lift", "contribution_margin", "incremental_orders_per_month",
@@ -190,29 +203,31 @@ with tab_scen:
             "roi_12_months_pct": st.column_config.NumberColumn("12-month ROI", format="%,.0f%%"),
             "npv_36m_usd": st.column_config.NumberColumn("NPV, 36 months", format="$%,d")})
 
-    st.write("")
-    sens = load_csv("roi_sensitivity.csv")
-    base_roi = float(roi.loc[roi.scenario == "Base", "roi_12_months_pct"].iloc[0])
-    section("Which guess matters most?",
-            f"First-year return of the middle case ({base_roi:,.0f}%) when one number is halved (red) or raised by "
-            "half (blue). The longest bar is the biggest risk.")
-    order = (sens.pivot(index="driver", columns="change", values="roi_12_months_pct")
-             .assign(span=lambda d: (d["+50%"] - d["-50%"]).abs()).sort_values("span").index)
-    t = go.Figure()
-    for chg, color, name in [("-50%", "#ec4647", "number halved"), ("+50%", C_NEW, "number raised by half")]:
-        d = sens[sens.change == chg].set_index("driver").loc[order]
-        t.add_bar(y=[DRIVERS.get(i, i.replace("_", " ")) for i in d.index], x=d.roi_12_months_pct - base_roi,
-                  base=base_roi, orientation="h", name=name, marker_color=color,
-                  hovertemplate="%{y}, " + name + ": return %{x:,.0f}%<extra></extra>")
-    t.add_vline(x=base_roi, line_color="#5f6368", line_width=1)
-    t.update_layout(barmode="overlay", xaxis=dict(title="first-year return on investment", ticksuffix="%"))
-    chart(t, 300)
-    note("The five sales numbers all move the return by the same amount, because the extra profit is all of them "
-         "multiplied together: halving any one halves the profit. The two costs matter much less. A real test should "
-         "therefore focus on measuring how much of the gain is real.")
+if detailed():
+    with tab_scen:
+        st.write("")
+        sens = load_csv("roi_sensitivity.csv")
+        base_roi = float(roi.loc[roi.scenario == "Base", "roi_12_months_pct"].iloc[0])
+        section("Which guess matters most?",
+                f"First-year return of the middle case ({base_roi:,.0f}%) when one number is halved (red) or raised by "
+                "half (blue). The longest bar is the biggest risk.")
+        order = (sens.pivot(index="driver", columns="change", values="roi_12_months_pct")
+                 .assign(span=lambda d: (d["+50%"] - d["-50%"]).abs()).sort_values("span").index)
+        t = go.Figure()
+        for chg, color, name in [("-50%", "#ec4647", "number halved"), ("+50%", C_NEW, "number raised by half")]:
+            d = sens[sens.change == chg].set_index("driver").loc[order]
+            t.add_bar(y=[DRIVERS.get(i, i.replace("_", " ")) for i in d.index], x=d.roi_12_months_pct - base_roi,
+                      base=base_roi, orientation="h", name=name, marker_color=color,
+                      hovertemplate="%{y}, " + name + ": return %{x:,.0f}%<extra></extra>")
+        t.add_vline(x=base_roi, line_color="#5f6368", line_width=1)
+        t.update_layout(barmode="overlay", xaxis=dict(title="first-year return on investment", ticksuffix="%"))
+        chart(t, 300)
+        note("The five sales numbers all move the return by the same amount, because the extra profit is all of them "
+             "multiplied together: halving any one halves the profit. The two costs matter much less. A real test should "
+             "therefore focus on measuring how much of the gain is real.")
 
 # ----------------------------------------------------------------------------- baseline log
-with tab_log:
+def old_search_funnel():
     kpi = load_csv("log_kpis.csv").set_index("kpi")["value"]
     funnel = load_csv("search_funnel.csv")
     section("Where the old search lost shoppers",
@@ -234,3 +249,8 @@ with tab_log:
     note(f"**{100 - 100 * funnel['count'].iloc[1] / top:.0f}%** of searches showed no results at all, and "
          f"{100 * funnel['count'].iloc[3] / top:.1f}% ended in a purchase. The new search is built to answer most of "
          "those empty searches.")
+
+
+if tab_log is not None:
+    with tab_log:
+        old_search_funnel()

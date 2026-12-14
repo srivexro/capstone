@@ -28,7 +28,8 @@ page_header("Try the search",
             "Type a query the way a shopper would, typos included. The strip below shows what the new search did "
             "with it, and the two columns compare its results with the old search.",
             badge="Live demo · 16,000 Amazon US products", badge_icon=":material/storefront:",
-            detail_adds="Below the results, \"Why this order?\" shows each product's relevance and final score.")
+            detail_adds="the tool behind each step, each product's relevance and final score, and the raw API "
+                        "response")
 
 if "q" not in st.session_state:
     st.session_state.q = EXAMPLES[0]
@@ -86,8 +87,23 @@ elif res["result_count"] == 0:
 else:
     outcome = f"{res['result_count']} products"
 steps.append(("Result", f"{e(outcome)} in {res['latency_ms']:.0f} ms", True))
-st.markdown('<div class="steps">' + "".join(f'<div class="step {"on" if on else ""}"><b>{k}</b>{v}</div>'
-                                            for k, v, on in steps) + "</div>", unsafe_allow_html=True)
+
+# Detailed view: the tool behind each step, under the plain description.
+src = res.get("intent_source", "")
+recovery = ", ".join(s.replace("_", " ") for s in res.get("recovery_steps") or [])
+TECH = ["normaliser", "SymSpell",
+        f"FastText, {res['intent_confidence']:.0%} sure" if src == "fasttext" else "rule layer",
+        "rule-based extraction",
+        f"Qdrant + BM25, gate 0.55{' · ' + e(recovery) if recovery else ''}"]
+
+
+def step_html(i, k, v, on):
+    tech = f'<span class="tech">{TECH[i]}</span>' if detailed() else ""
+    return f'<div class="step {"on" if on else ""}"><b>{k}</b>{v}{tech}</div>'
+
+
+st.markdown('<div class="steps">' + "".join(step_html(i, k, v, on) for i, (k, v, on) in enumerate(steps))
+            + "</div>", unsafe_allow_html=True)
 
 # ----------------------------------------------------------------------------- old vs new
 left, right = st.columns([1, 2.3], gap="large")

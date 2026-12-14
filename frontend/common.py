@@ -94,6 +94,7 @@ h3 {font-size: 1.2rem !important; padding-top: 0.4rem !important;}
        font-size: 0.82rem; color: #8a8f98; position: relative;}
 .step b {display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px;}
 .step.on {border-color: #84b9f3; background: #f4f8fd; color: #191919;} .step.on b {color: #1b64be;}
+.step .tech {display: block; margin-top: 4px; font-size: 0.72rem; color: #1b64be; font-family: ui-monospace, monospace;}
 .colhead {font-weight: 650; font-size: 1rem; padding: 8px 12px; border-radius: 10px; margin-bottom: 10px;}
 .colhead.old {background: #f2f2f2; color: #5f6368;} .colhead.new {background: #e8f1fc; color: #1b5fae;}
 .olist {display: flex; flex-direction: column; gap: 8px;}
@@ -199,7 +200,9 @@ def page_header(title: str, lede: str, badge: str | None = None, badge_color: st
                 detail_adds: str | None = None) -> None:
     """Badge (what kind of data this is), glossary and detail switch, title, and the page's question.
 
-    detail_adds: what Detailed view adds on this page, shown under the title while it is on, so the reader sees
+    detail_adds: what Detailed view adds on this page, as a lower-case phrase without a full stop
+    ("the payback calculator and ..."). With the
+    switch off it is offered in one line under the title; with it on it is confirmed there, so the reader sees
     the switch take effect even when the extra charts are further down the page."""
     # Switch and glossary sit in a right-aligned row sized to its content, so the switch label is never cut
     # short ("Detailed ...") on a narrow window, as it was in fixed-width columns.
@@ -215,12 +218,16 @@ def page_header(title: str, lede: str, badge: str | None = None, badge_color: st
             if "_detail_toggle" not in st.session_state:
                 st.session_state._detail_toggle = detailed()
             st.toggle("Detailed view", key="_detail_toggle", on_change=_sync_detail,
-                      help="Shows the technical charts, tables and terms used in the viva.", width="content")
+                      help="Off: the main findings in plain words. On: the technical measures, method checks and full "
+                           "tables behind them.", width="content")
         glossary_button()
     st.title(title, anchor=False)
     st.markdown(f'<p class="lede">{_md(lede)}</p>', unsafe_allow_html=True)
-    if show_detail_switch and detailed() and detail_adds:
-        st.info(f"**Detailed view is on.** {detail_adds}", icon=":material/tune:")
+    if show_detail_switch and detail_adds:
+        if detailed():
+            st.info(f"**Detailed view is on.** This page now also shows {detail_adds}.", icon=":material/tune:")
+        else:
+            st.caption(f":material/tune: Switch on **Detailed view** (top right) for {detail_adds}.")
 
 
 def section(title: str, caption: str | None = None) -> None:
