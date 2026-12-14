@@ -1,95 +1,186 @@
-# Data Dictionary — Synthetic Datasets
+# Data dictionary
 
-All files in `data/` are synthetic and seeded/reproducible:
-`python data/generate_data.py && python data/generate_click_logs.py && python -m evaluation.build_test_set`.
-No real customer or transaction data is used anywhere in this project.
+The product catalog is real: a sample of the Amazon Products Dataset 2023 (US) by asaniczka on Kaggle, under the
+ODC-By licence (`data/raw/README.md` says where to download it). Search logs, click logs and stock status are
+simulated from that catalog. No real customer or transaction data is used anywhere in the project.
 
-## products.csv
+Rebuild everything in this order (fixed random seeds, so the output is the same on every computer):
+
+```
+python data/prepare_catalog.py
+python data/generate_search_logs.py
+python app/train_intent.py
+python -m evaluation.build_test_set
+python -m evaluation.tune_threshold
+python -m evaluation.run_evaluation
+python -m evaluation.log_insights
+```
+
+---
+
+## Catalog
+
+### products.csv (16,000 rows, real with derived fields)
+
+Written by `data/prepare_catalog.py`: 16 everyday categories, cleaned, 1,000 random products per category.
+
+| Field | Type | Source | Description |
+|---|---|---|---|
+| product_id | string | project | Project identifier, `P00001` to `P16000` |
+| asin | string | Amazon | Amazon product identifier |
+| title | string | Amazon | Product title as listed; the main text the search works on |
+| description | string | derived | One or two sentences written from the product's attributes (type, colour, category, price, rating), because the dataset has no description |
+| category | string | Amazon | One of 16 categories; Amazon's "Cell Phones & Accessories" is shown as "Phone Accessories" because it holds no phones |
+| department | string | project | Group of categories, e.g. "Fashion", "Electronics & Watches" |
+| brand | string | derived | Brand read from the first words of the title, using `brand_vocabulary.csv`; "Unbranded" when none is found (82% of products) |
+| product_type | string | derived | What the product is ("backpack", "watch", "shoe"), from the title and category; 423 types |
+| color | string | derived | Colour named in the title; "Unknown" when none (73% of products) |
+| gender | string | derived | "men", "women", "unisex" or "any", from the category and title |
+| price | float | Amazon | Price in US dollars ($0.49 to $1,180.59; median $29.98) |
+| list_price | float | Amazon | Price before discount |
+| discount_pct | float | derived | (list_price − price) / list_price × 100 |
+| stars | float | Amazon | Average rating, 1 to 5; 0 means not rated |
+| reviews | int | Amazon | Number of reviews |
+| bought_last_month | int | Amazon | Units bought in the month before the scrape; the real popularity signal |
+| is_best_seller | bool | Amazon | Amazon best-seller badge (1.3% of products) |
+| popularity | float | derived | 0 to 1: 50% units bought last month, 30% reviews (both as percentiles within the category), 20% star rating |
+| in_stock | int (0/1) | simulated | 1 for 92% of products at random; the dataset has no stock data |
+| product_url | string | Amazon | `https://www.amazon.com/dp/<asin>` |
+| image_url | string | Amazon | Product image on Amazon's image server |
+
+### catalog_cleaning_log.csv
+
+One row per cleaning step, with rows before and after, rows removed and the reason. From 1,426,337 listings to
+16,000 products (notebook Phase 3.1).
+
+### brand_vocabulary.csv (1,374 brands)
+
+| Field | Description |
+|---|---|
+| brand | Brand name as it appears in titles |
+| titles_starting_with_it | Number of cleaned catalog titles that start with this word (empty for the hand-checked list) |
+| first_word_share | Of the titles containing the word, the share that start with it; a word that usually opens a title is probably a brand |
+| source | "learned from titles" (1,335) or "hand-checked list" (39 multi-word brands such as Under Armour) |
+
+---
+
+## Simulated behaviour
+
+### search_logs.csv (50,000 rows, simulated)
+
+Written by `data/generate_search_logs.py`. 90 days (1 June to 29 August 2023), 26,161 shopping visits.
+
 | Field | Type | Description |
 |---|---|---|
-| product_id | string | Unique product identifier (e.g. `P00001`) |
-| title | string | Product title (brand + type + color) |
-| description | string | Short marketing description |
-| category | string | Category, e.g. `Footwear-Men` (contains deliberately messy variants pre-cleaning) |
-| brand | string | Brand name (contains deliberate nulls pre-cleaning) |
-| price | int | Price in local currency (contains deliberate invalid values pre-cleaning) |
-| color | string | Product color, where applicable |
-| in_stock | int (0/1) | Availability flag |
+| search_id | string | Unique search, `SR0000001` |
+| session_id | string | Shopping visit; one visit can hold several searches |
+| query | string | Query as the shopper typed it (4,649 different queries) |
+| timestamp | datetime | Time of the search; evening peaks and busier weekends |
+| result_count | int | Number of products the old keyword search really returned for this query |
+| clicked | int (0/1) | The shopper clicked at least one product |
+| purchased | int (0/1) | The search ended in a purchase |
 
-## search_logs.csv
-| Field | Type | Description |
-|---|---|---|
-| search_id | string | Unique search event ID |
-| session_id | string | Session grouping multiple searches |
-| query | string | Raw customer query text (contains deliberate nulls pre-cleaning) |
-| timestamp | datetime | Search event time |
-| result_count | int | Number of results the (baseline keyword) search returned |
-| clicked | int (0/1) | Whether any result was clicked |
-| purchased | int (0/1) | Whether the search led to a purchase |
+### click_logs.csv (48,645 rows, simulated)
 
-## click_logs.csv
-Generated by `data/generate_click_logs.py` (v2). For every search with `clicked = 1`, the products the legacy
-keyword engine showed are graded by the relevance oracle and clicks are sampled with a position-based click
-model (examination 0.85^(rank−1) × attractiveness by grade). If the search has `purchased = 1`, exactly one
-clicked product is purchased. v1 (in `generate_data.py`) picked products at random, unrelated to the query;
-only ~2.5% of its clicks were on a relevant product, versus ~81% in v2.
+One row per clicked product. Shoppers look at results with probability 0.85^(position − 1) and click and buy
+more often when a product is relevant (graded by `evaluation/oracle.py`), popular and in stock.
 
 | Field | Type | Description |
 |---|---|---|
-| click_id | string | Unique click event ID |
-| search_id | string | Foreign key to search_logs |
-| product_id | string | Foreign key to products |
-| clicked | int (0/1) | Always 1 (only clicked events are logged) |
-| add_to_cart | int (0/1) | Whether the clicked product was added to cart |
-| purchased | int (0/1) | Whether the clicked product was purchased |
+| click_id | string | Unique click, `C0000001` |
+| search_id | string | The search it came from (key to search_logs) |
+| product_id | string | The product clicked (key to products) |
+| position | int | Position of the product on the results page, from 1 |
+| clicked | int (0/1) | Always 1; only clicks are logged |
+| add_to_cart | int (0/1) | Added to the cart |
+| purchased | int (0/1) | Bought (5,083 purchases in 4,798 searches) |
 
-## query_intent_labels.csv
-| Field | Type | Description |
+### simulation_truth/query_specs.csv (6,374 rows, simulated)
+
+What each simulated shopper actually wanted. Used only for evaluation and the log insights; the search engine
+never reads it.
+
+| Field | Description |
+|---|---|
+| query | Query as typed |
+| clean_query | The clean query it was made from (the same as `query` unless a typo, missing space or synonym was added) |
+| family | Kind of query, e.g. `typo`, `glued`, `synonym`, `out_of_catalog`, `service` |
+| base_family | Kind of the clean query before it was changed |
+| intent | The intent label (see below) |
+| spec | JSON description of the need, e.g. `{"type": "sandal", "gender": "women", "price_max": 40}` |
+
+---
+
+## Training and test data for the parts of the search
+
+### query_intent_labels.csv (6,374 rows)
+
+| Field | Description |
+|---|---|
+| query | Query text |
+| intent | `product_search` (2,920), `attribute_search` (1,876, a product with colour or gender), `price_filter` (1,209), `brand_search` (327) or `non_product_service_query` (42, help questions) |
+
+### synonym_dictionary.csv (54 rows)
+
+| Field | Description |
+|---|---|
+| term | Everyday word a shopper uses ("rucksack", "trainers") |
+| canonical_synonym | Word the catalog uses ("backpack", "sneaker") |
+
+### typo_test_set.csv (410 rows)
+
+| Field | Description |
+|---|---|
+| misspelled | Misspelled word |
+| correct | The word it should be corrected to |
+
+### eval_queries.csv (651 rows)
+
+The labelled evaluation set, written by `evaluation/build_test_set.py`.
+
+| Field | Description |
+|---|---|
+| query_id | `Q0000` to `Q0650` |
+| query | Query as a shopper would type it |
+| family | One of 17 kinds: `type`, `phrase`, `category`, `gender_type`, `color_type`, `brand`, `brand_type`, `price`, `combo`, `typo`, `glued`, `synonym`, `synonym_heldout`, `out_of_catalog`, `ooc_heldout`, `service`, `service_heldout`. The three `_heldout` kinds appear in no log or word list. |
+| expected | `results` (a product query), `zero` (a product the shop doesn't sell: the right answer is an honest empty page) or `redirect` (a help question) |
+| spec | JSON description of the need, graded by `evaluation/oracle.py` |
+| searches_in_log | How often the query was searched in the log (0 for held-out queries) |
+| split | `dev` (used only to tune the relevance gate) or `test` (all reported results); 50/50 within each kind |
+
+Relevance grades from the automatic judge: **2** exactly right (the right kind of product and every stated
+condition holds), **1** partly right (right kind of product but a condition fails, or a close substitute),
+**0** wrong.
+
+### label_check/judgements.csv (540 rows) and label_check/empty_pages.csv (33 rows)
+
+The second judge (Section 12.5 of the final report). Labels were made by an AI (Claude) without seeing the
+automatic judge's grades.
+
+| Field | Description |
+|---|---|
+| label_set, member_area | Set 1 (business and data), 2 (search intelligence) or 3 (system and evaluation) |
+| query_id, query, rank | The test query and the product's position in the new search's top 5 |
+| product_id, title, brand, color, gender, price, category | What the judge saw about the product |
+| ai_label | 0 not relevant, 1 partly, 2 relevant |
+| system_answer, ai_says_empty_is_right | For empty pages: what the search answered, and whether showing nothing was right |
+
+---
+
+## Outputs (`outputs/`)
+
+| File | Written by | Content |
 |---|---|---|
-| query | string | Query text |
-| intent | string | One of: product_search, category_search, price_filter, brand_search, attribute_search, non_product_service_query |
-
-## synonym_dictionary.csv
-| Field | Type | Description |
-|---|---|---|
-| term | string | Customer-facing term |
-| canonical_synonym | string | Catalog-aligned equivalent term |
-
-## typo_test_set.csv
-| Field | Type | Description |
-|---|---|---|
-| misspelled | string | Synthetically typo'd token |
-| correct | string | Ground-truth correct token |
-
-## eval_queries.csv
-Labeled evaluation set built by `evaluation/build_test_set.py`. Ground truth is computed from catalog attributes
-by `evaluation/oracle.py`, independently of the search system.
-
-| Field | Type | Description |
-|---|---|---|
-| query_id | string | Unique ID (`Q0000`) |
-| query | string | Query text as a shopper would type it |
-| family | string | Query template: type, brand_type, type_price, brand_type_price, color_type, gender_type, brand_only, brand_category, brand_alias, out_of_catalog, service |
-| perturbation | string | clean, typo, glued, synonym_dict, synonym_heldout, brand_alias |
-| expected | string | `results` (answerable), `zero` (store does not sell it), `redirect` (help question) |
-| spec | JSON | Structured intent the query was generated from, e.g. `{"brand": "Nike", "type": "Running Shoes", "price_max": 3000}` |
-| split | string | `dev` (used to tune the relevance threshold) or `test` (all reported numbers) |
-| in_search_logs | bool | Whether the exact query appears in historical search logs |
-
-Relevance grades: 2 = exact (right type/category, all constraints met), 1 = acceptable substitute
-(same product family, all constraints met), 0 = irrelevant.
-
-## Key outputs (generated by the notebook into outputs/)
-- `products_clean.csv`, `search_logs_clean.csv` — post-cleaning datasets (Phase 3)
-- `product_embeddings.npy`, `product_embeddings_metadata.csv` — Phase 7
-- `zero_result_recovery_log.csv` — Phase 10: outcome of every historical zero-result query
-- `monitoring_snapshot.csv` — Phase 14 offline replay of the monitoring KPIs
-- `threshold_tuning_dev.csv/.png` — Phase 16.2 relevance-gate tuning on the dev split
-- `evaluation_per_query.csv`, `eval_summary.csv`, `eval_by_perturbation.csv`, `eval_by_family.csv`,
-  `eval_significance.csv` — Phase 16 test-split results (15 system variants)
-- `business_kpi_simulation.csv` — calibrated click-model CTR / bounce / conversion on historical traffic
-- `roi_assumptions.csv`, `roi_scenarios.csv`, `roi_sensitivity.csv` — Phase 16.5 / 17 ROI model
-- `powerbi_*.csv` — Power BI-ready exports (KPI summary, zero-result analysis, funnel, query performance,
-  model evaluation, before/after, business KPIs, ROI scenarios)
-- `eda_*.png`, `eval_ablation.png`, `eval_by_perturbation.png`, `business_kpis.png`, `roi_scenarios.png`,
-  `recovery_rate_by_cause.png` — charts
+| `log_kpis.csv`, `search_funnel.csv` | `evaluation/log_insights.py` | Old search's KPIs and funnel, straight from the log |
+| `zero_result_recovery_log.csv` | `evaluation/log_insights.py` | Every query that returned nothing in the log: why it failed and what the new search does with it |
+| `intent_metrics.csv`, `intent_confusion.csv`, `intent_train.txt`, `intent_test.txt` | `app/train_intent.py` | Intent model results per class and its training and test files |
+| `threshold_tuning_dev.csv/.png` | `evaluation/tune_threshold.py` | Relevance-gate settings tried on the dev half, with the chosen one marked |
+| `eval_summary.csv` | `evaluation/run_evaluation.py` | Every system variant on the test half: precision, recall, MRR, nDCG, empty pages, help routing, latency |
+| `evaluation_per_query.csv` | `evaluation/run_evaluation.py` | The same, one row per system and query |
+| `eval_by_family.csv`, `eval_significance.csv` | `evaluation/run_evaluation.py` | Results by kind of query; paired bootstrap tests |
+| `component_evaluation.csv` | `evaluation/run_evaluation.py` | Each part's own measure, mapped to the business measure it moves |
+| `business_kpi_simulation.csv` | `evaluation/run_evaluation.py` | Click-through, bounce and conversion for both searches from the calibrated click model |
+| `roi_assumptions.csv`, `roi_scenarios.csv`, `roi_sensitivity.csv`, `roi_scenarios_alternative_realisation.csv` | `evaluation/run_evaluation.py` | ROI inputs, the three scenarios, one-at-a-time sensitivity, and the 25/50/50% alternative |
+| `label_check_agreement.csv`, `label_check_confusion.csv` | `evaluation/label_check.py` | Agreement between the AI labels and the automatic judge |
+| `monitoring_snapshot.csv` | `evaluation/replay_traffic.py` | 600 logged searches sent to the running Docker stack: outcomes and latency |
+| `*.png` | the scripts above | Charts used in the reports |

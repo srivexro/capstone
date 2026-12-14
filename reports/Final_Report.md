@@ -1,237 +1,375 @@
-# Dynamic E-Commerce Search & Zero-Result Query Resolution System
-## MBA Business Analytics Capstone — Final Report (Problem Statement 13)
+# Dynamic e-commerce search and zero-result query resolution
 
-> All data is synthetic and all results are offline/simulated (labelled **SIMULATED** throughout). They
-> demonstrate the method and its expected direction of impact, not a measured business outcome.
+MBA Business Analytics capstone, final report (Problem Statement 13)
+
+> The product catalog is real: 16,000 products from the Amazon Products Dataset 2023 (US). Search and click logs
+> are simulated from that catalog, because no shop publishes its own. Every business figure built on the logs is
+> an offline estimate, not a measured result, and is marked "simulated" where it appears.
 
 ---
 
-## 1. Executive Summary
-Shoppers who mistype, glue words together, use colloquial terms or ask for something the store does not sell
-end up on **zero-result or irrelevant result pages**, a direct loss of demand. This project builds the search
-stack Problem Statement 13 specifies (SymSpell, FastText, Sentence-Transformers dense retrieval, Qdrant, FastAPI,
-Docker, Grafana) and evaluates it against the legacy keyword engine on an **independent, labelled test set**.
+## 1. Executive summary
 
-Key results (SIMULATED, test split, 495 queries):
+When shoppers mistype a word, type two words together, use an everyday word the catalog doesn't use, or ask for
+something the shop doesn't sell, a basic keyword search shows an empty page or unrelated products, and the sale is
+lost. This project builds the search that Problem Statement 13 describes (SymSpell, FastText,
+Sentence-Transformers with Qdrant, FastAPI, Docker and Grafana) and tests it against the shop's old keyword search
+on 327 held-out queries.
 
-| | Legacy keyword search | New pipeline |
+| Measure (test queries) | Old keyword search | New search |
 |---|---|---|
-| nDCG@10 | 0.585 | **0.879** (+0.29, 95% CI 0.26–0.33) |
-| Precision@10 | 0.40 | **0.80** |
-| Best result is an exact match | 54.6% | **88.9%** |
-| Glued-word queries ("nikemen"), nDCG@10 | 0.10 | **0.89** |
-| Help questions routed to help pages | 0% | **100%** |
-| p95 latency (Docker + Qdrant server) | – | **29.4 ms** (target 30 ms) |
+| nDCG@10 (best products ranked first, 0 to 1) | 0.55 | 0.86 (gain +0.32, 95% interval 0.27 to 0.37) |
+| Precision@10 (useful results in the top 10) | 0.61 | 0.92 |
+| Empty pages for products the shop sells | 24.5% | 1.1% |
+| Requests for unsold products answered "not sold here" | 40% | 80% |
+| Help questions sent to the right help page | 0% | 97% |
+| 95th-percentile latency in Docker | not applicable | 28.8 ms (target 30 ms) |
 
-Replayed on historical traffic with a calibrated click model: **CTR 66.1% → 72.1%, bounce 33.9% → 27.9%,
-conversion per search 11.8% → 14.0%** (SIMULATED). Under deliberately cautious assumptions (2M searches/month,
-only 10–50% of the offline lift realised), the project pays back in **0.2–2.4 months**. It breaks even within
-12 months if the live conversion lift is just **0.05–0.08 percentage points**, about 3% of the offline estimate.
+Replayed on the 50,000 logged searches with a calibrated click model, the new search raises click-through from
+57.8% to 69.0%, lowers bounce from 42.2% to 31.0% and raises conversion per search from 9.6% to 12.0% (simulated).
+The team assumes only 10%, 25% or 50% of that gain would appear in a live test. On that basis the project pays
+back in 2.6, 0.6 or 0.2 months. In the Base case it breaks even within 12 months if conversion rises by just
+0.06 percentage points, about 1/40 of the simulated gain.
 
 ## 2. Introduction
-E-commerce search is the highest-intent surface on a shopping site: a shopper who searches has already decided
-to look for something. This capstone treats search quality as a measurable business asset. Every technical
-component is tied to a KPI, measured in isolation (ablation), and the combined effect is translated into
-conversion, bounce rate and ROI.
 
-## 3. Business Problem
-The platform loses sales to zero-result and irrelevant searches caused by typos, colloquial terms and semantic
-gaps (brief: up to 15% of potential sales). Phase 3 EDA of the historical log found a **7.75% zero-result rate**,
-33.9% bounce and 11.8% conversion per search. Zero-result volume splits into three causes with different owners:
-fixable typos/vocabulary gaps (search team), help questions typed into product search (CX routing), and
-genuine assortment gaps (merchandising). See `reports/MBA_Business_Analysis.md` Sections 1–3.
+A shopper who searches has already decided to look for something, so search is where a shop captures most of
+its intent to buy. This project treats search quality as a business asset. Every part of the system is tied to a
+business measure, tested on its own and in combination, and the combined effect is converted into clicks,
+purchases and return on investment.
+
+## 3. Business problem
+
+Problem Statement 13 says online stores lose up to 15% of sales to empty and irrelevant search results caused by
+typos, everyday wording and gaps in meaning. In the simulated search log, the old keyword search showed an empty
+page for 16.2% of the 50,000 searches; 57.8% of searches got a click and 9.6% ended in a purchase.
+
+The 8,090 empty searches have different causes and therefore different owners:
+
+| Cause | Share of empty searches | Example | Owner |
+|---|---|---|---|
+| Spelling mistake | 54% | "wathc", "headphnes" | search team |
+| Help question typed into product search | 18% | "track my order" | customer service and search |
+| Words typed together | 12% | "wirelessearbuds" | search team |
+| Product the shop doesn't sell | 10% | "lawn mower", "graphics card" | buying team |
+| Everyday word the catalog doesn't use | 3% | "billfold", "wellies" | search team |
+| Combination of filters too narrow | 2% | "ivory toy" | search team |
+
+About 70% of the empty pages are search problems. Showing products for the other two causes would be a false fix:
+a help question needs the help page, and an unsold product needs an honest answer.
 
 ## 4. Objectives
-1. Quantify the zero-result problem and its causes (Phase 3).
-2. Build each pipeline component and validate it in isolation (Phases 4–11).
-3. Ship it as a deployable, monitored service meeting the sub-30 ms target (Phases 12–14).
-4. Evaluate against the legacy engine with independent labels, ablations and significance tests, and translate
-   the result into business KPIs and ROI (Phase 16–17).
 
-## 5. Literature / Industry Context
-Modern e-commerce search combines **lexical matching** (BM25: precise on brand/model terms) with **dense
-retrieval** (bi-encoders such as DPR / Sentence-Transformers: robust to wording differences), preceded by query
-understanding (spelling correction, intent classification, attribute extraction) and followed by business-aware
-ranking. Offline evaluation uses graded relevance (nDCG); click models (position-based / cascade) link ranking
-quality to user behaviour. This project implements that architecture at capstone scale.
+1. Measure the zero-result problem and its causes (notebook Phase 3).
+2. Build each part of the search and test it on its own (Phases 4 to 11).
+3. Deliver it as a monitored web service that answers within 30 ms (Phases 12 to 15).
+4. Test it against the old search with an independent judge, ablations and significance tests, and translate the
+   result into business measures and ROI (Phases 16 and 17).
 
-## 6. Dataset & Variables
-All synthetic and seeded (`reports/DATA_DICTIONARY.md`):
-- **products.csv**: 743 rows (524 after cleaning: duplicates, invalid prices, missing brands/colours fixed).
-- **search_logs.csv**: 6,285 searches after cleaning, with result count, click and purchase flags.
-- **click_logs.csv (v2)**: 6,797 clicks. The original generator assigned clicks to *random* products, so only
-  2.5% landed on a relevant product. `data/generate_click_logs.py` regenerates them with a position-based click
-  model over what the legacy engine showed: 81% relevant. Search-level KPIs are unchanged.
-- **query_intent_labels.csv**, **synonym_dictionary.csv**, **typo_test_set.csv**: component training/test data.
-- **eval_queries.csv**: 971 labelled evaluation queries (Section 12), 50/50 dev/test split.
+## 5. Industry context
 
-## 7. Methodology
-- **One code base**: the notebook imports `app/search_engine.py`, the same module the API serves, so the
-  evaluated system *is* the deployed system.
-- **Independent ground truth**: relevance is computed from catalog attributes (brand, type, colour, gender,
-  price) by `evaluation/oracle.py`, never by the system under test. Grades: 2 exact, 1 substitute, 0 irrelevant.
-- **Realistic test set**: 8 query families × 6 perturbations (clean, typo, glued, dictionary synonym, held-out
-  synonym, brand alias) + out-of-catalog and help-question negatives. Only 6.9% overlap with training logs.
-- **Dev/test discipline**: the only tuned parameter (semantic gate threshold) is chosen on dev with a rule fixed
-  in advance; every reported number comes from test.
-- **Ablation**: components added one at a time and removed one at a time; paired-bootstrap 95% CIs.
-- **Business translation**: a click model calibrated to the observed historical CTR and conversion converts
-  ranking quality into KPIs on the historical traffic mix.
+Modern shop search combines keyword matching (BM25, precise on brand and model names) with meaning-based
+retrieval (bi-encoders such as DPR and Sentence-Transformers, which handle different wording). Query
+understanding comes first: spelling correction, deciding what kind of search it is, and extracting attributes such
+as brand and price. Ranking that weighs business signals such as stock and popularity comes last. Offline
+evaluation uses graded relevance (nDCG), and click models link ranking quality to shopper behaviour. This project
+implements that design at capstone scale.
 
-## 8. System Architecture
+## 6. Data
+
+Details of every field are in `reports/DATA_DICTIONARY.md`.
+
+- **Catalog** (`data/products.csv`, real). Of 1,426,337 Amazon US listings in 248 categories, the team kept 16
+  everyday categories (182,234 listings), removed listings with no price, titles under three words, non-English
+  titles, duplicate titles and extreme prices (168,661 left), and drew a random sample of 1,000 per category:
+  16,000 products. Brand and colour are read from titles, a short description is written from each product's
+  attributes, and stock status is simulated.
+- **Search and click logs** (simulated, `data/generate_search_logs.py`). 50,000 searches in 26,161 visits over 90
+  days (4,649 different queries) and 48,645 product clicks. Queries are built from the real catalog and include
+  typos, words typed together, everyday words, unsold products and help questions. Each search was really run
+  through the old keyword search, so the logged result counts are computed, not assumed. Clicks follow a
+  position-based click model.
+- **Training and test data**: 6,374 labelled queries for the intent model, 410 misspellings for spelling
+  correction, a 54-pair synonym list, and 651 evaluation queries split 50/50 into dev and test.
+
+## 7. Method
+
+- **One code base.** The notebook, the API, the dashboard and the evaluation all use `app/search_engine.py`, so
+  the system that was tested is the system that is served.
+- **Independent judge.** `evaluation/oracle.py` grades each product against what the shopper asked for (2 exactly
+  right, 1 partly right, 0 wrong), using only catalog facts. It never looks at either search's output.
+- **Second judge.** An AI (Claude) graded the top 5 results of 150 test queries without seeing the automatic
+  judge's grades (Section 12.5).
+- **Realistic test set.** Every kind of query in the log, plus held-out queries that appear in no log or word
+  list: new everyday words, new unsold products and new help questions.
+- **Dev and test kept apart.** The relevance gate was tuned on the dev half with a rule fixed in advance; every
+  reported number comes from the test half.
+- **Ablation.** Parts are added one at a time and removed one at a time. Differences are tested with a paired
+  bootstrap (2,000 resamples).
+- **Business translation.** A click model calibrated to the click-through and conversion seen in the log turns
+  ranking quality into business measures on the logged traffic.
+
+## 8. System architecture
+
 ```
- Ingestion            Processing / Modeling                                   Serving            Monitoring / BI
- ---------            ---------------------                                   -------            ---------------
- products.csv  -->  catalog cleaning --> embeddings (Sentence-Transformers) --> Qdrant (vectors + payload)
- search_logs   -->  SymSpell dictionary (catalog + clean log vocabulary)
- click_logs    -->  purchase-rate signal (Bayesian-smoothed)
- intent labels -->  FastText intent model (quantized .ftz)
-                                                                            FastAPI /search
- query --> normalize --> SymSpell correct/segment --> intent (FastText + rules) --+--> help redirect
-                                                                                  |
-          --> constraints (brand/colour/gender/price, aliases) as filters ------- +
-          --> hybrid retrieval: Qdrant dense  +  BM25/coverage with synonyms
-          --> relevance gate (cosine >= 0.35 or lexical head-noun match)
-          --> recovery: relax price -> colour -> brand -> gender | else "out_of_catalog"
-          --> rank: 0.7 relevance + 0.15 in-stock + 0.15 purchase rate
-          --> JSON (products + corrections, intent, filters, recovery steps, reason)  --> Prometheus --> Grafana
-                                                                                       evaluation/ --> Power BI CSVs
+Ingestion             Processing and models                       Serving              Users and monitoring
+---------             ---------------------                       -------              --------------------
+Amazon catalog  -->   cleaning --> embeddings (Sentence-Transformers) --> Qdrant
+search logs     -->   SymSpell dictionary, synonym list             |
+labelled queries -->  FastText intent model                         v
+                                                               FastAPI /search  -->  Streamlit dashboard
+                                                                     |          -->  Prometheus --> Grafana
+offline evaluation (judge, click model, ROI) --> outputs/*.csv -------------------->  Streamlit dashboard
+
+One request:
+query --> clean up --> fix spelling and split words (SymSpell) --> kind of search (FastText + rules)
+      --> help question? send to the help page
+      --> filters: brand, colour, gender, price
+      --> find candidates: Qdrant (meaning) + BM25 with synonyms (keywords), score = 0.6 x meaning + 0.4 x keywords
+      --> relevance gate (similarity 0.55, keyword coverage 0.67)
+      --> nothing left? relax price, then colour, brand, gender; else answer "not sold here"
+      --> rank: 0.70 x relevance + 0.15 x in stock + 0.15 x popularity
+      --> JSON answer with corrections, intent, filters, recovery steps and the reason for an empty page
 ```
-Deployment: `docker compose -f docker/docker-compose.yml --profile monitoring up --build` starts the API (CPU
-PyTorch, embedding model baked into the image), Qdrant v1.20 over gRPC, Prometheus and a pre-provisioned Grafana dashboard.
 
-## 9. EDA
-Baseline (Phase 3): zero-result rate 7.75%, CTR 66.1%, conversion 11.8%, bounce 33.9%. The most frequent
-zero-result queries are help questions ("delivery charges", "return policy"), out-of-catalog products
-("washing machine 9kg", "iphone 20", "ps7 console") and typo/glued queries ("nikemen", "laptot under …").
-Charts: `outputs/eda_*.png`.
+`docker compose -f docker/docker-compose.yml --profile monitoring up --build` starts the API, the Qdrant server,
+the Streamlit dashboard, Prometheus and a ready-made Grafana dashboard.
 
-## 10. NLP / ML Methods
-- **Typo correction (SymSpell)**: catalog + clean query-log dictionary; length-aware edit distance; brand-glue and
-  word segmentation. **96.3%** on the labelled typo set (was 91.5%); the 3 misses are ambiguous brand pairs.
-- **Intent (FastText)**: supervised, word bigrams, quantized from 400 MB to 1.8 MB with unchanged **96.8%** test
-  accuracy; rule overrides because the training set has only 8 help-question examples. Help questions routed: 100%.
-- **Constraint extraction**: brand (incl. multi-word and aliases like "iphone" → Apple), colour, gender, price
-  ("under 3k", "between 10k and 20k") applied as hard filters.
-- **Query expansion**: controlled dictionary synonyms on the lexical side only.
-- **Embeddings**: `multi-qa-MiniLM-L6-cos-v1` (DPR-style bi-encoder, 384-d). Queries are embedded without their
-  filter words so constraints do not distort similarity.
+## 9. Exploratory analysis
 
-## 11. Search Engine
-- **Vector**: Qdrant with payload filters (server mode) or NumPy filtering (embedded mode).
-- **Keyword**: BM25 + coverage; a lexical match must hit the query's head noun ("electric *scooter*" ≠ kettle).
-- **Fusion**: `0.6 × cosine + 0.4 × keyword`, cosine kept raw so weak matches are not inflated.
-- **Relevance gate**: threshold 0.35, tuned on dev (`outputs/threshold_tuning_dev.png`).
-- **Recovery**: constraint relaxation with nearest-price ordering, otherwise an explicit `out_of_catalog` answer.
-- **Ranking**: `0.7 × relevance + 0.15 × in-stock + 0.15 × smoothed purchase rate`.
+Full charts are in notebook Phase 3.
 
-## 12. Evaluation (SIMULATED / OFFLINE, test split, 495 queries)
+- **Price and rating drive sales.** Products under $10 rated 4.5 or more sell about 680 units a month on average;
+  products over $100 rated below 4.0 sell about 3.
+- **Discounts go with sales.** Products more than 40% off average about 520 units a month against about 210 with
+  no discount. This is a correlation: sellers may discount what already sells.
+- **Best sellers are rare and strong.** 1.3% of products carry the badge and sell about 11 times more than the rest.
+- **Brands are rarely in fashion titles.** A brand was found in the title of 45% of headphones but 3% or less of
+  clothing and shoes; 82% of products have no detectable brand.
+- **A long tail of queries.** The top 1% of queries (46) make up 35% of searches, and 1,579 queries were searched
+  only once, so hand-fixing popular queries is not enough.
+- **Traffic** peaks in the evening and is about 17% higher at weekends.
 
-### 12.1 Ablation
-| System | P@10 | R@10 | MRR | nDCG@10 | Answerable → empty | Out-of-catalog → empty | Help routed | p95 ms |
+## 10. Language and machine-learning methods
+
+- **Spelling correction (SymSpell).** Dictionary built from the catalog, edit distance up to 2, word segmentation
+  for words typed together. Common English words are never changed ("crib" stays "crib"). 94.9% of 410
+  misspellings corrected; most misses are brand names and typos that are real words.
+- **Kind of search (FastText).** Five classes: product, brand, product with colour or gender, price limit, and
+  customer-service question. The model sees the brand replaced by a placeholder so it learns patterns, not brand
+  names. Accuracy 98.3%, macro F1 0.93 on 1,275 test queries. Help questions are the weak class for the model
+  alone (6 of 11), so a rule layer catches them; the full pipeline routes 97% of help questions.
+- **Filters.** Brand (learned from the first words of titles), colour, gender and price phrases ("under 30",
+  "between 50 and 100") become hard filters.
+- **Synonyms.** A checked list of 54 everyday words and their catalog words ("rucksack" to "backpack").
+- **Embeddings.** `multi-qa-MiniLM-L6-cos-v1`, a DPR-style bi-encoder producing 384 numbers per text. Queries are
+  embedded without their filter words, so "black" doesn't pull in black products of the wrong kind.
+
+## 11. Search engine
+
+- **Meaning-based search** in Qdrant with the filters applied inside the search (server mode in Docker; the same
+  exact search in NumPy when no server runs).
+- **Keyword search**: BM25 plus keyword coverage, with synonyms. A keyword match must hit what the product is
+  ("laptop" doesn't return laptop stands).
+- **Fusion**: 0.6 x meaning + 0.4 x keywords.
+- **Relevance gate**: similarity 0.55 and keyword coverage 0.67, tuned on the dev half.
+- **Recovery**: relax filters one at a time (price first, preferring the nearest prices); otherwise answer "not
+  sold here" and log the query as unmet demand.
+- **Ranking**: 0.70 x relevance + 0.15 x in stock + 0.15 x popularity. Popularity combines units bought last
+  month (50%), reviews (30%) and star rating (20%), ranked within each category.
+
+## 12. Evaluation (offline, test half, 327 queries)
+
+### 12.1 Adding and removing parts
+
+| System | P@10 | R@10 | MRR | nDCG@10 | Answerable but empty | Unsold, honest empty | Help routed | p95 ms (laptop) |
 |---|---|---|---|---|---|---|---|---|
-| Legacy keyword (BM25, any word) | 0.402 | 0.577 | 0.641 | 0.585 | 21.1% | 64.7% | 0% | 1.1 |
-| Lexical core | 0.395 | 0.567 | 0.624 | 0.562 | 22.8% | 70.6% | 0% | 3.8 |
-| + Spelling (SymSpell) | 0.531 | 0.759 | 0.865 | 0.789 | 5.8% | 58.8% | 0% | 3.8 |
-| + Intent & filters (FastText) | 0.813 | 0.748 | 0.867 | 0.811 | 10.0% | 70.6% | 100% | 3.9 |
-| + Synonyms | 0.822 | 0.797 | 0.886 | 0.838 | 8.1% | 64.7% | 100% | 3.9 |
-| + Dense retrieval (Qdrant) | 0.702 | 0.908 | 0.955 | 0.914 | 0.0% | 0.0% | 100% | 18.0 |
-| + Relevance gate & relaxation | 0.810 | 0.848 | 0.930 | 0.884 | 3.4% | 64.7% | 100% | 17.9 |
-| **Full pipeline** | **0.804** | **0.840** | **0.926** | **0.879** | **3.4%** | **64.7%** | **100%** | **17.9** |
-| Full, TF-IDF/LSA embeddings instead | 0.836 | 0.779 | 0.889 | 0.840 | 8.1% | 64.7% | 100% | 6.9 |
+| Old keyword search (every word must match) | 0.610 | 0.517 | 0.693 | 0.547 | 24.5% | 40% | 0% | 1.2 |
+| Keyword core (any word, ranked by coverage) | 0.735 | 0.735 | 0.814 | 0.701 | 9.5% | 8% | 0% | 3.5 |
+| + spelling correction | 0.858 | 0.862 | 0.938 | 0.836 | 0.7% | 8% | 0% | 6.3 |
+| + intent and filters | 0.868 | 0.798 | 0.938 | 0.850 | 0.7% | 8% | 97% | 7.0 |
+| + synonyms | 0.881 | 0.822 | 0.942 | 0.868 | 0.0% | 8% | 97% | 6.5 |
+| + meaning-based search | 0.852 | 0.835 | 0.960 | 0.872 | 0.0% | 0% | 97% | 42.2 |
+| + relevance gate and relaxation | 0.923 | 0.817 | 0.950 | 0.868 | 1.1% | 80% | 97% | 50.4 |
+| New search (full, with popularity) | 0.920 | 0.813 | 0.955 | 0.864 | 1.1% | 80% | 97% | 35.8 |
+| Full, TF-IDF embeddings instead | 0.890 | 0.810 | 0.932 | 0.844 | 0.0% | 8% | 97% | 70.7 |
 
-Leave-one-out nDCG@10 (full = 0.879): without spelling 0.663, without filters 0.823, without dense retrieval
-0.811, without synonyms 0.869, without the purchase-rate signal 0.884.
+Removing one part from the full search (nDCG@10, full = 0.864): without spelling correction 0.693, without filters
+0.782, without synonyms 0.826, without the relevance gate 0.864, without popularity 0.868, without meaning-based
+search 0.871. Laptop latencies vary with background load (about 25 to 38 ms for the full search); the Docker
+figure of 28.8 ms is the one to quote.
 
-### 12.2 By query type (nDCG@10)
-| Perturbation | Legacy | Full, TF-IDF | Full, no dense | **Full** | n |
+### 12.2 By kind of query (nDCG@10, or share answered correctly)
+
+| Kind of query | n | Old search | Full, TF-IDF | Full, no meaning search | Full |
 |---|---|---|---|---|---|
-| clean | 0.885 | 0.925 | 0.898 | **0.946** | 171 |
-| typo | 0.526 | 0.889 | 0.856 | **0.899** | 164 |
-| glued words | 0.101 | 0.825 | 0.824 | **0.890** | 67 |
-| dictionary synonym | 0.529 | 0.915 | 0.933 | **0.929** | 20 |
-| held-out synonym | 0.435 | 0.290 | 0.197 | **0.480** | 43 |
-| brand alias ("iphone") | 0.223 | 0.961 | 0.961 | **0.988** | 4 |
+| product type | 20 | 0.84 | 0.92 | 1.00 | 0.97 |
+| type with gender | 20 | 0.62 | 0.88 | 0.99 | 0.97 |
+| type with price limit | 20 | 0.71 | 0.84 | 0.94 | 0.90 |
+| several filters | 20 | 0.58 | 0.82 | 0.83 | 0.80 |
+| typo | 40 | 0.00 | 0.94 | 0.89 | 0.91 |
+| words typed together | 20 | 0.00 | 0.94 | 0.93 | 0.92 |
+| known synonym | 26 | 0.30 | 0.65 | 0.83 | 0.77 |
+| unseen synonym | 8 | 0.17 | 0.29 | 0.05 | 0.17 |
+| unsold product (share answered "not sold here") | 20 | 35% | 5% | 100% | 75% |
+| unsold, unseen | 5 | 60% | 20% | 100% | 100% |
+| help question (share routed) | 21 | 0% | 100% | 100% | 100% |
+| help question, unseen | 8 | 0% | 88% | 88% | 88% |
+
+The other kinds (longer phrase, category, type with colour, brand, brand with type) score between 0.79 and 1.00
+for both searches; the full table is `outputs/eval_by_family.csv`.
 
 ### 12.3 Significance (paired bootstrap, 2,000 resamples)
-Full vs. legacy: nDCG +0.293 [0.259, 0.331]; MRR +0.286 [0.247, 0.326]; P@10 +0.402 [0.366, 0.437].
-Sentence-Transformers vs. TF-IDF/LSA: nDCG +0.039 [0.024, 0.055]. Dense retrieval on vs. off: nDCG +0.068 [0.051, 0.087].
+
+- New search against the old one: nDCG +0.317 (95% interval 0.272 to 0.368), MRR +0.262 (0.212 to 0.318),
+  Precision@10 +0.309 (0.260 to 0.362); p < 0.001 for all three.
+- Sentence-Transformers against TF-IDF embeddings: nDCG +0.020 (−0.003 to 0.042, p = 0.04), Precision@10 +0.030
+  (0.003 to 0.057). A small, borderline difference.
+- Meaning-based search on against off: nDCG −0.007 (−0.019 to 0.007, not significant), MRR +0.019 (0.006 to
+  0.035).
 
 ### 12.4 Reading the results
-- **Spelling correction is the biggest single lever** (+0.23 nDCG). Most failed searches were typing problems, not semantic ones.
-- **Filters double precision** (0.53 → 0.82): "under 3000" and "for women" are now constraints, not keywords.
-- **Dense retrieval adds +0.07 nDCG** and is the only component that helps on unseen wording, but it is also what
-  would return *something* for every query. The **relevance gate** gives up 0.03 nDCG so that out-of-catalog
-  queries get honest empty pages instead of irrelevant products.
-- **Sentence-Transformers beat TF-IDF/LSA** on nDCG and recall (significant), most clearly on held-out synonyms.
-- **Purchase-rate signal**: no measurable gain on attribute-based labels (−0.005 nDCG). Kept at 15% weight
-  pending a live test, where its real value (popularity among relevant items) can be observed.
-- **Weak spots**: held-out colloquial words (0.48 nDCG) and out-of-catalog detection on test (65%; 82% on dev),
-  with only 17 negatives per split.
 
-### 12.5 Components
-SymSpell 96.3% (82 typos) · FastText 96.8% (94 queries) · help routing 100% (9 test queries) ·
-historical zero-result volume now answered with products 34.5%, routed to help 34%, honest out-of-catalog 31%
-(`outputs/zero_result_recovery_log.csv`) · latency p95 ~18 ms in-process, 29.4 ms on Docker + Qdrant server.
+- **Spelling correction is the biggest lever.** Removing it costs 0.17 nDCG. Most failed searches were typing
+  problems, not problems of meaning.
+- **Filters** add precision: "under 40" and "for women" become conditions instead of words to match.
+- **Meaning-based search** doesn't raise nDCG on this attribute-based judge, but it cuts empty pages for
+  products the shop sells (2.6% to 1.1%) and finds products for wording outside the synonym list.
+- **The relevance gate** costs almost no nDCG and turns requests for unsold products into honest answers (0% to
+  80%). Without it, every such request showed products.
+- **Popularity** shows no offline gain because the judge doesn't reward popular products. It stays at 15% weight
+  until a live test can measure it.
+- **Weak spots**: unseen everyday words (nDCG 0.17 on 8 queries) and unsold products that share a word with
+  something the shop sells (75% caught). Both negative sets are small (25 unsold products and 29 help questions
+  in the test half), so those rates carry wide uncertainty.
 
-## 13. Business Impact
-Calibrated click model on the historical traffic mix (SIMULATED; the legacy engine reproduces the observed 66.1% CTR and 11.8% conversion):
+### 12.5 Checking the judge
 
-| KPI | Legacy | New pipeline | Change |
+An AI (Claude) graded 540 products (top 5 results of 117 test queries that returned products) and 33 empty pages,
+in three sets of 50 queries, one per team member. Agreement with the automatic judge: 94% on relevant or not
+(Cohen's kappa 0.59), 81% on the exact grade (kappa 0.32). Kappa is held down because almost every result is
+relevant, so two judges often agree by chance. The AI accepted 88% of the empty pages as the right answer. Most
+disagreements are words with the wrong meaning that the automatic judge accepts, such as a VR headset for "blue
+headset" or an AirPods case for "phone case". Offline precision is therefore slightly too high. Every disagreement
+is listed in `docs/label_check/disagreements.md`. These labels came from an AI, not from people.
+
+### 12.6 Each part, mapped to a business measure
+
+| Part | Measure | Result | Test size | Business measure it moves |
+|---|---|---|---|---|
+| SymSpell spelling correction | accuracy | 94.9% | 410 | empty pages on typo queries, conversion |
+| FastText intent | macro F1 / accuracy | 0.93 / 98.3% | 1,275 | help questions answered, filter precision |
+| Retrieval and ranking | nDCG@10 / Precision@10 | 0.86 / 0.92 | 273 | click-through, conversion, bounce |
+| Relevance gate | unsold products answered honestly | 80% | 25 | trust, demand list for buyers |
+| Help routing | routed to the right help page | 97% | 29 | support contacts avoided |
+| Whole service | p95 latency in Docker | 28.8 ms | 600 searches | page speed |
+
+Of the 8,090 searches that showed nothing with the old search, the new search answers 69.5% with relevant
+products, sends 18.1% to the help page and answers 7.6% with "not sold here"; 4.8% still end badly
+(`outputs/zero_result_recovery_log.csv`).
+
+## 13. Business impact
+
+The click model was calibrated so that the old search, replayed on the logged queries, reproduces the logged
+click-through (57.8%) and conversion (9.6%). The same model then scores the new search's results for the same
+queries (simulated):
+
+| Measure | Old search | New search | Change |
 |---|---|---|---|
-| CTR (searches with a click) | 66.1% | 72.1% | +6.0 pp |
-| Bounce rate | 33.9% | 27.9% | −6.0 pp |
-| Conversion per search | 11.77% | 13.98% | +2.21 pp (+18.8%) |
-| Zero results on answerable queries | 2.70% | 2.07% | −0.6 pp |
-| Irrelevant results shown for unanswerable queries | 4.90% | 3.17% | −1.7 pp |
-| Honest empty page / help redirect | 5.76% / 0% | 7.49% / 3.58% | by design |
+| Click-through (searches with a click) | 57.8% | 69.0% | +11.2 pp |
+| Bounce | 42.2% | 31.0% | −11.2 pp |
+| Conversion per search | 9.60% | 11.96% | +2.36 pp (+25%) |
+| Empty pages for products the shop sells | 11.6% | 0.4% | −11.2 pp |
+| Unrelated products shown | 4.2% | 0.8% | −3.3 pp |
+| Honest "not sold here" / help redirect | 4.6% / 0% | 5.0% / 3.0% | intended |
 
-The *total* zero-result rate rises (8.5% → 9.6%) **by design**: help questions are routed and out-of-catalog
-requests get an honest answer plus a demand log, instead of a page of unrelated products.
-ROI scenarios and break-even analysis: Section 4 and 7 of `reports/MBA_Business_Analysis.md`.
+The total zero-result rate falls from 16.2% to 8.3%. It doesn't fall to zero, by design: help questions go to the
+help page and unsold products get an honest answer instead of unrelated products. ROI, break-even and risks are in
+`reports/MBA_Business_Analysis.md`.
 
-## 14. Dashboard
-- **Grafana** (`docker/grafana/`), provisioned automatically: request rate, zero-result rate by reason, recovered
-  share, p50/p95 latency against the 30 ms SLO, intent mix, error rate.
-- **Power BI** exports (`outputs/powerbi_*.csv`): KPI summary, zero-result analysis, search funnel, query
-  performance, model/component evaluation, before/after experiment, business KPIs, ROI scenarios.
+## 14. Dashboards
+
+- **Streamlit** (`frontend/`), for business users: Overview, Try it (old and new search side by side), Money (with
+  a payback calculator), Quality, Missed searches (with the unmet-demand list) and Under the hood. Every page
+  starts in plain language; a "Detailed view" switch adds the technical charts.
+- **Grafana** (`docker/grafana/`), for operations, set up automatically: searches per second, zero-result rate by
+  reason, recovered searches, latency against the 30 ms target, the mix of search kinds and the error rate.
 
 ## 15. Limitations
-1. Synthetic data: KPI levels are illustrative. The method transfers, the absolute numbers do not.
-2. Relevance labels are attribute-based, not human-judged; style/quality preferences are not captured.
-3. The click model is calibrated to two aggregate rates, not fitted to session-level click data.
-4. Small negative sets (17 out-of-catalog, 9 help questions per split): wide uncertainty on those rates.
-5. Offline only: no live A/B test. ROI depends on assumed traffic, margin and realisation (see sensitivity analysis).
-6. The 30 ms target is met at p95 on the Docker stack with little headroom (29.4 ms on a laptop CPU).
-7. The FastText model was trained on a small, imbalanced label set; rules compensate for the help-question class.
+
+1. Shopper behaviour is simulated. The catalog and both searches' results are real computations; the clicks and
+   purchases are a model, so absolute business figures are estimates.
+2. Relevance comes from catalog attributes, not from people. It can accept a word with the wrong meaning and can't
+   judge taste or quality (Section 12.5).
+3. The click model is calibrated to two overall rates, not fitted to session-level behaviour.
+4. The sets of unsold products (25) and help questions (29) in the test half are small.
+5. Offline only: no live A/B test. The ROI depends on assumed traffic, margin and the share of the gain that is
+   real (see the sensitivity analysis in the business analysis).
+6. 82% of products have no brand in their title, so brand filters help only in some categories. Stock status is
+   simulated.
+7. The 30 ms target is met with little room to spare (28.8 ms in Docker on a laptop CPU).
 
 ## 16. Recommendations
-See `reports/MBA_Business_Analysis.md` Section 8: staged rollout starting with spelling and filters, a live A/B
-test measuring conversion against the break-even threshold, help-query routing, a merchandising feedback loop on
-out-of-catalog demand, human relevance labelling, and continuous monitoring.
+
+See `reports/MBA_Business_Analysis.md` Section 8. In short: roll out spelling correction and filters first, run
+a live A/B test with the break-even lift as the bar, send help questions to the help pages, give the buying team a
+weekly unmet-demand report, grow the synonym list from the empty-search log, and get human relevance labels before
+the full rollout.
 
 ## 17. Conclusion
-The project delivers the stack named in Problem Statement 13 as one code base, used by the notebook, the API and
-the evaluation alike. On an independent test set it raises nDCG@10 from 0.585 to 0.879. It stops showing junk
-for products the store does not sell, routes help questions, and stays within the 30 ms latency target. Translated
-through a calibrated click model, it raises simulated conversion per search by about 19%, and it pays back even if
-only a small fraction of that survives a live test.
 
-## 18. References
-- Robertson & Zaragoza, *The Probabilistic Relevance Framework: BM25 and Beyond* (2009).
-- Garbe, *SymSpell: Symmetric Delete spelling correction* (2012–).
-- Joulin et al., *Bag of Tricks for Efficient Text Classification* (FastText), arXiv:1607.01759.
+The project delivers the system named in Problem Statement 13 as one code base, used by the notebook, the API,
+the dashboard and the evaluation. On held-out test queries it raises nDCG@10 from 0.55 to 0.86 and cuts empty
+pages for products the shop sells from 24.5% to 1.1%. It also stops showing unrelated products for things the shop
+doesn't sell, sends help questions to the help pages, and answers within the 30 ms target. Through a calibrated
+click model it raises simulated conversion per search by about a quarter, and it pays back even if only a small
+part of that gain holds up in a live test.
+
+## 18. Use of AI in this project
+
+The team used an AI assistant (Claude, by Anthropic) during the project. This section states what it did and what
+the team did.
+
+**What the AI assistant helped with**
+- Writing, testing and debugging the code: data preparation, log simulation, the search pipeline, the API, the
+  dashboard, the evaluation scripts and the Docker setup.
+- Drafting documentation: this report, the business analysis, the data dictionary, the notebook text and the API
+  reference.
+- Labelling the 150-query check of the automatic judge (Section 12.5). These labels are disclosed as AI labels
+  wherever they are used, and they were made without seeing the automatic judge's grades.
+
+**What the team decided, checked and interpreted**
+- The problem framing, the choice of dataset and the 16 categories, the query types to simulate, and the
+  English-only, US-dollar scope.
+- The business assumptions: monthly searches, build and running costs, profit margins, and the cautious
+  10%, 25% and 50% share of the simulated gain assumed to be real.
+- The business rule for tuning the relevance gate (at most 1% of answerable queries left empty).
+- Reviewing the results, the code and this report, and the interpretation and recommendations.
+
+The team is responsible for the content of this report. Members should check this section against the institute's
+policy on AI use before submission.
+
+## 19. References
+
+- Robertson and Zaragoza, *The Probabilistic Relevance Framework: BM25 and Beyond* (2009).
+- Garbe, *SymSpell: Symmetric Delete spelling correction* (2012 onwards).
+- Joulin et al., *Bag of Tricks for Efficient Text Classification* (FastText), arXiv:1607.01759 (2016).
 - Karpukhin et al., *Dense Passage Retrieval for Open-Domain Question Answering* (DPR), EMNLP 2020.
-- Reimers & Gurevych, *Sentence-BERT*, EMNLP 2019; `sentence-transformers/multi-qa-MiniLM-L6-cos-v1` model card.
+- Reimers and Gurevych, *Sentence-BERT*, EMNLP 2019; model card for `sentence-transformers/multi-qa-MiniLM-L6-cos-v1`.
 - Craswell et al., *An Experimental Comparison of Click Position-Bias Models*, WSDM 2008.
-- Järvelin & Kekäläinen, *Cumulated Gain-Based Evaluation of IR Techniques* (nDCG), TOIS 2002.
-- Efron & Tibshirani, *An Introduction to the Bootstrap* (1993).
-- Qdrant, FastAPI, Prometheus and Grafana documentation.
+- Järvelin and Kekäläinen, *Cumulated Gain-Based Evaluation of IR Techniques* (nDCG), ACM TOIS 2002.
+- Cohen, *A Coefficient of Agreement for Nominal Scales*, Educational and Psychological Measurement (1960).
+- Efron and Tibshirani, *An Introduction to the Bootstrap* (1993).
+- Amazon Products Dataset 2023 (US), asaniczka, Kaggle, ODC-By licence.
+- Documentation of Qdrant, FastAPI, Prometheus, Grafana and Streamlit.
 
-## 19. Appendix
-- `notebooks/Capstone_Full_Pipeline.ipynb`: Phases 1–16, executed end to end with no errors.
-- `app/main.py`, `app/search_engine.py`: production service; `app/search_engine_elasticsearch.py`: optional ES backend.
-- `evaluation/`: oracle, test-set builder, threshold tuning, evaluation runner, business/ROI model.
-- `data/generate_data.py`, `data/generate_click_logs.py`: reproducible synthetic data.
-- `docker/`: Dockerfile, compose stack, Prometheus config, Grafana provisioning and dashboard.
-- `outputs/`: every chart and CSV referenced in this report.
+## 20. Appendix
+
+- `notebooks/Capstone_Full_Pipeline.ipynb`: Phases 1 to 17, run end to end without errors.
+- `app/main.py`, `app/search_engine.py`: the search service; `app/legacy_search.py`: the old keyword search;
+  `app/search_engine_elasticsearch.py`: optional Elasticsearch keyword index.
+- `data/prepare_catalog.py`, `data/generate_search_logs.py`: the catalog and the simulated logs (fixed seeds).
+- `evaluation/`: judge, test-set builder, gate tuning, evaluation runner, click model and ROI, label check.
+- `frontend/`: the Streamlit dashboard. `docker/`: Dockerfiles, compose stack, Prometheus and Grafana.
+- `tests/`: 87 automated tests. `docs/API.md`: API reference.
+- `outputs/`: every chart and table referred to in this report.

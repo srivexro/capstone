@@ -1,6 +1,6 @@
 # Build plan: rebuilding the capstone on the Amazon US 2023 dataset
 
-**Status**: plan v2, approved; Phases 0–5 done (v2 changes: no Power BI, a derived description field to meet the
+**Status**: plan v2, approved; Phases 0–6 done (v2 changes: no Power BI, a derived description field to meet the
 "Title, Description, Category" requirement, the 150-query check labelled by AI, F1 reported explicitly)
 **Goal**: the same system as today (it already meets every requirement of Problem Statement 13), rebuilt on a
 real product catalog. The team ends up with study material so all three members can explain every part in the viva.
@@ -253,6 +253,16 @@ about 15.5% and 18% (random variation), which the report states as a range.
   matrix), data dictionary, README.
 - New **AI-assistance disclosure** section: what AI helped with, and what the team decided, checked and interpreted.
   **(YOU)** Review its wording, and check it against your institute's AI policy.
+
+**Done.** Results:
+- Notebook rebuilt from scratch on the Amazon data: 17 phases, each opening with What, Why the business cares,
+  Result and Viva tip, 11 charts, run end to end without errors in about a minute (it reads the script outputs and
+  names the command that regenerates each). New catalog EDA: price and rating against units sold, discounts,
+  best sellers, brand coverage by category, the query long tail and traffic by hour and weekday.
+- Reports rewritten with the current numbers: `reports/Final_Report.md`, `reports/MBA_Business_Analysis.md`
+  (scenarios, break-even, sensitivity, risk matrix with evidence) and `reports/DATA_DICTIONARY.md` (every field
+  marked real, derived or simulated). Every figure checked against `outputs/`.
+- AI-assistance disclosure: Section 18 of the final report, with a short version at the end of the notebook.
 
 ### Phase 7: Learning pack (`docs/learning/`)
 Written for business students: plain language, a picture or table per concept, no unexplained jargon.
