@@ -327,27 +327,26 @@ part of that gain holds up in a live test.
 
 ## 18. Use of AI in this project
 
-The team used an AI assistant (Claude, by Anthropic) during the project. This section states what it did and what
-the team did.
+The team used an AI assistant (Claude, by Anthropic) as a working tool, alongside the open-source libraries listed
+in Section 19. The assistant helped with the work; the team made the decisions and checked the results.
 
-**What the AI assistant helped with**
-- Writing, testing and debugging the code: data preparation, log simulation, the search pipeline, the API, the
-  dashboard, the evaluation scripts and the Docker setup.
-- Drafting documentation: this report, the business analysis, the data dictionary, the notebook text and the API
-  reference.
-- Labelling the 150-query check of the automatic judge (Section 12.5). These labels are disclosed as AI labels
-  wherever they are used, and they were made without seeing the automatic judge's grades.
+**Where the AI assistant helped**
+- Code: writing, testing and debugging the scripts for data preparation, log simulation, the search pipeline, the
+  API, the dashboard, the evaluation and the Docker setup.
+- Writing: first drafts of this report, the business analysis, the data dictionary, the notebook text and the API
+  reference, which the team then reviewed.
+- Labelling: grading the 150-query sample used to check the automatic judge (Section 12.5). The assistant graded
+  without seeing the automatic judge's grades, and these labels are marked as AI labels wherever they are used.
 
-**What the team decided, checked and interpreted**
-- The problem framing, the choice of dataset and the 16 categories, the query types to simulate, and the
-  English-only, US-dollar scope.
-- The business assumptions: monthly searches, build and running costs, profit margins, and the cautious
-  10%, 25% and 50% share of the simulated gain assumed to be real.
-- The business rule for tuning the relevance gate (at most 1% of answerable queries left empty).
-- Reviewing the results, the code and this report, and the interpretation and recommendations.
+**What the team decided and checked**
+- The problem framing, the choice of dataset and the 16 product categories.
+- The kinds of shopper query to simulate.
+- The business assumptions: monthly searches, build and running costs, profit margins, and the cautious view that
+  only 10%, 25% or 50% of the simulated gain is real.
+- The rule for tuning the relevance gate: at most 1% of answerable queries may come back empty.
+- The review of the code, the results and every figure in this report, and the conclusions and recommendations.
 
-The team is responsible for the content of this report. Members should check this section against the institute's
-policy on AI use before submission.
+The team is responsible for the content of this report.
 
 ## 19. References
 
