@@ -2,3 +2,5 @@
 -r requirements.txt
 pytest>=8
 httpx>=0.27            # FastAPI TestClient
+jupyter>=1.0           # notebooks/Capstone_Full_Pipeline.ipynb
+matplotlib>=3.8        # notebook charts

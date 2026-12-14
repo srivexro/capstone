@@ -87,7 +87,7 @@ python -m evaluation.replay_traffic --n 600 --rate 10    # live traffic for the 
 
 ### 5. Tests and evaluation
 ```bash
-pytest                                     # 86 tests, ~2 minutes
+pytest                                     # 100 tests, about 20 s once the product vectors are cached
 python -m app.train_intent                 # FastText intent model
 python -m evaluation.build_test_set        # data/eval_queries.csv
 python -m evaluation.tune_threshold        # dev split only
