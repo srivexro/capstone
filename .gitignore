@@ -12,3 +12,8 @@ models/embeddings/
 
 # local preview config (Claude desktop app)
 .claude/
+
+# Internal team material, kept locally and not published
+docs/BUILD_PLAN.md
+docs/review/
+docs/learning/
