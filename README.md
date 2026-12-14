@@ -40,15 +40,17 @@ capstone/
 │   ├── label_check.py                 <- AI label check: export and agreement (Cohen's kappa)
 │   ├── replay_traffic.py              <- sends logged searches to the API so Grafana shows live traffic
 │   └── common.py, metrics.py, business.py
-├── frontend/                          <- Streamlit: search demo + business dashboard (5 pages)
+├── frontend/                          <- Streamlit: search demo + business dashboard (6 pages)
 ├── docker/                            <- API + Qdrant + Streamlit (+ Prometheus + Grafana)
-├── tests/                             <- 86 pytest tests, run by GitHub Actions on every push
+├── tests/                             <- 87 pytest tests, run by GitHub Actions on every push
 ├── docs/
 │   ├── API.md, openapi.json           <- API reference
 │   ├── BUILD_PLAN.md                  <- rebuild plan and results per phase
+│   ├── learning/                      <- study pack for the team: 10 plain-language guides, viva questions, demo script
 │   └── label_check/disagreements.md   <- where the AI labels and the oracle disagree
 ├── models/fasttext_intent.ftz         <- quantized intent model (the .bin is git-ignored)
-├── notebooks/, reports/               <- being rebuilt on the new data (Phase 6)
+├── notebooks/                         <- Capstone_Full_Pipeline.ipynb: the whole project in 17 phases
+├── reports/                           <- final report, business analysis, data dictionary
 └── outputs/                           <- every CSV and chart the scripts produce
 ```
 
@@ -120,7 +122,9 @@ python -m evaluation.label_check score     # AI label agreement
 We replayed all 50,000 logged searches through a click model calibrated to the log. CTR rose from 57.8% to
 69.0% and conversion from 9.6% to 12.0% (SIMULATED). If only 10%, 25% or 50% of that lift holds up in a live
 test, the system pays back in 2.6, 0.6 or 0.2 months. To break even within a year it needs a conversion lift of
-just 0.06 percentage points. Details are in `docs/BUILD_PLAN.md`.
+just 0.056 percentage points. Details are in `reports/Final_Report.md` and `reports/MBA_Business_Analysis.md`.
+
+New to the project? Start with the learning pack in [`docs/learning/`](docs/learning/README.md).
 
 ## Data and AI disclosure
 

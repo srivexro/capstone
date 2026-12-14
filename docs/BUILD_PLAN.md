@@ -1,6 +1,6 @@
 # Build plan: rebuilding the capstone on the Amazon US 2023 dataset
 
-**Status**: plan v2, approved; Phases 0–6 done (v2 changes: no Power BI, a derived description field to meet the
+**Status**: plan v2, approved; Phases 0–7 done (v2 changes: no Power BI, a derived description field to meet the
 "Title, Description, Category" requirement, the 150-query check labelled by AI, F1 reported explicitly)
 **Goal**: the same system as today (it already meets every requirement of Problem Statement 13), rebuilt on a
 real product catalog. The team ends up with study material so all three members can explain every part in the viva.
@@ -276,7 +276,7 @@ Written for business students: plain language, a picture or table per concept, n
 | `05_one_query_end_to_end.md` | One real query traced through every step, with the actual intermediate values |
 | `06_system.md` | API, Docker, Prometheus/Grafana, Streamlit: what each is and why it's there |
 | `07_evaluation_and_business.md` | Each metric in one sentence, the ablation, the click model, the ROI maths by hand |
-| `08_viva_questions.md` | ~60 likely questions with model answers, grouped by owner, plus "tricky" questions |
+| `08_viva_questions.md` | 73 likely questions with model answers, grouped by owner, plus "tricky" questions |
 | `09_demo_script.md` | 5-minute live demo with a fallback plan |
 | `10_team_split.md` | Who owns what (below) and a 1-week study plan |
 
@@ -287,6 +287,15 @@ Written for business students: plain language, a picture or table per concept, n
 | **1: Business & data** | Phases 1–3, business case, Streamlit business dashboard | Problem, KPIs, dataset and EDA, simulated logs, ROI and risks, recommendations |
 | **2: Search intelligence** | Phases 4–11 | SymSpell, FastText, filters, synonyms, embeddings, Qdrant, hybrid ranking, zero-result recovery |
 | **3: System & evaluation** | Phases 12–16 | API, Docker, monitoring, frontend, tests, evaluation method and results |
+
+**Done.** Results:
+- All 10 guides written, plus an index (`docs/learning/README.md`), linked from the main README.
+- Guide 05 traces "Blak backpak for women under $40" through every step with the values the engine produced:
+  791 products pass the filters, 93 keyword and 100 meaning candidates, 98 pass the gate, top score 0.774
+  worked out by hand, 18.8 ms.
+- Guide 08 has 73 questions with model answers (by owner, plus tricky ones). Guide 09's demo queries were all run
+  on the final system, and the results it describes are the ones the system gives.
+- Facts checked against the code and `outputs/`; the spelling-miss examples come from the 21 real misses.
 
 Teaching sessions with me, after the pack is written:
 1. Big picture (all three).
