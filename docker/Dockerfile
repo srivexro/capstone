@@ -6,6 +6,9 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends build-essential \
     && rm -rf /var/lib/apt/lists/*
 
+# The torch download is large: wait longer and retry on a slow connection
+ENV PIP_DEFAULT_TIMEOUT=180 PIP_RETRIES=10
+
 # CPU-only torch first, so sentence-transformers doesn't pull the multi-GB CUDA build
 RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
 COPY requirements.txt .
@@ -25,7 +28,7 @@ COPY models/ ./models/
 # spend more time starting threads than computing: p95 latency was 78 ms in this container, 28 ms with 1 thread.
 ENV DATA_DIR=/app/data \
     INTENT_MODEL_PATH=/app/models/fasttext_intent.ftz \
-    ENV=dev \
+    ENV=prod \
     OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 
 EXPOSE 8000

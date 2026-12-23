@@ -167,7 +167,7 @@ dashboard's payback calculator.
    0.085 percentage points (the Conservative break-even). Guard rails: 95th-percentile latency under 30 ms and
    empty pages for products the shop sells.
 3. **Send help questions to the help pages.** This improves the customer experience whatever the ranking quality:
-   3% of all searches were help questions that used to end on an empty product page.
+   3% of all searches were help questions, and almost all of them used to end on an empty product page.
 4. **Give the buying team a weekly unmet-demand report.** "lawn mower", "graphics card", "rtx 4090" and "camping
    stove" are searched again and again and not sold. The API already logs every "not sold here" query.
 5. **Close the wording gap with data.** Everyday words that no list covers are the weakest kind of query (nDCG

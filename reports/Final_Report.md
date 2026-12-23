@@ -34,9 +34,8 @@ back in 2.6, 0.6 or 0.2 months. In the Base case it breaks even within 12 months
 ## 2. Introduction
 
 A shopper who searches has already decided to look for something, so search is where a shop captures most of
-its intent to buy. This project treats search quality as a business asset. Every part of the system is tied to a
-business measure, tested on its own and in combination, and the combined effect is converted into clicks,
-purchases and return on investment.
+its intent to buy. Every part of the system is tied to a business measure, tested on its own and in combination,
+and the combined effect is converted into clicks, purchases and return on investment.
 
 ## 3. Business problem
 
@@ -156,7 +155,7 @@ the Streamlit dashboard, Prometheus and a ready-made Grafana dashboard.
 
 Full charts are in notebook Phase 3.
 
-- **Price and rating drive sales.** Products under $10 rated 4.5 or more sell about 680 units a month on average;
+- **Cheap, well-rated products sell most.** Products under $10 rated 4.5 or more sell about 680 units a month on average;
   products over $100 rated below 4.0 sell about 3.
 - **Discounts go with sales.** Products more than 40% off average about 520 units a month against about 210 with
   no discount. This is a correlation: sellers may discount what already sells.
@@ -165,7 +164,7 @@ Full charts are in notebook Phase 3.
   clothing and shoes; 82% of products have no detectable brand.
 - **A long tail of queries.** The top 1% of queries (46) make up 35% of searches, and 1,579 queries were searched
   only once, so hand-fixing popular queries is not enough.
-- **Traffic** peaks in the evening and is about 17% higher at weekends.
+- **Traffic** peaks in the evening and is about 15% higher at weekends.
 
 ## 10. Language and machine-learning methods
 
@@ -236,12 +235,12 @@ figure of 28.8 ms measures the running service and is the one reported.
 The other kinds (longer phrase, category, type with colour, brand, brand with type) score between 0.79 and 1.00
 for both searches; the full table is `outputs/eval_by_family.csv`.
 
-### 12.3 Significance (paired bootstrap, 2,000 resamples)
+### 12.3 Significance (paired bootstrap, 2,000 resamples of the 273 product queries, two-sided)
 
 - New search against the old one: nDCG +0.317 (95% interval 0.272 to 0.368), MRR +0.262 (0.212 to 0.318),
   Precision@10 +0.309 (0.260 to 0.362); p < 0.001 for all three.
-- Sentence-Transformers against TF-IDF embeddings: nDCG +0.020 (−0.003 to 0.042, p = 0.04), Precision@10 +0.030
-  (0.003 to 0.057). A small, borderline difference.
+- Sentence-Transformers against TF-IDF embeddings: nDCG +0.020 (−0.003 to 0.042, p = 0.09, not
+  significant), Precision@10 +0.030 (0.003 to 0.057, p = 0.03).
 - Meaning-based search on against off: nDCG −0.007 (−0.019 to 0.007, not significant), MRR +0.019 (0.006 to
   0.035).
 
@@ -334,7 +333,8 @@ help page and unsold products get an honest answer instead of unrelated products
    real (see the sensitivity analysis in the business analysis).
 6. 82% of products have no brand in their title, so brand filters help only in some categories. Stock status is
    simulated.
-7. The 30 ms target is met with little room to spare (28.8 ms in Docker on a laptop CPU).
+7. The 30 ms target is met with little room to spare (28.8 ms in Docker on a laptop CPU). A later
+   run in the laptop's quiet power mode measured 35 to 36 ms.
 
 ## 16. Recommendations
 
@@ -399,5 +399,5 @@ APA 7th edition. The full list of 45 works used for the literature review is in 
 - `data/prepare_catalog.py`, `data/generate_search_logs.py`: the catalog and the simulated logs (fixed seeds).
 - `evaluation/`: judge, test-set builder, gate tuning, evaluation runner, click model and ROI, label check.
 - `frontend/`: the Streamlit dashboard. `docker/`: Dockerfiles, compose stack, Prometheus and Grafana.
-- `tests/`: 100 automated tests. `docs/API.md`: API reference.
+- `tests/`: 101 automated tests. `docs/API.md`: API reference.
 - `outputs/`: every chart and table referred to in this report.

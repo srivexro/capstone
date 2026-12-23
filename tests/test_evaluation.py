@@ -41,6 +41,16 @@ def test_paired_bootstrap_detects_improvement():
     assert res["ci_low"] > 0 and res["p_value"] == 0.0
 
 
+def test_paired_bootstrap_p_value_is_two_sided():
+    """Swapping the two systems flips the sign of the difference but not the evidence for it."""
+    rng = np.random.default_rng(1)
+    a = rng.random(60)
+    b = a + rng.normal(0.02, 0.1, 60)
+    ab, ba = metrics.paired_bootstrap(a, b), metrics.paired_bootstrap(b, a)
+    assert ab["p_value"] == ba["p_value"] and 0 < ab["p_value"] <= 1
+    assert metrics.paired_bootstrap(a, a)["p_value"] == 1.0
+
+
 # ----------------------------------------------------------------------------- oracle
 @pytest.fixture(scope="module")
 def judge(products):

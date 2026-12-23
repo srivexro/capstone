@@ -166,7 +166,8 @@ The Grafana dashboard (`docker/grafana/dashboards/search_dashboard.json`) is bui
 
 Re-embeds the loaded catalog and rebuilds every index (useful after changing
 the embedding model or the synonym list). Returns `{"status": "rebuilt", "n_products": 16000}`.
-Returns **403 unless `ENV=dev`** (set in `docker-compose.yml` for local use). Put it behind authentication
+Returns **403 unless `ENV=dev`**. The Docker stack runs with `ENV=prod`; set `ENV=dev` in the shell before
+`docker compose up` to open it on your own machine. Put it behind authentication
 before enabling it anywhere else.
 
 ---

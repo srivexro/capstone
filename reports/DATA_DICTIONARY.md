@@ -82,7 +82,7 @@ Written by `data/generate_search_logs.py`. 90 days (1 June to 29 August 2023), 2
 
 ### click_logs.csv (48,645 rows, simulated)
 
-One row per clicked product. Shoppers look at results with probability 0.85^(position − 1) and click and buy
+One row per clicked product. Shoppers look at results with probability 0.82^(position − 1) and click and buy
 more often when a product is relevant (graded by `evaluation/oracle.py`), popular and in stock.
 
 | Field | Type | Description |

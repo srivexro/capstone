@@ -28,7 +28,7 @@ services:
       - "8000:8000"
     environment:
       - DATA_DIR=/app/data
-      - ENV=dev
+      - ENV=${ENV:-prod}   # ENV=dev opens POST /index/rebuild, which has no login
       - QDRANT_HOST=qdrant
       - QDRANT_PORT=6333
     depends_on:

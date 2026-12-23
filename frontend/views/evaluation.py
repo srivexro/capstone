@@ -176,8 +176,8 @@ if t_emb is not None:
         fig.update_layout(barmode="group", yaxis=dict(range=[0, 1], title="score"))
         chart(fig, 320)
         vs = sig[sig.baseline == TFIDF].set_index("metric")
-        note(f"Sentence-Transformers win, but only slightly: nDCG **{vs.loc['ndcg_at_10', 'diff']:+.3f}** "
-             f"(p = {vs.loc['ndcg_at_10', 'p_value']:.3f}), precision {vs.loc['precision_at_10', 'diff']:+.3f} "
+        note(f"Sentence-Transformers score slightly higher. The nDCG gain is too small to be sure of: **{vs.loc['ndcg_at_10', 'diff']:+.3f}** "
+             f"(p = {vs.loc['ndcg_at_10', 'p_value']:.3f}). The precision gain is clearer: {vs.loc['precision_at_10', 'diff']:+.3f} "
              f"(p = {vs.loc['precision_at_10', 'p_value']:.3f}). They are also faster at p95 "
              f"({new.P95_latency_ms:.0f} ms vs {summ.loc[TFIDF, 'P95_latency_ms']:.0f} ms).")
         with st.expander("Significance tests (paired bootstrap, 2,000 resamples)"):

@@ -42,7 +42,7 @@ capstone/
 │   └── common.py, metrics.py, business.py
 ├── frontend/                          <- Streamlit: search demo + business dashboard (6 pages)
 ├── docker/                            <- API + Qdrant + Streamlit (+ Prometheus + Grafana)
-├── tests/                             <- 100 pytest tests, run by GitHub Actions on every push
+├── tests/                             <- 101 pytest tests, run by GitHub Actions on every push
 ├── docs/
 │   ├── API.md, openapi.json           <- API reference
 │   └── label_check/disagreements.md   <- where the AI labels and the oracle disagree
@@ -87,7 +87,7 @@ python -m evaluation.replay_traffic --n 600 --rate 10    # live traffic for the 
 
 ### 5. Tests and evaluation
 ```bash
-pytest                                     # 100 tests, about 20 s once the product vectors are cached
+pytest                                     # 101 tests, about 20 s once the product vectors are cached
 python -m app.train_intent                 # FastText intent model
 python -m evaluation.build_test_set        # data/eval_queries.csv
 python -m evaluation.tune_threshold        # dev split only

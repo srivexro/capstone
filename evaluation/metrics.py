@@ -33,10 +33,10 @@ def ndcg_at_k(grades, ideal_grades, k=10):
 
 
 def paired_bootstrap(a, b, n=2000, seed=0):
-    """Mean difference b - a with a 95% paired-bootstrap CI and the share of resamples where b <= a."""
+    """Mean difference b - a with a 95% paired-bootstrap CI and a two-sided p-value (twice the smaller tail)."""
     a, b = np.asarray(a, float), np.asarray(b, float)
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(a), size=(n, len(a)))
     diffs = (b[idx] - a[idx]).mean(axis=1)
     return {"diff": float((b - a).mean()), "ci_low": float(np.percentile(diffs, 2.5)),
-            "ci_high": float(np.percentile(diffs, 97.5)), "p_value": float(np.mean(diffs <= 0))}
+            "ci_high": float(np.percentile(diffs, 97.5)), "p_value": float(min(1.0, 2 * min(np.mean(diffs <= 0), np.mean(diffs >= 0))))}

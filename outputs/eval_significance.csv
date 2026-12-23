@@ -2,9 +2,9 @@ baseline,treatment,metric,diff,ci_low,ci_high,p_value
 Old keyword search (every word must match),New pipeline (full),ndcg_at_10,0.3171,0.2722,0.3675,0.0
 Old keyword search (every word must match),New pipeline (full),mrr,0.262,0.2118,0.3183,0.0
 Old keyword search (every word must match),New pipeline (full),precision_at_10,0.3093,0.2595,0.3622,0.0
-New pipeline with TF-IDF instead of Sentence-Transformers,New pipeline (full),ndcg_at_10,0.0202,-0.0028,0.0416,0.044
-New pipeline with TF-IDF instead of Sentence-Transformers,New pipeline (full),mrr,0.023,-0.0005,0.0456,0.0295
-New pipeline with TF-IDF instead of Sentence-Transformers,New pipeline (full),precision_at_10,0.03,0.003,0.0567,0.0135
-Full without dense retrieval,New pipeline (full),ndcg_at_10,-0.0067,-0.0193,0.0071,0.8425
-Full without dense retrieval,New pipeline (full),mrr,0.0194,0.0056,0.0348,0.002
-Full without dense retrieval,New pipeline (full),precision_at_10,-0.0048,-0.0192,0.0112,0.741
+New pipeline with TF-IDF instead of Sentence-Transformers,New pipeline (full),ndcg_at_10,0.0202,-0.0028,0.0416,0.088
+New pipeline with TF-IDF instead of Sentence-Transformers,New pipeline (full),mrr,0.023,-0.0005,0.0456,0.059
+New pipeline with TF-IDF instead of Sentence-Transformers,New pipeline (full),precision_at_10,0.03,0.003,0.0567,0.027
+Full without dense retrieval,New pipeline (full),ndcg_at_10,-0.0067,-0.0193,0.0071,0.315
+Full without dense retrieval,New pipeline (full),mrr,0.0194,0.0056,0.0348,0.004
+Full without dense retrieval,New pipeline (full),precision_at_10,-0.0048,-0.0192,0.0112,0.518
