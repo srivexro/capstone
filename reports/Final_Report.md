@@ -185,8 +185,9 @@ Full charts are in notebook Phase 3.
 
 - **Meaning-based search** in Qdrant with the filters applied inside the search (server mode in Docker; the same
   exact search in NumPy when no server runs).
-- **Keyword search**: BM25 plus keyword coverage, with synonyms. A keyword match must hit what the product is
-  ("laptop" doesn't return laptop stands).
+- **Keyword search**: BM25 plus keyword coverage, with synonyms. A keyword match must hit what the product is, so
+  "iphone" doesn't return screen protectors. The rule doesn't cover matches by meaning: "laptop" still shows laptop
+  stands and backpacks, although the shop sells no laptops.
 - **Fusion**: 0.6 x meaning + 0.4 x keywords.
 - **Relevance gate**: similarity 0.55 and keyword coverage 0.67, tuned on the dev half.
 - **Recovery**: relax filters one at a time (price first, preferring the nearest prices); otherwise answer "not
