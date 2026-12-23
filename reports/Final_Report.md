@@ -333,8 +333,8 @@ help page and unsold products get an honest answer instead of unrelated products
    real (see the sensitivity analysis in the business analysis).
 6. 82% of products have no brand in their title, so brand filters help only in some categories. Stock status is
    simulated.
-7. The 30 ms target is met with little room to spare (28.8 ms in Docker on a laptop CPU). A later
-   run in the laptop's quiet power mode measured 35 to 36 ms.
+7. The 30 ms target is met with little room to spare (28.8 ms in Docker on a laptop CPU). Later
+   runs measured 29.2 ms in the laptop's performance mode and 35 to 36 ms in its quiet mode.
 
 ## 16. Recommendations
 
