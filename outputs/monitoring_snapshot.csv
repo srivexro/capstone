@@ -1,9 +1,9 @@
 measure,value
 searches sent,600.0
-products returned (%),92.3
-sent to help centre (%),3.7
-honest 'not sold here' (%),4.0
-recovered by the pipeline (%),11.0
-pipeline latency p50 (ms),22.3
-pipeline latency p95 (ms),28.8
-client round trip p95 (ms),33.3
+products returned (%),91.8
+sent to help centre (%),3.2
+honest 'not sold here' (%),5.0
+recovered by the pipeline (%),13.0
+pipeline latency p50 (ms),19.6
+pipeline latency p95 (ms),24.3
+client round trip p95 (ms),28.3

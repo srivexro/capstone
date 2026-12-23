@@ -42,7 +42,7 @@ capstone/
 │   └── common.py, metrics.py, business.py
 ├── frontend/                          <- Streamlit: search demo + business dashboard (6 pages)
 ├── docker/                            <- API + Qdrant + Streamlit (+ Prometheus + Grafana)
-├── tests/                             <- 101 pytest tests, run by GitHub Actions on every push
+├── tests/                             <- 102 pytest tests, run by GitHub Actions on every push
 ├── docs/
 │   ├── API.md, openapi.json           <- API reference
 │   └── label_check/disagreements.md   <- where the AI labels and the oracle disagree
@@ -87,7 +87,7 @@ python -m evaluation.replay_traffic --n 600 --rate 10    # live traffic for the 
 
 ### 5. Tests and evaluation
 ```bash
-pytest                                     # 101 tests, about 20 s once the product vectors are cached
+pytest                                     # 102 tests, about 20 s once the product vectors are cached
 python -m app.train_intent                 # FastText intent model
 python -m evaluation.build_test_set        # data/eval_queries.csv
 python -m evaluation.tune_threshold        # dev split only
@@ -104,7 +104,7 @@ python -m evaluation.label_check score     # AI label agreement
 | Intent classification (FastText) | `fasttext`, quantized model (brands replaced by a placeholder so it generalises) + rules for help questions |
 | Dense (DPR-style) vector search, HuggingFace | Sentence-Transformers `multi-qa-MiniLM-L6-cos-v1` (384-d), hybrid with BM25 and synonyms |
 | Qdrant / Pinecone | Qdrant server in Docker (`QDRANT_HOST`); exact NumPy search locally |
-| FastAPI, sub-30 ms | FastAPI; p95 28.8 ms in Docker with the Qdrant server, about 25 ms in-process on an idle laptop |
+| FastAPI, sub-30 ms | FastAPI; p95 24.3 ms in Docker with the Qdrant server, about 25 ms in-process on an idle laptop |
 | Docker, Grafana | Compose stack with Prometheus + Grafana (provisioned dashboard); Streamlit is the business dashboard |
 
 ## Results (OFFLINE, 327 held-out test queries)

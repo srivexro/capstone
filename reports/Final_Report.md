@@ -23,7 +23,7 @@ on 327 held-out queries.
 | Empty pages for products the shop sells | 24.5% | 1.1% |
 | Requests for unsold products answered "not sold here" | 40% | 80% |
 | Help questions sent to the right help page | 0% | 97% |
-| 95th-percentile latency in Docker | not applicable | 28.8 ms (target 30 ms) |
+| 95th-percentile latency in Docker | not applicable | 24.3 ms (target 30 ms) |
 
 Replayed on the 50,000 logged searches with a calibrated click model, the new search raises click-through from
 57.8% to 69.0%, lowers bounce from 42.2% to 31.0% and raises conversion per search from 9.6% to 12.0% (simulated).
@@ -213,7 +213,7 @@ Full charts are in notebook Phase 3.
 Removing one part from the full search (nDCG@10, full = 0.864): without spelling correction 0.693, without filters
 0.782, without synonyms 0.826, without the relevance gate 0.864, without popularity 0.868, without meaning-based
 search 0.871. Laptop latencies vary with background load (24.4 ms at p95 for the full search in the latest run); the Docker
-figure of 28.8 ms measures the running service and is the one reported.
+figure of 24.3 ms measures the running service and is the one reported.
 
 ### 12.2 By kind of query (nDCG@10, or share answered correctly)
 
@@ -278,7 +278,7 @@ is listed in `docs/label_check/disagreements.md`. These labels came from an AI, 
 | Retrieval and ranking | nDCG@10 / Precision@10 | 0.86 / 0.92 | 273 | click-through, conversion, bounce |
 | Relevance gate | unsold products answered honestly | 80% | 25 | trust, demand list for buyers |
 | Help routing | routed to the right help page | 97% | 29 | support contacts avoided |
-| Whole service | p95 latency in Docker | 28.8 ms | 600 searches | page speed |
+| Whole service | p95 latency in Docker | 24.3 ms | 600 searches | page speed |
 
 Of the 8,090 searches that showed nothing with the old search, the new search answers 69.7% with relevant
 products, sends 18.1% to the help page and answers 7.6% with "not sold here"; 4.6% still end badly
@@ -333,8 +333,8 @@ help page and unsold products get an honest answer instead of unrelated products
    real (see the sensitivity analysis in the business analysis).
 6. 82% of products have no brand in their title, so brand filters help only in some categories. Stock status is
    simulated.
-7. The 30 ms target is met with little room to spare (28.8 ms in Docker on a laptop CPU). Later
-   runs measured 29.2 ms in the laptop's performance mode and 35 to 36 ms in its quiet mode.
+7. The 30 ms target is met on a laptop CPU in performance mode (24.3 ms in Docker). Slower settings use up that
+   margin: an earlier version took 29.2 ms in performance mode and 35 to 36 ms in the laptop's quiet mode.
 
 ## 16. Recommendations
 
@@ -399,5 +399,5 @@ APA 7th edition. The full list of 45 works used for the literature review is in 
 - `data/prepare_catalog.py`, `data/generate_search_logs.py`: the catalog and the simulated logs (fixed seeds).
 - `evaluation/`: judge, test-set builder, gate tuning, evaluation runner, click model and ROI, label check.
 - `frontend/`: the Streamlit dashboard. `docker/`: Dockerfiles, compose stack, Prometheus and Grafana.
-- `tests/`: 101 automated tests. `docs/API.md`: API reference.
+- `tests/`: 102 automated tests. `docs/API.md`: API reference.
 - `outputs/`: every chart and table referred to in this report.

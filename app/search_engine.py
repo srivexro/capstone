@@ -734,8 +734,10 @@ class SearchEngine:
         Returns {row index: cosine similarity}.
         """
         if self.qdrant_server_mode:
+            # only ids and scores are used: fetching 100 payloads took longer than the search itself
             hits = self.qdrant.query_points(collection_name=COLLECTION, query=query_vec.tolist(),
-                                            query_filter=self._qdrant_filter(constraints), limit=limit).points
+                                            query_filter=self._qdrant_filter(constraints), limit=limit,
+                                            with_payload=False).points
             return {h.id: float(h.score) for h in hits}
         idx = np.where(self._filter_mask(constraints) if mask is None else mask)[0]
         sims = self.product_embeddings[idx] @ query_vec

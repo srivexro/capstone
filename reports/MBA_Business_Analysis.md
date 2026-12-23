@@ -137,7 +137,7 @@ live test measures.
 | Gate too strict: answerable queries get empty pages | Medium | Medium | Gate tuned on dev with a 1% limit; zero results monitored by reason in Grafana | 1.1% of answerable test queries return empty |
 | Spelling correction changes real words | Low to medium | High | Common English words are never corrected; edit distance limited | "crib" stays "crib"; 95.1% correction accuracy |
 | Help question sent to products, or a product query sent to help | Low | High | Rules on top of FastText | 97% of test help questions routed; the intent model sent no product query to help in its test set |
-| Search slows down | Medium | Medium | One processing thread per request, monitoring against the 30 ms target | 28.8 ms in Docker against a 30 ms target: little room to spare |
+| Search slows down | Medium | Medium | One processing thread per request, monitoring against the 30 ms target | 24.3 ms in Docker against a 30 ms target; slower on a CPU in power-saving mode |
 | The simulated gain doesn't appear in a live test | Medium | High | A/B test against the break-even bar before full rollout | Break-even is about 1/40 of the simulated gain |
 | Settings tuned on simulated behaviour don't fit real shoppers | High | Medium | Retune the gate and ranking weights on real clicks and human labels | Stated limitation |
 | Popularity weighting favours already popular products | Medium | Low to medium | Modest 15% weight, measured separately in an A/B test | No offline gain (nDCG 0.864 with it, 0.868 without) |

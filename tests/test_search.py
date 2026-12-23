@@ -113,3 +113,19 @@ def test_query_with_nothing_to_search_shows_no_products(engine, query):
 def test_repeated_colour_still_finds_products(engine):
     r = engine.search("black black backpack")
     assert r["result_count"] > 0 and r["constraints"]["color"] == "black"
+
+
+def test_qdrant_search_does_not_fetch_payloads(engine, monkeypatch):
+    """Only ids and scores are used; fetching 100 product payloads per search cost about 5 ms."""
+    from types import SimpleNamespace
+    from app.search_engine import Constraints
+    calls = []
+
+    def query_points(**kwargs):
+        calls.append(kwargs)
+        return SimpleNamespace(points=[SimpleNamespace(id=3, score=0.9)])
+
+    monkeypatch.setattr(engine, "qdrant_server_mode", True)
+    monkeypatch.setattr(engine, "qdrant", SimpleNamespace(query_points=query_points))
+    assert engine.vector_search(engine.embed("backpack")[0], Constraints()) == {3: 0.9}
+    assert calls[0]["with_payload"] is False
